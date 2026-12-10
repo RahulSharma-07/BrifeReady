@@ -30,8 +30,16 @@ export const VagueTermSchema = z.object({
   term: z.string().min(1),
   source_phrase: z.string().min(1),
   reason: z.string().min(1),
-  suggested_clarification: z.string().min(1),
-});
+  // accept either field name the AI might return
+  suggested_clarification: z.string().optional(),
+  clarification: z.string().optional(),
+  suggestion: z.string().optional(),
+}).transform((v) => ({
+  term: v.term,
+  source_phrase: v.source_phrase,
+  reason: v.reason,
+  suggested_clarification: v.suggested_clarification ?? v.clarification ?? v.suggestion ?? 'Clarify the specific meaning.',
+}));
 
 export const ContradictionSchema = z.object({
   id: z.string(),
