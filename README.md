@@ -1,82 +1,35 @@
+<div align="center">
+
 # BriefReady
 
-A client says "I want a modern, simple website, ASAP." What does that actually mean? What's the budget? Which pages?
+**Turn "make it modern, ASAP" into a brief you can build from.**
 
-BriefReady reads a client's message and sorts it into what's confirmed, what's unclear and what's missing. Then it helps you ask the right questions and write a project brief before you start building.
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 
-## What it does
+</div>
 
-You paste in the client's message and click **Analyse Brief**. No account needed.
+---
 
-- Every confirmed or unclear point shows the exact phrase it came from
-- Vague words like "modern" or "simple" get flagged, and so do statements that contradict each other
-- You get a prioritised list of questions you can copy and send to the client
-- The brief is built only from confirmed information. You can edit it, copy it or export it as a PDF
-- There's a deliverables checklist for tracking tasks
-- Sign up if you want to save projects and come back to them
+> "I need a modern website for my bakery. People should be able to order online. ASAP!"
 
-## It shouldn't make things up
+| | What BriefReady might pick up |
+|---|---|
+| ✅ Confirmed | Bakery website with online ordering |
+| ⚠️ Unclear | "modern", "ASAP" |
+| ❓ Missing | Budget, payment method, delivery or pickup |
 
-An AI that invents a deadline is worse than no AI. So:
+## How it works
 
-- The prompt tells the model not to assume budgets, deadlines or features
-- The backend checks that every quoted phrase really appears in the client's message
-- Missing requirements never show a source phrase
-
-## Built with
-
-- Next.js 15, React 19, TypeScript, Tailwind CSS v4
-- Radix UI and Lucide icons
-- Google Gemini, with GPT-4o Mini as an optional fallback
-- Supabase (Postgres and auth)
-- Zod, jsPDF
-- Vercel
-
-## Run it locally
-
-```bash
-git clone <your-repo>
-cd briefready
-npm install
-cp .env.example .env.local
-```
-
-Fill in `.env.local`:
-
-```env
-# Needed for sign-in and saving projects
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# Needed for analysis
-GEMINI_API_KEY=your-gemini-key
-
-# Optional, used if Gemini fails
-OPENAI_API_KEY=your-openai-key
-```
-
-**Gemini key:** create one for free at [Google AI Studio](https://aistudio.google.com/app/apikey).
-
-**Supabase:** create a project at [supabase.com](https://supabase.com), copy the URL and keys from **Settings → API**, then run `supabase/schema.sql` in the **SQL Editor**. It creates the `profiles` and `projects` tables with row-level security.
-
-Then start the app and open [localhost:3000](http://localhost:3000):
-
-```bash
-npm run dev
-```
-
-## Deploy
-
-Push to GitHub, import the repo in Vercel, add the same environment variables and deploy.
-
-## Where things live
-
-```
-src/
-├── app/          # pages and API routes (analyze, generate-brief, generate-questions, projects)
-├── components/   # UI, grouped by feature
-├── hooks/        # useAnalysis, useAuth
-├── lib/          # AI providers and prompts, Supabase clients, validation, helpers
-└── types/        # TypeScript types
+```mermaid
+flowchart LR
+    A[Client message] --> B[AI analysis]
+    B --> C[Confirmed]
+    B --> D[Unclear]
+    B --> E[Missing]
+    C --> F[Project brief]
+    D --> G[Questions for client]
+    E --> G
 ```
