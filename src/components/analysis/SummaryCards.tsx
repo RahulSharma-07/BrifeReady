@@ -2,115 +2,69 @@
 
 import { CheckCircle2, AlertTriangle, HelpCircle } from 'lucide-react';
 import type { AnalysisResult } from '@/types/analysis';
-import { cn } from '@/lib/utils';
 
-interface SummaryCardsProps {
+interface Props {
   analysis: AnalysisResult;
   activeTab: string;
   onTabChange: (tab: string) => void;
 }
 
-export default function SummaryCards({ analysis, activeTab, onTabChange }: SummaryCardsProps) {
-  const cards = [
-    {
-      key: 'confirmed',
-      label: 'Clear',
-      subtitle: 'Requirements that are well defined.',
-      count: analysis.confirmed.length,
-      Icon: CheckCircle2,
-      iconColor: 'text-emerald-400',
-      iconBg: 'bg-emerald-500/15',
-      countBg: 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/20',
-      border: 'border-[#1f2a45]',
-      activeBorder: 'border-emerald-500/40',
-      activeBg: 'bg-emerald-500/5',
-      dotColor: 'bg-emerald-400',
-      items: analysis.confirmed.slice(0, 3).map((c) => c.title),
-    },
-    {
-      key: 'missing',
-      label: 'Missing',
-      subtitle: 'Key details not provided.',
-      count: analysis.missing.length,
-      Icon: AlertTriangle,
-      iconColor: 'text-amber-400',
-      iconBg: 'bg-amber-500/15',
-      countBg: 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/20',
-      border: 'border-[#1f2a45]',
-      activeBorder: 'border-amber-500/40',
-      activeBg: 'bg-amber-500/5',
-      dotColor: 'bg-amber-400',
-      items: analysis.missing.slice(0, 3).map((m) => m.decision),
-    },
-    {
-      key: 'unclear',
-      label: 'Unclear',
-      subtitle: 'Ambiguous or vague requests.',
-      count: analysis.unclear.length,
-      Icon: HelpCircle,
-      iconColor: 'text-red-400',
-      iconBg: 'bg-red-500/15',
-      countBg: 'bg-red-500/15 text-red-300 ring-1 ring-red-500/20',
-      border: 'border-[#1f2a45]',
-      activeBorder: 'border-red-500/40',
-      activeBg: 'bg-red-500/5',
-      dotColor: 'bg-red-400',
-      items: analysis.unclear.slice(0, 3).map((u) => u.title),
-    },
-  ];
+const CARDS = [
+  { key: 'confirmed', label: 'Clear',   sub: 'Requirements that are well defined.',  Icon: CheckCircle2, ic: '#10B981', ib: '#ECFDF5', bd: '#A7F3D0', ab: '#10B981', dk: '#bg-green' },
+  { key: 'missing',  label: 'Missing', sub: 'Key details not provided.',             Icon: AlertTriangle, ic: '#F59E0B', ib: '#FFFBEB', bd: '#FDE68A', ab: '#F59E0B', dk: 'amber' },
+  { key: 'unclear',  label: 'Unclear', sub: 'Ambiguous or vague requests.',          Icon: HelpCircle,    ic: '#EF4444', ib: '#FEF2F2', bd: '#FECACA', ab: '#EF4444', dk: 'red' },
+];
+
+export default function SummaryCards({ analysis, activeTab, onTabChange }: Props) {
+  const counts: Record<string, number> = {
+    confirmed: analysis.confirmed.length,
+    missing:   analysis.missing.length,
+    unclear:   analysis.unclear.length,
+  };
+  const previews: Record<string, string[]> = {
+    confirmed: analysis.confirmed.slice(0, 3).map((c) => c.title),
+    missing:   analysis.missing.slice(0, 3).map((m) => m.decision),
+    unclear:   analysis.unclear.slice(0, 3).map((u) => u.title),
+  };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      {cards.map((card) => {
-        const { Icon } = card;
-        const isActive = activeTab === card.key;
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
+      {CARDS.map(({ key, label, sub, Icon, ic, ib, bd, ab }) => {
+        const active = activeTab === key;
+        const items = previews[key];
+        const count = counts[key];
         return (
           <button
-            key={card.key}
-            onClick={() => onTabChange(card.key)}
-            className={cn(
-              'text-left rounded-2xl border p-4 transition-all duration-200 hover:shadow-lg group',
-              'bg-[#111827]',
-              isActive ? `${card.activeBorder} ${card.activeBg}` : `${card.border} hover:border-[#2a3a5c]`
-            )}
+            key={key}
+            onClick={() => onTabChange(key)}
+            style={{
+              textAlign: 'left', borderRadius: 12, padding: '14px 15px',
+              background: 'white', cursor: 'pointer',
+              border: active ? `2px solid ${ab}` : `1px solid ${bd}`,
+              boxShadow: active ? `0 0 0 3px ${ic}18` : '0 1px 3px rgba(0,0,0,0.04)',
+              transition: 'all 0.15s',
+            }}
           >
-            {/* Title row */}
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2.5">
-                <div className={cn('w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0', card.iconBg)}>
-                  <Icon className={cn('w-3.5 h-3.5', card.iconColor)} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 28, height: 28, borderRadius: 8, background: ib, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon size={14} color={ic} />
                 </div>
-                <span className="font-semibold text-sm text-slate-100">{card.label}</span>
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#1A2332' }}>{label}</span>
               </div>
-              <span className={cn('text-xs font-bold px-2 py-0.5 rounded-full', card.countBg)}>
-                {card.count}
-              </span>
+              <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: ib, color: ic }}>{count}</span>
             </div>
-
-            {/* Subtitle */}
-            <p className="text-xs text-slate-500 mb-3 ml-9">{card.subtitle}</p>
-
-            {/* Item list */}
-            {card.items.length > 0 && (
-              <ul className="space-y-1.5 ml-1">
-                {card.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <div className={cn('w-1.5 h-1.5 rounded-full flex-shrink-0', card.dotColor)} />
-                    <span className="text-xs text-slate-400 truncate">{item}</span>
-                  </li>
-                ))}
-                {card.count > 3 && (
-                  <li className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full flex-shrink-0 bg-slate-600" />
-                    <span className="text-xs text-slate-600">+{card.count - 3} more</span>
-                  </li>
-                )}
-              </ul>
-            )}
-
-            {card.items.length === 0 && (
-              <p className="text-xs text-slate-600 ml-1 italic">None detected</p>
-            )}
+            <p style={{ fontSize: 11, color: '#6B7280', marginLeft: 36, marginBottom: 10 }}>{sub}</p>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {items.map((item, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                  <div style={{ width: 5, height: 5, borderRadius: '50%', background: ic, flexShrink: 0 }} />
+                  <span style={{ fontSize: 11, color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item}</span>
+                </li>
+              ))}
+              {count > 3 && <li style={{ fontSize: 11, color: '#9CA3AF', paddingLeft: 12 }}>+{count - 3} more</li>}
+              {count === 0 && <li style={{ fontSize: 11, color: '#9CA3AF', fontStyle: 'italic' }}>None detected</li>}
+            </ul>
           </button>
         );
       })}

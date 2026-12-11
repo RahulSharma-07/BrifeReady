@@ -1,152 +1,120 @@
 'use client';
 
 import { useState } from 'react';
-import { Sparkles, X, Lightbulb, Loader2, AlertCircle, ExternalLink, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { Sparkles, Loader2, AlertCircle, ExternalLink } from 'lucide-react';
 
-const EXAMPLE_REQUEST =
-  'I need a modern e-commerce website for my clothing brand. It should include product listings, shopping cart, and payment integration. Make it simple and deliver it ASAP. The design should be attractive and user-friendly.';
+const SAMPLES = [
+  { label: 'Brand & Website', text: 'I need a modern website for my clothing brand with product listings, shopping cart, and payment integration. Make it simple and deliver it ASAP.' },
+  { label: 'App Redesign', text: 'We need our mobile app redesigned. The current UI is outdated and users find it confusing. We want something modern and user-friendly. Budget is flexible.' },
+  { label: 'Logo Design', text: "Hey! Can you design a logo for my brand? Also add some social media posts and a website. Need it pretty soon, let me know how much..." },
+];
 
-const MAX_CHARS = 5000;
-
-interface RequestInputProps {
-  onAnalyze: (request: string) => void;
+interface Props {
+  onAnalyze: (text: string) => void;
   isAnalyzing: boolean;
   error: string | null;
   setupRequired?: boolean;
 }
 
-export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired }: RequestInputProps) {
+export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired }: Props) {
   const [text, setText] = useState('');
-
-  const handleSubmit = () => {
-    const trimmed = text.trim();
-    if (trimmed.length < 10 || isAnalyzing) return;
-    onAnalyze(trimmed);
-  };
-
-  const isOverLimit = text.length > MAX_CHARS;
-  const canSubmit = text.trim().length >= 10 && !isOverLimit && !isAnalyzing;
+  const over = text.length > 5000;
+  const canSubmit = text.trim().length >= 10 && !over && !isAnalyzing;
 
   return (
-    <div className={cn(
-      'rounded-2xl border transition-all duration-200',
-      isAnalyzing
-        ? 'bg-[#111827] border-violet-500/30 shadow-lg shadow-violet-900/10'
-        : error
-        ? 'bg-[#111827] border-red-500/30'
-        : 'bg-[#111827] border-[#1f2a45] hover:border-[#2a3a5c]'
-    )}>
+    <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.05)' }}>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && canSubmit) onAnalyze(text.trim()); }}
+        disabled={isAnalyzing}
+        placeholder="Hey! Can you design a logo for my brand? Also add some social media posts and a website. Need it pretty soon, let me know how much..."
+        rows={5}
+        style={{
+          width: '100%', display: 'block', resize: 'none',
+          border: 'none', outline: 'none',
+          padding: '16px 18px', fontSize: 14, lineHeight: 1.65,
+          color: '#1A2332', background: 'transparent',
+          fontFamily: 'inherit', opacity: isAnalyzing ? 0.6 : 1,
+        }}
+      />
 
-      {/* ── Header ─────────────────────────────── */}
-      <div className="flex items-center gap-3 px-5 pt-4 pb-3">
-        <div className="w-7 h-7 rounded-lg bg-[#1a2035] border border-[#1f2a45] flex items-center justify-center flex-shrink-0">
-          <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-        </div>
-        <span className="text-sm font-semibold text-slate-200">Client Message</span>
-      </div>
-
-      {/* ── Textarea ───────────────────────────── */}
-      <div className="px-5 pb-2">
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder='e.g. "Hey, can you make a logo for my brand? Also add some social media posts and a website..."'
-          disabled={isAnalyzing}
-          rows={5}
-          onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) handleSubmit(); }}
-          className={cn(
-            'w-full bg-transparent text-sm text-slate-200 placeholder:text-slate-600',
-            'resize-none outline-none border-none ring-0',
-            'leading-relaxed',
-            isAnalyzing && 'opacity-60 cursor-not-allowed'
-          )}
-        />
-      </div>
-
-      {/* ── Toolbar ────────────────────────────── */}
-      <div className="flex items-center justify-between px-5 py-3 border-t border-[#1f2a45]">
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setText(EXAMPLE_REQUEST)}
-            disabled={isAnalyzing}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-violet-400 hover:text-violet-300 hover:bg-violet-500/10 rounded-lg transition-colors disabled:opacity-40"
-          >
-            <Lightbulb className="w-3.5 h-3.5" />
-            Load example
-          </button>
-
-          {text && (
+      {/* Footer */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 14px 12px', borderTop: '1px solid #F1F1EC', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 11, color: '#9CA3AF', fontWeight: 500 }}>Try a sample:</span>
+          {SAMPLES.map((s) => (
             <button
-              onClick={() => setText('')}
+              key={s.label}
+              onClick={() => setText(s.text)}
               disabled={isAnalyzing}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-slate-500 hover:text-slate-300 hover:bg-[#1a2035] rounded-lg transition-colors disabled:opacity-40"
+              style={{
+                padding: '3px 10px', borderRadius: 20,
+                fontSize: 11, fontWeight: 500, cursor: 'pointer',
+                background: '#F9FAF8', border: '1px solid #E2E8E0',
+                color: '#374151', transition: 'all 0.15s',
+              }}
+              onMouseEnter={(e) => { const b = e.currentTarget; b.style.borderColor = '#0D9488'; b.style.color = '#0D9488'; b.style.background = '#E6F4F3'; }}
+              onMouseLeave={(e) => { const b = e.currentTarget; b.style.borderColor = '#E2E8E0'; b.style.color = '#374151'; b.style.background = '#F9FAF8'; }}
             >
-              <X className="w-3.5 h-3.5" />
-              Clear
+              {s.label}
             </button>
-          )}
+          ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {text.length > 0 && (
-            <span className={cn(
-              'text-xs tabular-nums',
-              isOverLimit ? 'text-red-400 font-medium' : text.length > MAX_CHARS * 0.8 ? 'text-amber-400' : 'text-slate-600'
-            )}>
-              {text.length.toLocaleString()}/{MAX_CHARS.toLocaleString()}
+            <span style={{ fontSize: 11, color: over ? '#DC2626' : '#9CA3AF' }}>
+              {text.length}/5000
             </span>
           )}
-
-          <Button
-            onClick={handleSubmit}
+          <button
+            onClick={() => canSubmit && onAnalyze(text.trim())}
             disabled={!canSubmit}
-            className="gap-2 h-9 px-4 bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium rounded-xl shadow-md shadow-violet-900/30"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 7,
+              padding: '9px 18px', borderRadius: 8, border: 'none',
+              cursor: canSubmit ? 'pointer' : 'default',
+              fontSize: 13, fontWeight: 600, color: 'white',
+              background: canSubmit ? '#0D9488' : '#9CA3AF',
+              boxShadow: canSubmit ? '0 2px 8px rgba(13,148,136,0.3)' : 'none',
+              transition: 'all 0.15s', whiteSpace: 'nowrap',
+            }}
           >
-            {isAnalyzing ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>Analysing...</span>
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Analyse Brief</span>
-                <span className="opacity-70">→</span>
-              </>
-            )}
-          </Button>
+            {isAnalyzing
+              ? <><Loader2 size={13} className="spin" /> Analysing...</>
+              : <><Sparkles size={13} /> Analyse Brief →</>
+            }
+          </button>
         </div>
       </div>
 
-      {/* ── Progress bar (analyzing) ────────────── */}
+      {/* Analyzing */}
       {isAnalyzing && (
-        <div className="px-5 pb-4">
-          <div className="flex items-center gap-3 mb-2.5">
-            <Loader2 className="w-4 h-4 text-violet-400 animate-spin flex-shrink-0" />
+        <div style={{ padding: '10px 18px 14px', background: '#F0FDF9', borderTop: '1px solid #CCFBF1' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+            <Loader2 size={14} color="#0D9488" className="spin" />
             <div>
-              <p className="text-sm font-medium text-violet-300">Understanding your project requirements...</p>
-              <p className="text-xs text-slate-500 mt-0.5">AI is analyzing the client message • This may take a few seconds</p>
+              <p style={{ fontSize: 13, fontWeight: 500, color: '#0D9488' }}>Understanding your project requirements...</p>
+              <p style={{ fontSize: 11, color: '#6B7280', marginTop: 1 }}>AI is analysing the client message</p>
             </div>
           </div>
-          <div className="h-0.5 bg-[#1f2a45] rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-violet-600 to-violet-400 rounded-full animate-progress" />
+          <div style={{ height: 3, background: '#CCFBF1', borderRadius: 99, overflow: 'hidden' }}>
+            <div className="anim-progress" style={{ height: '100%', background: '#0D9488', borderRadius: 99 }} />
           </div>
         </div>
       )}
 
-      {/* ── Error state ─────────────────────────── */}
+      {/* Error */}
       {error && !isAnalyzing && (
-        <div className="mx-5 mb-4 flex items-start gap-3 bg-red-500/8 border border-red-500/20 rounded-xl px-4 py-3">
-          <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-red-300">Analysis failed</p>
-            <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{error}</p>
+        <div style={{ margin: '0 14px 12px', padding: '10px 14px', borderRadius: 8, background: '#FEF2F2', border: '1px solid #FECACA', display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+          <AlertCircle size={14} color="#DC2626" style={{ flexShrink: 0, marginTop: 1 }} />
+          <div>
+            <p style={{ fontSize: 13, fontWeight: 500, color: '#991B1B' }}>Analysis failed</p>
+            <p style={{ fontSize: 12, color: '#B91C1C', marginTop: 2, lineHeight: 1.4 }}>{error}</p>
             {setupRequired && (
-              <a href="#setup" className="inline-flex items-center gap-1 text-xs text-violet-400 hover:text-violet-300 mt-1.5 transition-colors">
-                <ExternalLink className="w-3 h-3" />
-                View setup instructions
+              <a href="#setup" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: '#0D9488', marginTop: 4, textDecoration: 'none' }}>
+                <ExternalLink size={11} /> View setup instructions
               </a>
             )}
           </div>

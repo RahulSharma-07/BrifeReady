@@ -1,72 +1,52 @@
 'use client';
 
-import { HelpCircle, Quote, Lightbulb, Zap } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import type { UnclearRequirement } from '@/types/analysis';
-import { Badge } from '@/components/ui/badge';
 
-interface Props { items: UnclearRequirement[]; }
-
-export default function UnclearList({ items }: Props) {
-  if (items.length === 0) {
-    return (
-      <div className="rounded-xl bg-[#0d1526] border border-[#1f2a45] p-8 text-center">
-        <p className="text-sm text-slate-500">No unclear requirements detected.</p>
-      </div>
-    );
-  }
-
+export default function UnclearList({ items }: { items: UnclearRequirement[] }) {
+  if (!items.length) return <Empty msg="No unclear requirements detected." />;
   return (
-    <div className="space-y-2.5 animate-fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {items.map((item) => (
-        <div key={item.id} className="rounded-xl border border-red-500/15 bg-red-500/5 p-4 hover:border-red-500/25 transition-all duration-200">
-          {/* Title */}
-          <div className="flex items-start justify-between gap-3 mb-2">
-            <div className="flex items-center gap-2.5">
-              <HelpCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-px" />
-              <h4 className="text-sm font-semibold text-slate-100">{item.title}</h4>
+        <div key={item.id} style={{ borderRadius: 10, border: '1px solid #FECACA', background: '#FEF2F2', padding: '12px 14px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <HelpCircle size={14} color="#EF4444" style={{ flexShrink: 0 }} />
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>{item.title}</span>
             </div>
-            <Badge variant="missing">Unclear</Badge>
+            <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: '#FEE2E2', color: '#DC2626', flexShrink: 0 }}>Unclear</span>
           </div>
-
-          <p className="text-xs text-slate-400 leading-relaxed ml-[26px] mb-3">{item.description}</p>
-
-          {/* Source */}
+          <p style={{ fontSize: 12, color: '#374151', marginLeft: 22, lineHeight: 1.5, marginBottom: 8 }}>{item.description}</p>
           {item.source_phrase && (
-            <div className="ml-[26px] flex items-start gap-2.5 rounded-lg bg-red-900/10 border border-red-500/15 px-3 py-2.5 mb-3">
-              <Quote className="w-3.5 h-3.5 text-red-300 flex-shrink-0 mt-px" />
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-red-400/70 block mb-1">Source phrase</span>
-                <span className="text-xs text-slate-300 italic">&ldquo;{item.source_phrase}&rdquo;</span>
-              </div>
+            <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: '#FEE2E2', border: '1px solid #FCA5A5', marginBottom: 8 }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: '#DC2626', display: 'block', marginBottom: 2 }}>Source phrase</span>
+              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
             </div>
           )}
-
-          {/* Details grid */}
-          <div className="ml-[26px] grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
-            <div className="rounded-lg bg-[#111827] border border-[#1f2a45] p-3">
-              <div className="flex items-center gap-1.5 mb-1.5">
-                <Lightbulb className="w-3 h-3 text-amber-400" />
-                <span className="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">Why unclear</span>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed">{item.why_unclear}</p>
-            </div>
-            <div className="rounded-lg bg-[#111827] border border-[#1f2a45] p-3">
-              <div className="flex items-center gap-1.5 mb-1.5">
-                <Zap className="w-3 h-3 text-blue-400" />
-                <span className="text-[11px] font-semibold text-blue-300 uppercase tracking-wide">Impact</span>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed">{item.impact}</p>
-            </div>
+          <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <InfoBox label="Why unclear" value={item.why_unclear} />
+            <InfoBox label="Impact" value={item.impact} />
           </div>
-
           {item.decision_needed && (
-            <div className="ml-[26px] rounded-lg bg-violet-900/15 border border-violet-500/15 px-3 py-2.5">
-              <span className="text-[11px] font-semibold text-violet-300 uppercase tracking-wide block mb-1">Decision needed</span>
-              <p className="text-xs text-slate-300 leading-relaxed">{item.decision_needed}</p>
+            <div style={{ marginLeft: 22, marginTop: 8, padding: '7px 11px', borderRadius: 7, background: '#F5F3FF', border: '1px solid #C4B5FD' }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: '#7C3AED', display: 'block', marginBottom: 2 }}>Decision needed</span>
+              <span style={{ fontSize: 12, color: '#374151' }}>{item.decision_needed}</span>
             </div>
           )}
         </div>
       ))}
     </div>
   );
+}
+
+function InfoBox({ label, value }: { label: string; value: string }) {
+  return (
+    <div style={{ padding: '8px 10px', borderRadius: 7, background: 'white', border: '1px solid #FEE2E2' }}>
+      <span style={{ fontSize: 10, fontWeight: 600, color: '#9CA3AF', display: 'block', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>
+      <span style={{ fontSize: 11, color: '#374151', lineHeight: 1.4 }}>{value}</span>
+    </div>
+  );
+}
+function Empty({ msg }: { msg: string }) {
+  return <div style={{ padding: 24, textAlign: 'center', fontSize: 13, color: '#9CA3AF' }}>{msg}</div>;
 }

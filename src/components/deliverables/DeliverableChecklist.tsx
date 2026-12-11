@@ -2,135 +2,72 @@
 
 import { useState } from 'react';
 import { CheckSquare, Square, Plus, Trash2, Copy, Check } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ChecklistItem } from '@/types/project';
-import { generateId, cn } from '@/lib/utils';
+import { generateId } from '@/lib/utils';
 
-interface Props {
-  items: ChecklistItem[];
-  onUpdate: (items: ChecklistItem[]) => void;
-}
+interface Props { items: ChecklistItem[]; onUpdate: (i: ChecklistItem[]) => void; }
 
 export default function DeliverableChecklist({ items, onUpdate }: Props) {
   const [copied, setCopied] = useState(false);
   const [newItem, setNewItem] = useState('');
 
-  const toggle = (id: string) =>
-    onUpdate(items.map((item) => (item.id === id ? { ...item, checked: !item.checked } : item)));
-
-  const del = (id: string) => onUpdate(items.filter((item) => item.id !== id));
-
+  const toggle = (id: string) => onUpdate(items.map((i) => i.id === id ? { ...i, checked: !i.checked } : i));
+  const del = (id: string) => onUpdate(items.filter((i) => i.id !== id));
   const add = () => {
     if (!newItem.trim()) return;
-    onUpdate([...items, {
-      id: generateId('chk'),
-      title: newItem.trim(),
-      description: '',
-      status: 'to_be_confirmed',
-      related_requirement_ids: [],
-      checked: false,
-    }]);
+    onUpdate([...items, { id: generateId('chk'), title: newItem.trim(), description: '', status: 'to_be_confirmed', related_requirement_ids: [], checked: false }]);
     setNewItem('');
   };
-
-  const copyList = async () => {
-    const text = items.map((i) => `[${i.checked ? 'x' : ' '}] ${i.title}`).join('\n');
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copy = async () => {
+    await navigator.clipboard.writeText(items.map((i) => `[${i.checked ? 'x' : ' '}] ${i.title}`).join('\n'));
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
   };
 
   const done = items.filter((i) => i.checked).length;
 
   return (
-    <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-[#1f2a45]">
+    <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid #F1F1EC' }}>
         <div>
-          <h3 className="text-sm font-semibold text-slate-100">Deliverables Checklist</h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            {done}/{items.length} complete
-          </p>
+          <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Deliverables Checklist</p>
+          <p style={{ fontSize: 11, color: '#9CA3AF', marginTop: 1 }}>{done}/{items.length} complete</p>
         </div>
-        <Button variant="ghost" size="sm" onClick={copyList} className="gap-1.5 text-xs">
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-          {copied ? 'Copied!' : 'Copy'}
-        </Button>
+        <button onClick={copy} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer' }}>
+          {copied ? <Check size={12} color="#10B981" /> : <Copy size={12} />}{copied ? 'Copied!' : 'Copy'}
+        </button>
       </div>
 
-      {/* Progress bar */}
       {items.length > 0 && (
-        <div className="px-5 pt-3">
-          <div className="h-1 bg-[#1a2035] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-500"
-              style={{ width: `${items.length > 0 ? (done / items.length) * 100 : 0}%` }}
-            />
+        <div style={{ padding: '10px 18px 2px' }}>
+          <div style={{ height: 3, background: '#F1F1EC', borderRadius: 99, overflow: 'hidden' }}>
+            <div style={{ height: '100%', background: '#0D9488', borderRadius: 99, width: `${(done / items.length) * 100}%`, transition: 'width 0.4s' }} />
           </div>
         </div>
       )}
 
-      {/* Items */}
-      <div className="p-4 space-y-1.5">
-        {items.length === 0 && (
-          <p className="text-sm text-slate-600 text-center py-4">No deliverables yet.</p>
-        )}
-
+      <div style={{ padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 4 }}>
         {items.map((item) => (
-          <div
-            key={item.id}
-            onClick={() => toggle(item.id)}
-            className={cn(
-              'flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-150 group',
-              item.checked
-                ? 'bg-emerald-500/8 border-emerald-500/15'
-                : 'bg-[#0d1526] border-[#1f2a45] hover:border-[#2a3a5c]'
-            )}
-          >
-            <div className="flex-shrink-0 mt-0.5">
-              {item.checked
-                ? <CheckSquare className="w-4 h-4 text-emerald-400" />
-                : <Square className="w-4 h-4 text-slate-600 group-hover:text-slate-400 transition-colors" />}
+          <div key={item.id} onClick={() => toggle(item.id)} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 10px', borderRadius: 8, cursor: 'pointer', background: item.checked ? '#F0FDF4' : '#FAFAFA', border: `1px solid ${item.checked ? '#D1FAE5' : '#F1F1EC'}`, transition: 'all 0.15s' }}>
+            <div style={{ flexShrink: 0 }}>
+              {item.checked ? <CheckSquare size={15} color="#10B981" /> : <Square size={15} color="#9CA3AF" />}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className={cn('text-sm leading-snug', item.checked ? 'line-through text-slate-600' : 'text-slate-200')}>
-                {item.title}
-              </p>
-              {item.description && (
-                <p className="text-xs text-slate-600 mt-0.5">{item.description}</p>
-              )}
-            </div>
-            <div className="flex items-center gap-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
-              <span className={cn(
-                'text-[10px] font-semibold px-2 py-0.5 rounded-full hidden sm:inline',
-                item.status === 'confirmed'
-                  ? 'bg-emerald-500/15 text-emerald-300'
-                  : 'bg-amber-500/15 text-amber-300'
-              )}>
-                {item.status === 'confirmed' ? 'Confirmed' : 'TBC'}
-              </span>
-              <button
-                onClick={() => del(item.id)}
-                className="p-1 text-slate-700 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all rounded"
-              >
-                <Trash2 className="w-3 h-3" />
-              </button>
-            </div>
+            <span style={{ flex: 1, fontSize: 13, color: item.checked ? '#6B7280' : '#1A2332', textDecoration: item.checked ? 'line-through' : 'none' }}>{item.title}</span>
+            <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 20, background: item.status === 'confirmed' ? '#ECFDF5' : '#FEF3C7', color: item.status === 'confirmed' ? '#059669' : '#D97706' }}>
+              {item.status === 'confirmed' ? 'Confirmed' : 'TBC'}
+            </span>
+            <button onClick={(e) => { e.stopPropagation(); del(item.id); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#D1D5DB', display: 'flex', padding: 2 }}>
+              <Trash2 size={12} />
+            </button>
           </div>
         ))}
 
-        {/* Add new */}
-        <div className="flex items-center gap-2 pt-2">
-          <input
-            className="flex-1 bg-[#0d1526] border border-[#1f2a45] rounded-xl px-3 py-2 text-sm text-slate-200 placeholder:text-slate-600 outline-none focus:border-violet-500/40 transition-colors"
+        <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+          <input value={newItem} onChange={(e) => setNewItem(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()}
             placeholder="Add a deliverable..."
-            value={newItem}
-            onChange={(e) => setNewItem(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && add()}
-          />
-          <Button variant="outline" size="sm" onClick={add} disabled={!newItem.trim()} className="h-9 px-3">
-            <Plus className="w-4 h-4" />
-          </Button>
+            style={{ flex: 1, border: '1px solid #E2E8E0', borderRadius: 8, padding: '8px 12px', fontSize: 13, outline: 'none', fontFamily: 'inherit', color: '#1A2332', background: '#FAFAFA' }} />
+          <button onClick={add} disabled={!newItem.trim()} style={{ padding: '8px 14px', borderRadius: 8, background: newItem.trim() ? '#0D9488' : '#E2E8E0', border: 'none', cursor: newItem.trim() ? 'pointer' : 'default', color: newItem.trim() ? 'white' : '#9CA3AF', display: 'flex', alignItems: 'center' }}>
+            <Plus size={15} />
+          </button>
         </div>
       </div>
     </div>

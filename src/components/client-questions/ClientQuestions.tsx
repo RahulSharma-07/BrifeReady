@@ -2,8 +2,13 @@
 
 import { useState } from 'react';
 import { MessageSquare, Copy, Check, Trash2, RefreshCw, Edit3 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ClientQuestionItem } from '@/types/project';
+
+const P_STYLE: Record<string, { dot: string; badge: string; badgeText: string }> = {
+  high:   { dot: '#EF4444', badge: '#FEF2F2', badgeText: '#DC2626' },
+  medium: { dot: '#F59E0B', badge: '#FFFBEB', badgeText: '#D97706' },
+  low:    { dot: '#3B82F6', badge: '#EFF6FF', badgeText: '#2563EB' },
+};
 
 interface Props {
   questions: ClientQuestionItem[];
@@ -12,153 +17,111 @@ interface Props {
   isRegenerating?: boolean;
 }
 
-const priorityStyle = {
-  high:   { dot: 'bg-red-400',   badge: 'bg-red-500/15 text-red-300 ring-1 ring-red-500/20',   num: 'bg-red-500/15 text-red-300' },
-  medium: { dot: 'bg-amber-400', badge: 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/20', num: 'bg-amber-500/15 text-amber-300' },
-  low:    { dot: 'bg-blue-400',  badge: 'bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/20',  num: 'bg-blue-500/15 text-blue-300' },
-};
-
 export default function ClientQuestions({ questions, onUpdate, onRegenerate, isRegenerating }: Props) {
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
 
-  const sorted = [...questions].sort((a, b) => {
-    const order = { high: 0, medium: 1, low: 2 };
-    return order[a.priority] - order[b.priority];
-  });
+  const sorted = [...questions].sort((a, b) => ({ high: 0, medium: 1, low: 2 }[a.priority] - { high: 0, medium: 1, low: 2 }[b.priority]));
 
   const copyAll = async () => {
     const text = sorted.map((q, i) => `${i + 1}. ${q.question}`).join('\n');
     await navigator.clipboard.writeText(text);
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+    setCopiedAll(true); setTimeout(() => setCopiedAll(false), 2000);
   };
 
   const copyAsMessage = async () => {
-    const lines = [
-      'Hi! Before we start, I have a few quick questions:',
-      '',
-      ...sorted.map((q, i) => `${i + 1}. ${q.question}`),
-      '',
-      'Thanks in advance!',
-    ];
+    const lines = ['Hi! Before we start, I have a few quick questions:', '', ...sorted.map((q, i) => `${i + 1}. ${q.question}`), '', 'Thanks!'];
     await navigator.clipboard.writeText(lines.join('\n'));
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+    setCopiedAll(true); setTimeout(() => setCopiedAll(false), 2000);
   };
 
   const copyOne = async (q: ClientQuestionItem) => {
     await navigator.clipboard.writeText(q.question);
-    setCopiedId(q.id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const startEdit = (q: ClientQuestionItem) => {
-    setEditingId(q.id);
-    setEditText(q.question);
+    setCopiedId(q.id); setTimeout(() => setCopiedId(null), 2000);
   };
 
   const saveEdit = (id: string) => {
-    onUpdate(questions.map((q) => (q.id === id ? { ...q, question: editText } : q)));
+    onUpdate(questions.map((q) => q.id === id ? { ...q, question: editText } : q));
     setEditingId(null);
   };
 
-  const del = (id: string) => onUpdate(questions.filter((q) => q.id !== id));
-
   return (
-    <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] overflow-hidden">
+    <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', overflow: 'hidden' }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-[#1f2a45]">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-[#1a2035] border border-[#1f2a45] flex items-center justify-center">
-            <MessageSquare className="w-4 h-4 text-slate-400" />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid #F1F1EC' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <MessageSquare size={15} color="#6B7280" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">Questions to Ask</h3>
-            <p className="text-xs text-slate-500">{questions.length} prioritised questions for your client</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Questions to Ask</p>
+            <p style={{ fontSize: 11, color: '#9CA3AF' }}>{questions.length} prioritised questions for your client</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', gap: 7 }}>
           {onRegenerate && (
-            <Button variant="ghost" size="sm" onClick={onRegenerate} disabled={isRegenerating} className="gap-1.5 text-xs">
-              <RefreshCw className={`w-3.5 h-3.5 ${isRegenerating ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Regenerate</span>
-            </Button>
+            <Btn onClick={onRegenerate} icon={<RefreshCw size={12} className={isRegenerating ? 'spin' : ''} />}>Regenerate</Btn>
           )}
-          <Button variant="ghost" size="sm" onClick={copyAsMessage} className="gap-1.5 text-xs hidden sm:flex">
-            <MessageSquare className="w-3.5 h-3.5" />
-            As message
-          </Button>
-          <Button variant="outline" size="sm" onClick={copyAll} className="gap-1.5 text-xs">
-            {copiedAll ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            Copy All
-          </Button>
+          <Btn onClick={copyAsMessage} icon={<MessageSquare size={12} />}>As message</Btn>
+          <BtnTeal onClick={copyAll} icon={copiedAll ? <Check size={12} /> : <Copy size={12} />}>Copy All</BtnTeal>
         </div>
       </div>
 
-      {/* Questions list */}
-      <div className="p-4 space-y-2">
-        {sorted.length === 0 ? (
-          <p className="text-sm text-slate-500 text-center py-6">No questions generated.</p>
-        ) : (
-          sorted.map((q, i) => {
-            const style = priorityStyle[q.priority];
-            return (
-              <div
-                key={q.id}
-                className="flex items-start gap-3 p-3.5 rounded-xl bg-[#0d1526] border border-[#1f2a45] hover:border-[#2a3a5c] transition-all duration-150 group"
-              >
-                {/* Number badge */}
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 ${style.num}`}>
-                  {i + 1}
-                </div>
-
-                {/* Question text */}
-                <div className="flex-1 min-w-0">
-                  {editingId === q.id ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        className="flex-1 bg-[#111827] border border-violet-500/40 rounded-lg px-3 py-1.5 text-sm text-slate-200 outline-none"
-                        value={editText}
-                        onChange={(e) => setEditText(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') saveEdit(q.id);
-                          if (e.key === 'Escape') setEditingId(null);
-                        }}
-                        autoFocus
-                      />
-                      <Button size="sm" onClick={() => saveEdit(q.id)} className="h-7 text-xs px-2.5">Save</Button>
-                      <Button variant="ghost" size="sm" onClick={() => setEditingId(null)} className="h-7 text-xs px-2">Cancel</Button>
-                    </div>
-                  ) : (
-                    <p className="text-sm text-slate-200 leading-relaxed">{q.question}</p>
-                  )}
-                </div>
-
-                {/* Priority + actions */}
-                <div className="flex items-center gap-1.5 flex-shrink-0">
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full capitalize hidden sm:inline-flex ${style.badge}`}>
-                    {q.priority}
-                  </span>
-                  <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => startEdit(q)} className="p-1.5 text-slate-600 hover:text-slate-200 rounded-lg hover:bg-[#1a2035] transition-colors">
-                      <Edit3 className="w-3 h-3" />
-                    </button>
-                    <button onClick={() => copyOne(q)} className="p-1.5 text-slate-600 hover:text-slate-200 rounded-lg hover:bg-[#1a2035] transition-colors">
-                      {copiedId === q.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                    </button>
-                    <button onClick={() => del(q.id)} className="p-1.5 text-slate-600 hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors">
-                      <Trash2 className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
+      {/* List */}
+      <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {sorted.map((q, i) => {
+          const ps = P_STYLE[q.priority];
+          return (
+            <div key={q.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, border: '1px solid #F1F1EC', background: '#FAFAFA' }}>
+              {/* Number */}
+              <div style={{ width: 24, height: 24, borderRadius: '50%', background: ps.badge, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: ps.badgeText }}>{i + 1}</span>
               </div>
-            );
-          })
-        )}
+
+              {/* Text */}
+              {editingId === q.id ? (
+                <div style={{ flex: 1, display: 'flex', gap: 7 }}>
+                  <input value={editText} onChange={(e) => setEditText(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') saveEdit(q.id); if (e.key === 'Escape') setEditingId(null); }}
+                    autoFocus
+                    style={{ flex: 1, border: '1px solid #0D9488', borderRadius: 7, padding: '5px 10px', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
+                  <button onClick={() => saveEdit(q.id)} style={{ padding: '5px 10px', borderRadius: 7, background: '#0D9488', border: 'none', fontSize: 12, fontWeight: 600, color: 'white', cursor: 'pointer' }}>Save</button>
+                  <button onClick={() => setEditingId(null)} style={{ padding: '5px 10px', borderRadius: 7, background: 'white', border: '1px solid #E2E8E0', fontSize: 12, cursor: 'pointer' }}>Cancel</button>
+                </div>
+              ) : (
+                <span style={{ flex: 1, fontSize: 13, color: '#1A2332', lineHeight: 1.5 }}>{q.question}</span>
+              )}
+
+              {/* Priority + actions */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: ps.badge, color: ps.badgeText, textTransform: 'capitalize' }}>{q.priority}</span>
+                <button onClick={() => { setEditingId(q.id); setEditText(q.question); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF', display: 'flex', padding: 3 }}><Edit3 size={12} /></button>
+                <button onClick={() => copyOne(q)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF', display: 'flex', padding: 3 }}>
+                  {copiedId === q.id ? <Check size={12} color="#10B981" /> : <Copy size={12} />}
+                </button>
+                <button onClick={() => onUpdate(questions.filter((x) => x.id !== q.id))} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF', display: 'flex', padding: 3 }}><Trash2 size={12} /></button>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
+  );
+}
+
+function Btn({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer' }}>
+      {icon}{children}
+    </button>
+  );
+}
+function BtnTeal({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', border: 'none', cursor: 'pointer' }}>
+      {icon}{children}
+    </button>
   );
 }

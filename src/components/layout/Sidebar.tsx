@@ -3,173 +3,142 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, FolderOpen, Settings, LogIn, UserPlus, LogOut, Sparkles, X, Zap } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
+
+const NAV = [
+  { label: 'Home',      href: '/',        icon: Home },
+  { label: 'My Briefs', href: '/projects', icon: FolderOpen },
+  { label: 'Settings',  href: '/settings', icon: Settings },
+];
 
 interface SidebarProps {
   mobileOpen?: boolean;
   onMobileClose?: () => void;
 }
 
-const navItems = [
-  { label: 'Home', href: '/', icon: Home },
-  { label: 'My Briefs', href: '/projects', icon: FolderOpen },
-  { label: 'Settings', href: '/settings', icon: Settings },
-];
-
-export default function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
+function Inner({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
   const { user, loading, signOut } = useAuth();
 
-  const SidebarContent = () => (
-    <div className="flex flex-col h-full overflow-hidden">
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
 
-      {/* ── Logo ─────────────────────────────── */}
-      <div className="flex items-center justify-between px-4 py-4 border-b border-[#1f2a45]">
-        <Link
-          href="/"
-          onClick={onMobileClose}
-          className="flex items-center gap-2.5 group"
-        >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-violet-800 flex items-center justify-center shadow-lg shadow-violet-900/50 group-hover:shadow-violet-700/50 transition-shadow">
-            <Sparkles className="w-4 h-4 text-white" />
+      {/* Logo */}
+      <div style={{ padding: '18px 16px 14px', borderBottom: '1px solid rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none' }}>
+          <div style={{ width: 30, height: 30, borderRadius: 8, background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Sparkles size={15} color="white" />
           </div>
-          <div className="flex items-baseline gap-0.5">
-            <span className="font-bold text-white text-[15px] tracking-tight">Brief</span>
-            <span className="font-bold text-violet-400 text-[15px] tracking-tight">Ready</span>
-          </div>
+          <span style={{ fontWeight: 700, fontSize: 15, color: 'white', letterSpacing: '-0.3px' }}>
+            Brief<span style={{ color: '#5EEAD4' }}>Ready</span>
+          </span>
         </Link>
-
-        {onMobileClose && (
-          <button
-            onClick={onMobileClose}
-            className="lg:hidden p-1 text-slate-500 hover:text-slate-200 rounded-lg hover:bg-[#1f2a45] transition-colors"
-          >
-            <X className="w-4 h-4" />
+        {onClose && (
+          <button onClick={onClose} className="lg:hidden" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', padding: 4 }}>
+            <X size={15} />
           </button>
         )}
       </div>
 
-      {/* ── Navigation ───────────────────────── */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-        {navItems.map(({ label, href, icon: Icon }) => {
-          const active =
-            pathname === href ||
-            (href === '/projects' && pathname.startsWith('/projects'));
+      {/* Nav */}
+      <nav style={{ flex: 1, padding: '10px 8px', display: 'flex', flexDirection: 'column', gap: 1, overflowY: 'auto' }}>
+        {NAV.map(({ label, href, icon: Icon }) => {
+          const active = pathname === href || (href === '/projects' && pathname.startsWith('/projects'));
           return (
-            <Link
-              key={href}
-              href={href}
-              onClick={onMobileClose}
-              className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group',
-                active
-                  ? 'bg-violet-600/15 text-violet-300 shadow-sm'
-                  : 'text-slate-400 hover:bg-[#1a2035] hover:text-slate-200'
-              )}
-            >
-              <Icon
-                className={cn(
-                  'w-4 h-4 flex-shrink-0 transition-colors',
-                  active ? 'text-violet-400' : 'text-slate-500 group-hover:text-slate-300'
-                )}
-              />
+            <Link key={href} href={href} onClick={onClose} style={{
+              display: 'flex', alignItems: 'center', gap: 9,
+              padding: '8px 10px', borderRadius: 8, textDecoration: 'none',
+              fontSize: 13, fontWeight: 500,
+              background: active ? 'rgba(13,148,136,0.14)' : 'transparent',
+              color: active ? '#5EEAD4' : 'rgba(255,255,255,0.55)',
+              transition: 'all 0.15s',
+            }}>
+              <Icon size={14} style={{ color: active ? '#0D9488' : 'rgba(255,255,255,0.35)', flexShrink: 0 }} />
               {label}
-              {active && (
-                <div className="ml-auto w-1.5 h-1.5 rounded-full bg-violet-400" />
-              )}
+              {active && <div style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#0D9488' }} />}
             </Link>
           );
         })}
       </nav>
 
-      {/* ── Bottom section ────────────────────── */}
-      <div className="px-3 pb-4 space-y-3">
-
+      {/* Bottom */}
+      <div style={{ padding: '0 8px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {/* Promo card */}
-        <div className="rounded-xl bg-gradient-to-br from-violet-900/30 via-violet-800/20 to-indigo-900/20 border border-violet-500/15 p-3.5">
-          <div className="flex items-center gap-2 mb-1.5">
-            <div className="w-5 h-5 rounded-md bg-violet-600/30 flex items-center justify-center">
-              <Zap className="w-3 h-3 text-violet-400" />
+        <div style={{ borderRadius: 10, padding: '12px', background: 'rgba(13,148,136,0.1)', border: '1px solid rgba(13,148,136,0.18)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
+            <div style={{ width: 20, height: 20, borderRadius: 5, background: 'rgba(13,148,136,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Zap size={11} color="#5EEAD4" />
             </div>
-            <span className="text-xs font-semibold text-violet-300">Turn vague requests</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#5EEAD4' }}>Turn vague requests</span>
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed">into clear project briefs ✨</p>
+          <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.4 }}>into clear project briefs</p>
+          <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>with clients.</p>
         </div>
 
         {/* Auth */}
         {!loading && (
-          <>
-            {user ? (
-              <div className="space-y-1">
-                <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#1a2035] border border-[#1f2a45]">
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
-                    {user.email?.[0]?.toUpperCase() ?? 'U'}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-slate-200 truncate">
-                      {user.user_metadata?.full_name || user.email}
-                    </p>
-                    <p className="text-[10px] text-slate-500 truncate">{user.email}</p>
-                  </div>
+          user ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 8, background: 'rgba(255,255,255,0.05)' }}>
+                <div style={{ width: 26, height: 26, borderRadius: '50%', background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+                  {user.email?.[0]?.toUpperCase() ?? 'U'}
                 </div>
-                <button
-                  onClick={signOut}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-slate-400 hover:text-slate-200 hover:bg-[#1a2035] rounded-xl transition-colors"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  Sign out
-                </button>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 11, fontWeight: 500, color: 'rgba(255,255,255,0.8)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.user_metadata?.full_name || user.email}</div>
+                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
+                </div>
               </div>
-            ) : (
-              <div className="space-y-2">
-                <Link
-                  href="/login"
-                  onClick={onMobileClose}
-                  className="flex items-center justify-center gap-2 w-full px-3 py-2 text-xs font-medium text-slate-300 bg-[#1a2035] hover:bg-[#1f2a45] border border-[#1f2a45] hover:border-[#2a3a5c] rounded-xl transition-all"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  Sign In
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={onMobileClose}
-                  className="flex items-center justify-center gap-2 w-full px-3 py-2 text-xs font-medium text-white bg-violet-600 hover:bg-violet-700 rounded-xl transition-colors shadow-sm shadow-violet-900/40"
-                >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  Sign Up Free
-                </Link>
+              <button onClick={signOut} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '7px 10px', borderRadius: 8, fontSize: 11, color: 'rgba(255,255,255,0.4)', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
+                <LogOut size={12} /> Sign out
+              </button>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+              <Link href="/login" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)', textDecoration: 'none', background: 'transparent' }}>
+                <LogIn size={13} /> Sign In
+              </Link>
+              <Link href="/signup" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', textDecoration: 'none', boxShadow: '0 2px 8px rgba(13,148,136,0.3)' }}>
+                <UserPlus size={13} /> Sign Up Free
+              </Link>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px' }}>
+                <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.4)', flexShrink: 0 }}>G</div>
+                <div>
+                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', fontWeight: 500 }}>Guest Workspace</div>
+                  <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)' }}>Free plan</div>
+                </div>
               </div>
-            )}
-          </>
+            </div>
+          )
         )}
       </div>
     </div>
   );
+}
 
+export default function Sidebar({ mobileOpen = false, onMobileClose }: SidebarProps) {
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:flex flex-col w-56 min-h-screen bg-[#0d1120] border-r border-[#1f2a45] fixed left-0 top-0 z-30">
-        <SidebarContent />
+      {/* Desktop */}
+      <aside style={{ width: 220, background: '#14243A', borderRight: '1px solid rgba(255,255,255,0.06)', position: 'fixed', left: 0, top: 0, height: '100vh', zIndex: 30, display: 'none' }} className="lg:block">
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}><Inner /></div>
       </aside>
 
-      {/* Mobile overlay */}
+      {/* Mobile backdrop */}
       {mobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
-          onClick={onMobileClose}
-        />
+        <div onClick={onMobileClose} style={{ position: 'fixed', inset: 0, zIndex: 40, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(3px)' }} className="lg:hidden" />
       )}
 
       {/* Mobile drawer */}
       <aside
-        className={cn(
-          'fixed left-0 top-0 h-full w-60 bg-[#0d1120] border-r border-[#1f2a45] z-50 lg:hidden transition-transform duration-300 ease-out',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        )}
+        className="lg:hidden"
+        style={{
+          position: 'fixed', left: 0, top: 0, height: '100vh', width: 220, zIndex: 50,
+          background: '#14243A', borderRight: '1px solid rgba(255,255,255,0.06)',
+          transform: mobileOpen ? 'translateX(0)' : 'translateX(-100%)',
+          transition: 'transform 0.26s cubic-bezier(0.4,0,0.2,1)',
+        }}
       >
-        <SidebarContent />
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}><Inner onClose={onMobileClose} /></div>
       </aside>
     </>
   );

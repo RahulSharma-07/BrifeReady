@@ -1,66 +1,31 @@
 'use client';
 
-import { CheckCircle2, Quote } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import type { ConfirmedRequirement } from '@/types/analysis';
-import { Badge } from '@/components/ui/badge';
 
-interface Props { items: ConfirmedRequirement[]; }
-
-export default function ConfirmedList({ items }: Props) {
-  if (items.length === 0) {
-    return (
-      <div className="rounded-xl bg-[#0d1526] border border-[#1f2a45] p-8 text-center">
-        <p className="text-sm text-slate-500">No confirmed requirements found.</p>
-      </div>
-    );
-  }
-
+export default function ConfirmedList({ items }: { items: ConfirmedRequirement[] }) {
+  if (!items.length) return <Empty msg="No confirmed requirements found." />;
   return (
-    <div className="space-y-2.5 animate-fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {items.map((item) => (
-        <div key={item.id} className="rounded-xl border border-emerald-500/15 bg-emerald-500/5 p-4 hover:border-emerald-500/30 transition-all duration-200 group">
-          {/* Title */}
-          <div className="flex items-start justify-between gap-3 mb-2">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-px" />
-              <h4 className="text-sm font-semibold text-slate-100">{item.title}</h4>
+        <div key={item.id} style={{ borderRadius: 10, border: '1px solid #D1FAE5', background: '#F0FDF4', padding: '12px 14px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10, marginBottom: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <CheckCircle2 size={14} color="#10B981" style={{ flexShrink: 0 }} />
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>{item.title}</span>
             </div>
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              <Badge variant="confirmed">Confirmed</Badge>
-              {item.category && (
-                <Badge variant="outline" className="capitalize">{item.category}</Badge>
-              )}
+            <div style={{ display: 'flex', gap: 5, flexShrink: 0 }}>
+              <Chip bg="#D1FAE5" color="#059669">Confirmed</Chip>
+              {item.category && <Chip bg="#F3F4F6" color="#6B7280">{item.category}</Chip>}
             </div>
           </div>
-
-          {/* Description */}
-          <p className="text-xs text-slate-400 leading-relaxed ml-6.5 mb-2.5 ml-[26px]">
-            {item.description}
-          </p>
-
-          {/* Source evidence */}
+          <p style={{ fontSize: 12, color: '#374151', marginLeft: 22, lineHeight: 1.5, marginBottom: 8 }}>{item.description}</p>
           {item.source_phrase && (
-            <div className={cn(
-              'ml-[26px] flex items-start gap-2.5 rounded-lg px-3 py-2.5',
-              item.source_verified !== false
-                ? 'bg-emerald-900/15 border border-emerald-500/15'
-                : 'bg-amber-900/10 border border-amber-500/15'
-            )}>
-              <Quote className={cn(
-                'w-3.5 h-3.5 flex-shrink-0 mt-px',
-                item.source_verified !== false ? 'text-emerald-400' : 'text-amber-400'
-              )} />
-              <div>
-                <span className={cn(
-                  'text-[11px] font-semibold uppercase tracking-wide block mb-1',
-                  item.source_verified !== false ? 'text-emerald-400/70' : 'text-amber-400/70'
-                )}>
-                  {item.source_verified !== false ? 'Source evidence' : 'Approximate match'}
-                </span>
-                <span className="text-xs text-slate-300 italic leading-relaxed">
-                  &ldquo;{item.source_phrase}&rdquo;
-                </span>
-              </div>
+            <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: item.source_verified !== false ? '#ECFDF5' : '#FFFBEB', border: `1px solid ${item.source_verified !== false ? '#6EE7B7' : '#FCD34D'}` }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: item.source_verified !== false ? '#059669' : '#D97706', display: 'block', marginBottom: 2 }}>
+                {item.source_verified !== false ? 'Source evidence' : 'Approximate match'}
+              </span>
+              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
             </div>
           )}
         </div>
@@ -69,6 +34,9 @@ export default function ConfirmedList({ items }: Props) {
   );
 }
 
-function cn(...classes: (string | false | undefined)[]) {
-  return classes.filter(Boolean).join(' ');
+function Chip({ bg, color, children }: { bg: string; color: string; children: React.ReactNode }) {
+  return <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: bg, color }}>{children}</span>;
+}
+function Empty({ msg }: { msg: string }) {
+  return <div style={{ padding: 24, textAlign: 'center', fontSize: 13, color: '#9CA3AF' }}>{msg}</div>;
 }

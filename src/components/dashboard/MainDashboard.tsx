@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Sparkles, Save, RotateCcw, Loader2, CheckCircle2, AlertCircle, FileText } from 'lucide-react';
+import { Sparkles, Loader2, AlertCircle, RotateCcw, Save, CheckCircle2, FileText, Flag, MessageSquare, AlignLeft } from 'lucide-react';
 import RequestInput from '@/components/request-input/RequestInput';
 import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
@@ -12,12 +12,24 @@ import ContradictionsList from '@/components/analysis/ContradictionsList';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
 import ClientQuestions from '@/components/client-questions/ClientQuestions';
-import { Button } from '@/components/ui/button';
 import { useAnalysis } from '@/hooks/useAnalysis';
 import { useAuth } from '@/hooks/useAuth';
-import { cn } from '@/lib/utils';
 
 type Tab = 'confirmed' | 'unclear' | 'missing' | 'vague' | 'contradictions';
+
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'confirmed',      label: 'Clear' },
+  { key: 'unclear',        label: 'Unclear' },
+  { key: 'missing',        label: 'Missing' },
+  { key: 'vague',          label: 'Vague Terms' },
+  { key: 'contradictions', label: 'Contradictions' },
+];
+
+const FEATURES = [
+  { icon: Flag,          title: 'Flags missing scope',      desc: 'Catches unstated deliverables and vague timelines.' },
+  { icon: MessageSquare, title: 'Drafts client questions',  desc: 'Generates polite follow-ups ready to copy and send.' },
+  { icon: AlignLeft,     title: 'Structures a brief',       desc: 'Turns scattered messages into a clean project spec.' },
+];
 
 export default function MainDashboard() {
   const { user } = useAuth();
@@ -35,17 +47,10 @@ export default function MainDashboard() {
   const [regenLoading, setRegenLoading] = useState(false);
 
   const handleGenerateBrief = async () => {
-    setGeneratingBrief(true);
-    setBriefError(null);
+    setGeneratingBrief(true); setBriefError(null);
     try { await generateBrief(); }
-    catch (err) { setBriefError(err instanceof Error ? err.message : 'Brief generation failed.'); }
+    catch (e) { setBriefError(e instanceof Error ? e.message : 'Failed'); }
     finally { setGeneratingBrief(false); }
-  };
-
-  const handleRegenQuestions = async () => {
-    setRegenLoading(true);
-    await regenerateQuestions();
-    setRegenLoading(false);
   };
 
   const handleSave = async () => {
@@ -53,174 +58,141 @@ export default function MainDashboard() {
     setSaving(true);
     try {
       const res = await fetch('/api/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          project_title: projectBrief?.project_title || 'Untitled Project',
-          original_request: originalRequest,
-          analysis_result: analysis,
-          project_brief: projectBrief,
-          deliverables: checklist,
-          client_questions: questions,
-        }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_title: projectBrief?.project_title || 'Untitled Project', original_request: originalRequest, analysis_result: analysis, project_brief: projectBrief, deliverables: checklist, client_questions: questions }),
       });
       if (res.ok) { setSaved(true); setTimeout(() => setSaved(false), 3000); }
-    } catch { /* silent */ }
-    finally { setSaving(false); }
+    } catch { /* silent */ } finally { setSaving(false); }
   };
 
   const handleExportPDF = async () => {
     if (!projectBrief) return;
     const { jsPDF } = await import('jspdf');
-    const doc = new jsPDF();
-    let y = 20;
-    const addLine = (text: string, size = 11, bold = false) => {
-      doc.setFontSize(size);
-      doc.setFont('helvetica', bold ? 'bold' : 'normal');
-      const lines = doc.splitTextToSize(text, 170);
-      doc.text(lines, 20, y);
-      y += lines.length * (size * 0.5) + 4;
+    const doc = new jsPDF(); let y = 20;
+    const line = (t: string, size = 11, bold = false) => {
+      doc.setFontSize(size); doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      const ls = doc.splitTextToSize(t, 170);
+      doc.text(ls, 20, y); y += ls.length * (size * 0.5) + 4;
       if (y > 270) { doc.addPage(); y = 20; }
     };
-    addLine(`PROJECT BRIEF: ${projectBrief.project_title}`, 16, true); y += 4;
-    addLine('Project Overview', 13, true); addLine(projectBrief.project_overview); y += 2;
-    addLine('Objectives', 13, true); projectBrief.project_objectives.forEach((o) => addLine(`• ${o}`)); y += 2;
-    addLine('Deliverables', 13, true); projectBrief.deliverables.forEach((d) => addLine(`• ${d}`)); y += 2;
-    addLine('Features', 13, true); projectBrief.features.forEach((f) => addLine(`• ${f}`)); y += 2;
-    addLine('Timeline', 13, true); addLine(projectBrief.timeline); y += 2;
-    addLine('Acceptance Criteria', 13, true); projectBrief.acceptance_criteria.forEach((a) => addLine(`• ${a}`)); y += 2;
-    addLine('Open Decisions', 13, true); projectBrief.open_decisions.forEach((o) => addLine(`• ${o}`));
+    line(`PROJECT BRIEF: ${projectBrief.project_title}`, 16, true); y += 4;
+    line('Overview', 13, true); line(projectBrief.project_overview); y += 2;
+    line('Deliverables', 13, true); projectBrief.deliverables.forEach((d) => line(`• ${d}`)); y += 2;
+    line('Timeline', 13, true); line(projectBrief.timeline); y += 2;
+    line('Open Decisions', 13, true); projectBrief.open_decisions.forEach((o) => line(`• ${o}`));
     doc.save(`brief-${projectBrief.project_title.toLowerCase().replace(/\s+/g, '-')}.pdf`);
   };
 
-  const tabs: { key: Tab; label: string; count: number }[] = analysis ? [
-    { key: 'confirmed',      label: 'Clear',         count: analysis.confirmed.length },
-    { key: 'unclear',        label: 'Unclear',        count: analysis.unclear.length },
-    { key: 'missing',        label: 'Missing',        count: analysis.missing.length },
-    { key: 'vague',          label: 'Vague Terms',    count: analysis.vague_terms.length },
-    { key: 'contradictions', label: 'Contradictions', count: analysis.contradictions.length },
-  ] : [];
+  const tabCounts = {
+    confirmed: analysis?.confirmed.length ?? 0,
+    unclear: analysis?.unclear.length ?? 0,
+    missing: analysis?.missing.length ?? 0,
+    vague: analysis?.vague_terms.length ?? 0,
+    contradictions: analysis?.contradictions.length ?? 0,
+  };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
+    <div style={{ padding: '36px 44px 72px', maxWidth: 760, margin: '0 auto' }}>
 
-      {/* ── Page header ─────────────────────────────────── */}
-      <div className="relative">
-        <p className="text-xs font-semibold text-violet-400 uppercase tracking-widest flex items-center gap-1.5 mb-2">
-          <Sparkles className="w-3 h-3" />
-          AI-Powered Requirement Clarification
-        </p>
-        <h1 className="text-2xl sm:text-[28px] font-bold text-white leading-tight">
+      {/* AI badge */}
+      <div style={{ marginBottom: 18 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 12px', borderRadius: 20, background: 'rgba(13,148,136,0.09)', border: '1px solid rgba(13,148,136,0.22)', fontSize: 11, fontWeight: 600, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <Sparkles size={10} /> AI Clarification
+        </span>
+      </div>
+
+      {/* Heading row */}
+      <div style={{ position: 'relative', marginBottom: 12 }}>
+        <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.18, color: '#1A2332', letterSpacing: '-0.4px', paddingRight: status === 'done' ? 180 : 0 }}>
           Paste your client&apos;s message,{' '}
-          <span className="gradient-text">and let AI do the clarity</span>{' '}
-          for you ✨
+          <span style={{ color: '#0D9488' }}>and let AI do the clarity for you</span>
         </h1>
-        <p className="text-sm text-slate-500 mt-2">
-          BriefReady identifies what&apos;s clear, what&apos;s missing, and what needs clarification.
-        </p>
-
-        {/* Action buttons when analysis is done */}
         {status === 'done' && (
-          <div className="absolute right-0 top-0 flex items-center gap-2">
+          <div style={{ position: 'absolute', right: 0, top: 0, display: 'flex', gap: 8 }}>
             {user && (
-              <Button variant="outline" size="sm" onClick={handleSave} disabled={saving} className="gap-1.5 text-xs">
-                {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  : saved ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  : <Save className="w-3.5 h-3.5" />}
+              <BtnOutline onClick={handleSave} disabled={saving}>
+                {saving ? <Loader2 size={12} className="spin" /> : saved ? <CheckCircle2 size={12} color="#10B981" /> : <Save size={12} />}
                 {saved ? 'Saved!' : 'Save'}
-              </Button>
+              </BtnOutline>
             )}
-            <Button variant="ghost" size="sm" onClick={reset} className="gap-1.5 text-xs">
-              <RotateCcw className="w-3.5 h-3.5" />
-              New Brief
-            </Button>
+            <BtnGhost onClick={reset}><RotateCcw size={12} /> New Brief</BtnGhost>
           </div>
         )}
       </div>
 
-      {/* ── Request input ───────────────────────────────── */}
-      <RequestInput
-        onAnalyze={analyze}
-        isAnalyzing={status === 'analyzing'}
-        error={error}
-        setupRequired={setupRequired}
-      />
+      <p style={{ fontSize: 15, color: '#4A5568', marginBottom: 28, lineHeight: 1.55, maxWidth: 560 }}>
+        Spot what&apos;s unclear, what&apos;s missing, and what needs clarification before you send a quote or kick off work.
+      </p>
 
-      {/* ── Setup instructions ──────────────────────────── */}
+      {/* Input */}
+      <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} />
+
+      {/* Setup */}
       {setupRequired && (
-        <div id="setup" className="rounded-2xl bg-amber-500/5 border border-amber-500/20 p-5 animate-fade-up">
-          <h3 className="text-sm font-semibold text-amber-300 mb-3 flex items-center gap-2">
-            ⚙️ AI Provider Setup Required
-          </h3>
-          <p className="text-xs text-slate-300 mb-3 leading-relaxed">
-            Add at least one AI key to <code className="bg-[#1a2035] px-1.5 py-0.5 rounded text-emerald-400">.env.local</code>{' '}
-            (priority: Groq → Gemini → OpenAI):
+        <div id="setup" style={{ marginTop: 16, padding: '16px 20px', borderRadius: 12, background: '#FFFBEB', border: '1px solid #FDE68A' }} className="fade-up">
+          <p style={{ fontSize: 13, fontWeight: 600, color: '#92400E', marginBottom: 8 }}>⚙️ AI Provider Setup Required</p>
+          <p style={{ fontSize: 12, color: '#78350F', marginBottom: 10, lineHeight: 1.5 }}>
+            Add at least one key to <code style={{ background: '#FEF3C7', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code>:
           </p>
-          <pre className="bg-[#0b0f1e] border border-[#1f2a45] rounded-xl p-4 text-xs text-emerald-400 overflow-x-auto leading-relaxed">
-{`# Fastest & free (recommended)
-GROQ_API_KEY=your_key_here
-
-# Or Google Gemini (also free)
-GEMINI_API_KEY=your_key_here`}
-          </pre>
-          <div className="flex flex-wrap gap-4 mt-3">
-            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer"
-              className="text-xs font-medium text-violet-400 hover:text-violet-300 transition-colors">
-              🔑 Get free Groq key →
-            </a>
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
-              className="text-xs font-medium text-violet-400 hover:text-violet-300 transition-colors">
-              🔑 Get free Gemini key →
-            </a>
+          <pre style={{ background: '#14243A', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>{`GROQ_API_KEY=your_key_here    # fastest & free
+GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
+          <div style={{ marginTop: 10, display: 'flex', gap: 16 }}>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>🔑 Get free Groq key →</a>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>🔑 Get free Gemini key →</a>
           </div>
         </div>
       )}
 
-      {/* ── Analysis results ────────────────────────────── */}
-      {status === 'done' && analysis && (
-        <div className="space-y-4 animate-fade-up">
-
-          {/* AI summary banner */}
-          <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] px-5 py-4">
-            <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-lg bg-violet-500/15 flex items-center justify-center flex-shrink-0 mt-px">
-                <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+      {/* Feature highlights (before analysis) */}
+      {status === 'idle' && (
+        <div style={{ marginTop: 24, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14 }} className="fade-up">
+          {FEATURES.map(({ icon: Icon, title, desc }) => (
+            <div key={title} style={{ padding: '14px 16px', background: 'white', borderRadius: 10, border: '1px solid #E8EBE6' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
+                <div style={{ width: 24, height: 24, borderRadius: 6, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon size={12} color="#0D9488" />
+                </div>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>{title}</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed">{analysis.summary}</p>
+              <p style={{ fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>{desc}</p>
             </div>
+          ))}
+        </div>
+      )}
+
+      {/* Analysis results */}
+      {status === 'done' && analysis && (
+        <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 18 }} className="fade-up">
+
+          {/* Summary strip */}
+          <div style={{ padding: '12px 16px', background: 'white', borderRadius: 10, border: '1px solid #E8EBE6', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+            <Sparkles size={14} color="#0D9488" style={{ flexShrink: 0, marginTop: 2 }} />
+            <p style={{ fontSize: 13, color: '#374151', lineHeight: 1.6 }}>{analysis.summary}</p>
           </div>
 
           {/* Summary cards */}
           <SummaryCards analysis={analysis} activeTab={activeTab} onTabChange={(t) => setActiveTab(t as Tab)} />
 
-          {/* Detail tabs panel */}
-          <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] overflow-hidden">
-            {/* Tab strip */}
-            <div className="flex overflow-x-auto scrollbar-hide border-b border-[#1f2a45]">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setActiveTab(tab.key)}
-                  className={cn(
-                    'flex items-center gap-2 px-4 py-3 text-xs font-medium whitespace-nowrap transition-all duration-150 border-b-2 -mb-px flex-shrink-0',
-                    activeTab === tab.key
-                      ? 'border-violet-500 text-violet-300'
-                      : 'border-transparent text-slate-500 hover:text-slate-300 hover:bg-[#161d30]'
-                  )}
-                >
+          {/* Detail tabs */}
+          <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', overflow: 'hidden' }}>
+            <div style={{ display: 'flex', borderBottom: '1px solid #F1F1EC', overflowX: 'auto' }} className="scrollbar-hide">
+              {TABS.map((tab) => (
+                <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  padding: '11px 16px', fontSize: 13, fontWeight: 500,
+                  cursor: 'pointer', background: 'transparent', border: 'none',
+                  borderBottom: activeTab === tab.key ? '2px solid #0D9488' : '2px solid transparent',
+                  color: activeTab === tab.key ? '#0D9488' : '#6B7280',
+                  whiteSpace: 'nowrap', marginBottom: -1, flexShrink: 0,
+                }}>
                   {tab.label}
-                  <span className={cn(
-                    'px-1.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums',
-                    activeTab === tab.key ? 'bg-violet-500/20 text-violet-300' : 'bg-[#1a2035] text-slate-600'
-                  )}>
-                    {tab.count}
+                  <span style={{ fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 10, background: activeTab === tab.key ? 'rgba(13,148,136,0.1)' : '#F3F4F6', color: activeTab === tab.key ? '#0D9488' : '#9CA3AF' }}>
+                    {tabCounts[tab.key]}
                   </span>
                 </button>
               ))}
             </div>
-
-            {/* Tab content */}
-            <div className="p-4">
+            <div style={{ padding: 16 }}>
               {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} />}
               {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} />}
               {activeTab === 'missing'        && <MissingList items={analysis.missing} />}
@@ -231,29 +203,25 @@ GEMINI_API_KEY=your_key_here`}
 
           {/* Generate Brief CTA */}
           {!projectBrief && (
-            <div className="rounded-2xl bg-gradient-to-br from-violet-900/20 to-indigo-900/10 border border-violet-500/20 p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <FileText className="w-4 h-4 text-violet-400" />
-                    <h3 className="text-sm font-semibold text-white">Generate Project Brief</h3>
+            <div style={{ padding: '18px 20px', background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                  <div style={{ width: 26, height: 26, borderRadius: 7, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <FileText size={13} color="#0D9488" />
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">
-                    Create an editable brief, deliverables checklist, and client questions from this analysis.
-                  </p>
-                  {briefError && (
-                    <div className="flex items-center gap-1.5 mt-2">
-                      <AlertCircle className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />
-                      <span className="text-xs text-red-300">{briefError}</span>
-                    </div>
-                  )}
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#1A2332' }}>Generate Project Brief</span>
                 </div>
-                <Button onClick={handleGenerateBrief} disabled={generatingBrief} className="gap-2 flex-shrink-0 shadow-lg shadow-violet-900/30">
-                  {generatingBrief
-                    ? <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</>
-                    : <><Sparkles className="w-4 h-4" /> Generate Brief</>}
-                </Button>
+                <p style={{ fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>Create an editable brief, checklist, and client questions from this analysis.</p>
+                {briefError && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 5 }}>
+                    <AlertCircle size={12} color="#DC2626" />
+                    <span style={{ fontSize: 12, color: '#DC2626' }}>{briefError}</span>
+                  </div>
+                )}
               </div>
+              <BtnTeal onClick={handleGenerateBrief} disabled={generatingBrief}>
+                {generatingBrief ? <><Loader2 size={14} className="spin" /> Generating...</> : <><Sparkles size={14} /> Generate Brief</>}
+              </BtnTeal>
             </div>
           )}
 
@@ -261,32 +229,27 @@ GEMINI_API_KEY=your_key_here`}
           {projectBrief && (
             <>
               <BriefEditor brief={projectBrief} onUpdate={updateBrief} onExportPDF={handleExportPDF} />
-              {checklist.length > 0 && (
-                <DeliverableChecklist items={checklist} onUpdate={updateChecklist} />
-              )}
+              {checklist.length > 0 && <DeliverableChecklist items={checklist} onUpdate={updateChecklist} />}
             </>
           )}
 
           {/* Questions */}
           {questions.length > 0 && (
-            <ClientQuestions
-              questions={questions}
-              onUpdate={updateQuestions}
-              onRegenerate={handleRegenQuestions}
-              isRegenerating={regenLoading}
-            />
+            <ClientQuestions questions={questions} onUpdate={updateQuestions}
+              onRegenerate={async () => { setRegenLoading(true); await regenerateQuestions(); setRegenLoading(false); }}
+              isRegenerating={regenLoading} />
           )}
 
           {/* Guest save nudge */}
           {!user && (
-            <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] p-5 flex items-center justify-between gap-4">
+            <div style={{ padding: '16px 20px', background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
               <div>
-                <p className="text-sm font-semibold text-white">Want to save your brief?</p>
-                <p className="text-xs text-slate-400 mt-0.5">Create a free account to save and revisit your project briefs.</p>
+                <p style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>Want to save your brief?</p>
+                <p style={{ fontSize: 12, color: '#6B7280', marginTop: 2 }}>Create a free account to save and revisit your project briefs.</p>
               </div>
-              <div className="flex items-center gap-2 flex-shrink-0">
-                <a href="/login"><Button variant="outline" size="sm" className="text-xs">Sign In</Button></a>
-                <a href="/signup"><Button size="sm" className="text-xs">Sign Up Free</Button></a>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <a href="/login" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', textDecoration: 'none' }}>Sign In</a>
+                <a href="/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', textDecoration: 'none' }}>Sign Up Free</a>
               </div>
             </div>
           )}
@@ -294,4 +257,14 @@ GEMINI_API_KEY=your_key_here`}
       )}
     </div>
   );
+}
+
+function BtnOutline({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
+  return <button onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer', opacity: disabled ? 0.6 : 1 }}>{children}</button>;
+}
+function BtnGhost({ onClick, children }: { onClick: () => void; children?: React.ReactNode }) {
+  return <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#6B7280', background: 'transparent', border: 'none', cursor: 'pointer' }}>{children}</button>;
+}
+function BtnTeal({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
+  return <button onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#0D9488', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 1px 6px rgba(13,148,136,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
 }

@@ -1,59 +1,46 @@
 'use client';
 
-import { GitMerge, CheckCircle2, ArrowLeftRight } from 'lucide-react';
+import { GitMerge, CheckCircle2 } from 'lucide-react';
 import type { Contradiction } from '@/types/analysis';
 
-interface Props { items: Contradiction[]; }
-
-export default function ContradictionsList({ items }: Props) {
-  if (items.length === 0) {
+export default function ContradictionsList({ items }: { items: Contradiction[] }) {
+  if (!items.length) {
     return (
-      <div className="rounded-xl bg-[#111827] border border-[#1f2a45] p-6 flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-        </div>
+      <div style={{ padding: '16px 18px', borderRadius: 10, border: '1px solid #D1FAE5', background: '#F0FDF4', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <CheckCircle2 size={16} color="#10B981" />
         <div>
-          <p className="text-sm font-medium text-slate-200">No contradictions detected</p>
-          <p className="text-xs text-slate-500 mt-0.5">The client request does not contain conflicting statements.</p>
+          <p style={{ fontSize: 13, fontWeight: 600, color: '#065F46' }}>No contradictions detected</p>
+          <p style={{ fontSize: 12, color: '#6B7280', marginTop: 2 }}>The client request does not contain conflicting statements.</p>
         </div>
       </div>
     );
   }
-
   return (
-    <div className="space-y-2.5 animate-fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {items.map((item) => (
-        <div key={item.id} className="rounded-xl border border-orange-500/15 bg-orange-500/5 p-4">
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-7 h-7 rounded-lg bg-orange-500/15 flex items-center justify-center flex-shrink-0">
-              <GitMerge className="w-3.5 h-3.5 text-orange-400" />
+        <div key={item.id} style={{ borderRadius: 10, border: '1px solid #FED7AA', background: '#FFF7ED', padding: '12px 14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+            <div style={{ width: 26, height: 26, borderRadius: 7, background: '#FFEDD5', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <GitMerge size={13} color="#EA580C" />
             </div>
-            <span className="text-sm font-semibold text-slate-100">Contradiction detected</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>Contradiction detected</span>
           </div>
-
-          <div className="ml-[26px] space-y-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div className="rounded-lg bg-[#111827] border border-orange-500/15 p-3">
-                <span className="text-[11px] font-semibold text-orange-300/70 uppercase tracking-wide block mb-1.5">Statement A</span>
-                <p className="text-xs text-slate-300 italic leading-relaxed">&ldquo;{item.source_phrase_a}&rdquo;</p>
-              </div>
-              <div className="rounded-lg bg-[#111827] border border-orange-500/15 p-3">
-                <span className="text-[11px] font-semibold text-orange-300/70 uppercase tracking-wide block mb-1.5">Statement B</span>
-                <p className="text-xs text-slate-300 italic leading-relaxed">&ldquo;{item.source_phrase_b}&rdquo;</p>
-              </div>
+          <div style={{ marginLeft: 34 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
+              {[{ label: 'Statement A', val: item.source_phrase_a }, { label: 'Statement B', val: item.source_phrase_b }].map(({ label, val }) => (
+                <div key={label} style={{ padding: '8px 10px', borderRadius: 7, background: 'white', border: '1px solid #FED7AA' }}>
+                  <span style={{ fontSize: 10, fontWeight: 600, color: '#9CA3AF', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>
+                  <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{val}"</span>
+                </div>
+              ))}
             </div>
-
-            <div className="rounded-lg bg-[#111827] border border-[#1f2a45] px-3 py-2.5 flex items-start gap-2">
-              <ArrowLeftRight className="w-3.5 h-3.5 text-orange-400 flex-shrink-0 mt-px" />
-              <div>
-                <span className="text-[11px] font-semibold text-orange-300/70 uppercase tracking-wide block mb-1">Why they conflict</span>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.why_conflict}</p>
-              </div>
+            <div style={{ padding: '7px 10px', borderRadius: 7, background: 'white', border: '1px solid #FED7AA', marginBottom: 8 }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: '#9CA3AF', display: 'block', marginBottom: 2, textTransform: 'uppercase', letterSpacing: '0.4px' }}>Why they conflict</span>
+              <span style={{ fontSize: 12, color: '#374151' }}>{item.why_conflict}</span>
             </div>
-
-            <div className="rounded-lg bg-violet-900/15 border border-violet-500/15 px-3 py-2.5">
-              <span className="text-[11px] font-semibold text-violet-300/70 uppercase tracking-wide block mb-1">Resolve by asking</span>
-              <p className="text-xs text-slate-300 leading-relaxed">{item.suggested_question}</p>
+            <div style={{ padding: '7px 10px', borderRadius: 7, background: '#F5F3FF', border: '1px solid #C4B5FD' }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: '#7C3AED', display: 'block', marginBottom: 2 }}>Resolve by asking</span>
+              <span style={{ fontSize: 12, color: '#374151' }}>{item.suggested_question}</span>
             </div>
           </div>
         </div>

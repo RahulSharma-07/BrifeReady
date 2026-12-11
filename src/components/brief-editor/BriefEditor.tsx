@@ -2,120 +2,79 @@
 
 import { useState } from 'react';
 import { FileText, Edit3, Copy, Download, Check, Plus, Trash2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ProjectBrief } from '@/types/project';
-import { cn } from '@/lib/utils';
 
-interface BriefEditorProps {
-  brief: ProjectBrief;
-  onUpdate: (brief: ProjectBrief) => void;
-  onExportPDF?: () => void;
-}
+const TBC = ['to be confirmed', 'to be clarified', 'not specified'];
+const isTBC = (v: string) => TBC.some((t) => (v ?? '').toLowerCase().includes(t));
 
-const TBC_VALUES = ['to be confirmed', 'to be clarified', 'not specified'];
-const isTBC = (val: string) => TBC_VALUES.some((t) => val?.toLowerCase().includes(t));
+interface Props { brief: ProjectBrief; onUpdate: (b: ProjectBrief) => void; onExportPDF?: () => void; }
 
-export default function BriefEditor({ brief, onUpdate, onExportPDF }: BriefEditorProps) {
+const MAIN: { key: keyof ProjectBrief; label: string; type: 'text' | 'list' }[] = [
+  { key: 'project_overview',    label: 'Project Overview',    type: 'text' },
+  { key: 'project_objectives',  label: 'Objectives',          type: 'list' },
+  { key: 'confirmed_scope',     label: 'Confirmed Scope',     type: 'list' },
+  { key: 'deliverables',        label: 'Deliverables',        type: 'list' },
+  { key: 'features',            label: 'Features',            type: 'list' },
+  { key: 'acceptance_criteria', label: 'Acceptance Criteria', type: 'list' },
+  { key: 'open_decisions',      label: 'Open Decisions',      type: 'list' },
+];
+
+const SIDE: { key: keyof ProjectBrief; label: string; type: 'text' | 'list' }[] = [
+  { key: 'timeline',         label: 'Timeline',         type: 'text' },
+  { key: 'constraints',      label: 'Constraints',      type: 'list' },
+  { key: 'responsibilities', label: 'Responsibilities', type: 'list' },
+];
+
+export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
   const [editing, setEditing] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [local, setLocal] = useState<ProjectBrief>(brief);
+  const [copied, setCopied] = useState(false);
 
   const save = () => { onUpdate(local); setEditing(false); };
   const cancel = () => { setLocal(brief); setEditing(false); };
-
-  const copyBrief = async () => {
-    const lines: string[] = [
-      `PROJECT BRIEF: ${brief.project_title}`,
-      '',
-      'OVERVIEW',
-      brief.project_overview,
-      '',
-      'OBJECTIVES',
-      ...brief.project_objectives.map((o) => `  - ${o}`),
-      '',
-      'DELIVERABLES',
-      ...brief.deliverables.map((d) => `  - ${d}`),
-      '',
-      'TIMELINE',
-      `  ${brief.timeline}`,
-      '',
-      'OPEN DECISIONS',
-      ...brief.open_decisions.map((o) => `  - ${o}`),
-    ];
+  const copy = async () => {
+    const lines = [`PROJECT BRIEF: ${brief.project_title}`, '', 'OVERVIEW', brief.project_overview, '',
+      'DELIVERABLES', ...brief.deliverables.map((d) => `• ${d}`), '', 'TIMELINE', brief.timeline,
+      '', 'OPEN DECISIONS', ...brief.open_decisions.map((o) => `• ${o}`)];
     await navigator.clipboard.writeText(lines.join('\n'));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
   };
 
-  const updateArr = (key: keyof ProjectBrief, i: number, val: string) => {
-    const arr = [...(local[key] as string[])];
-    arr[i] = val;
-    setLocal({ ...local, [key]: arr });
+  const updArr = (k: keyof ProjectBrief, i: number, v: string) => {
+    const a = [...(local[k] as string[])]; a[i] = v; setLocal({ ...local, [k]: a });
   };
-  const addArr = (key: keyof ProjectBrief) =>
-    setLocal({ ...local, [key]: [...(local[key] as string[]), ''] });
-  const removeArr = (key: keyof ProjectBrief, i: number) =>
-    setLocal({ ...local, [key]: (local[key] as string[]).filter((_, idx) => idx !== i) });
+  const addArr = (k: keyof ProjectBrief) => setLocal({ ...local, [k]: [...(local[k] as string[]), ''] });
+  const delArr = (k: keyof ProjectBrief, i: number) =>
+    setLocal({ ...local, [k]: (local[k] as string[]).filter((_, idx) => idx !== i) });
 
-  const mainSections: { key: keyof ProjectBrief; label: string; type: 'text' | 'list' }[] = [
-    { key: 'project_overview',    label: 'Project Overview',    type: 'text' },
-    { key: 'project_objectives',  label: 'Objectives',          type: 'list' },
-    { key: 'confirmed_scope',     label: 'Confirmed Scope',     type: 'list' },
-    { key: 'deliverables',        label: 'Deliverables',        type: 'list' },
-    { key: 'features',            label: 'Features',            type: 'list' },
-    { key: 'acceptance_criteria', label: 'Acceptance Criteria', type: 'list' },
-    { key: 'open_decisions',      label: 'Open Decisions',      type: 'list' },
-  ];
+  const d = editing ? local : brief;
 
-  const sideSections: { key: keyof ProjectBrief; label: string; type: 'text' | 'list' }[] = [
-    { key: 'timeline',         label: 'Timeline',         type: 'text' },
-    { key: 'constraints',      label: 'Constraints',      type: 'list' },
-    { key: 'responsibilities', label: 'Responsibilities', type: 'list' },
-  ];
+  const renderText = (k: keyof ProjectBrief, v: string) =>
+    editing
+      ? <textarea value={v} onChange={(e) => setLocal({ ...local, [k]: e.target.value })}
+          style={{ width: '100%', border: '1px solid #E2E8E0', borderRadius: 7, padding: '8px 10px', fontSize: 13, color: '#1A2332', resize: 'none', outline: 'none', minHeight: 70, fontFamily: 'inherit', lineHeight: 1.5, background: '#FAFAFA' }} />
+      : <p style={{ fontSize: 13, color: isTBC(v) ? '#D97706' : '#374151', lineHeight: 1.6, fontStyle: isTBC(v) ? 'italic' : 'normal' }}>{v}</p>;
 
-  const display = editing ? local : brief;
-
-  const renderText = (key: keyof ProjectBrief, val: string) =>
-    editing ? (
-      <textarea
-        className="w-full bg-[#0d1526] border border-[#1f2a45] rounded-xl px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-violet-500/50 resize-none min-h-[70px] leading-relaxed"
-        value={val}
-        onChange={(e) => setLocal({ ...local, [key]: e.target.value })}
-      />
-    ) : (
-      <p className={cn('text-sm leading-relaxed', isTBC(val) ? 'text-amber-400/60 italic' : 'text-slate-300')}>
-        {val}
-      </p>
-    );
-
-  const renderList = (key: keyof ProjectBrief, items: string[]) => (
-    <ul className="space-y-1.5">
+  const renderList = (k: keyof ProjectBrief, items: string[]) => (
+    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
       {items.map((item, i) => (
-        <li key={i} className="flex items-start gap-2">
-          <span className="text-violet-400 text-xs mt-1 flex-shrink-0">+</span>
+        <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+          <span style={{ color: '#0D9488', fontSize: 13, marginTop: 2, flexShrink: 0 }}>✓</span>
           {editing ? (
-            <div className="flex-1 flex items-center gap-2">
-              <input
-                className="flex-1 bg-[#0d1526] border border-[#1f2a45] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-violet-500/40"
-                value={item}
-                onChange={(e) => updateArr(key, i, e.target.value)}
-              />
-              <button onClick={() => removeArr(key, i)} className="text-slate-600 hover:text-red-400 transition-colors flex-shrink-0">
-                <Trash2 className="w-3 h-3" />
-              </button>
+            <div style={{ flex: 1, display: 'flex', gap: 6 }}>
+              <input value={item} onChange={(e) => updArr(k, i, e.target.value)}
+                style={{ flex: 1, border: '1px solid #E2E8E0', borderRadius: 6, padding: '5px 9px', fontSize: 12, outline: 'none', fontFamily: 'inherit', background: '#FAFAFA' }} />
+              <button onClick={() => delArr(k, i)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}><Trash2 size={12} /></button>
             </div>
           ) : (
-            <span className={cn('text-sm leading-relaxed', isTBC(item) ? 'text-amber-400/60 italic' : 'text-slate-300')}>
-              {item}
-            </span>
+            <span style={{ fontSize: 13, color: isTBC(item) ? '#D97706' : '#374151', fontStyle: isTBC(item) ? 'italic' : 'normal', lineHeight: 1.5 }}>{item}</span>
           )}
         </li>
       ))}
       {editing && (
         <li>
-          <button onClick={() => addArr(key)} className="flex items-center gap-1 text-xs text-violet-400 hover:text-violet-300 ml-5 transition-colors mt-1">
-            <Plus className="w-3 h-3" />
-            Add item
+          <button onClick={() => addArr(k)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#0D9488', display: 'flex', alignItems: 'center', gap: 4, marginLeft: 20 }}>
+            <Plus size={12} /> Add item
           </button>
         </li>
       )}
@@ -123,134 +82,107 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: BriefEdito
   );
 
   return (
-    <div className="rounded-2xl bg-[#111827] border border-[#1f2a45] overflow-hidden">
+    <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', overflow: 'hidden' }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-[#1f2a45]">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
-            <FileText className="w-4 h-4 text-violet-400" />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid #F1F1EC' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <FileText size={15} color="#0D9488" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">Project Brief</h3>
-            <p className="text-xs text-slate-500">{editing ? 'Editing...' : 'Generated from confirmed data only'}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Project Brief</p>
+            <p style={{ fontSize: 11, color: '#9CA3AF' }}>{editing ? 'Editing...' : 'Generated from confirmed data only'}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', gap: 7 }}>
           {!editing ? (
             <>
-              <Button variant="ghost" size="sm" onClick={copyBrief} className="gap-1.5 text-xs">
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied!' : 'Copy'}
-              </Button>
-              {onExportPDF && (
-                <Button variant="ghost" size="sm" onClick={onExportPDF} className="gap-1.5 text-xs">
-                  <Download className="w-3.5 h-3.5" />
-                  Export PDF
-                </Button>
-              )}
-              <Button variant="outline" size="sm" onClick={() => { setLocal(brief); setEditing(true); }} className="gap-1.5 text-xs">
-                <Edit3 className="w-3.5 h-3.5" />
-                Edit
-              </Button>
+              <BtnOutline onClick={copy} icon={copied ? <Check size={12} color="#10B981" /> : <Copy size={12} />}>{copied ? 'Copied!' : 'Copy'}</BtnOutline>
+              {onExportPDF && <BtnOutline onClick={onExportPDF} icon={<Download size={12} />}>Export PDF</BtnOutline>}
+              <BtnOutline onClick={() => { setLocal(brief); setEditing(true); }} icon={<Edit3 size={12} />}>Edit</BtnOutline>
             </>
           ) : (
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={cancel} className="text-xs">Cancel</Button>
-              <Button size="sm" onClick={save} className="text-xs">Save changes</Button>
-            </div>
+            <>
+              <BtnOutline onClick={cancel}>Cancel</BtnOutline>
+              <BtnTeal onClick={save}>Save changes</BtnTeal>
+            </>
           )}
         </div>
       </div>
 
       {/* Body */}
-      <div className="p-5">
+      <div style={{ padding: '20px' }}>
         {/* Title */}
-        <div className="mb-5">
-          {editing ? (
-            <input
-              className="text-xl font-bold text-white bg-transparent border-b-2 border-violet-500/40 pb-1 w-full outline-none focus:border-violet-400 transition-colors"
-              value={local.project_title}
-              onChange={(e) => setLocal({ ...local, project_title: e.target.value })}
-            />
-          ) : (
-            <h2 className="text-xl font-bold text-white">{brief.project_title}</h2>
-          )}
+        <div style={{ marginBottom: 20 }}>
+          {editing
+            ? <input value={local.project_title} onChange={(e) => setLocal({ ...local, project_title: e.target.value })}
+                style={{ fontSize: 20, fontWeight: 800, color: '#1A2332', border: 'none', borderBottom: '2px solid #0D9488', paddingBottom: 4, width: '100%', outline: 'none', fontFamily: 'inherit', background: 'transparent' }} />
+            : <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1A2332' }}>{brief.project_title}</h2>}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* Main content */}
-          <div className="lg:col-span-3 space-y-5">
-            {mainSections.map(({ key, label, type }) => {
-              const val = display[key];
-              return (
-                <div key={key as string}>
-                  <h4 className="text-[11px] font-bold text-violet-400 uppercase tracking-widest mb-2.5">{label}</h4>
-                  {type === 'text' ? renderText(key, val as string) : renderList(key, val as string[])}
-                </div>
-              );
-            })}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 210px', gap: 24 }}>
+          {/* Main sections */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {MAIN.map(({ key, label, type }) => (
+              <div key={key as string}>
+                <h4 style={{ fontSize: 11, fontWeight: 700, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 8 }}>{label}</h4>
+                {type === 'text' ? renderText(key, d[key] as string) : renderList(key, d[key] as string[])}
+              </div>
+            ))}
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-2">
-            <div className="rounded-xl bg-[#0d1526] border border-[#1f2a45] p-4 space-y-4">
-              <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Key Details</h4>
-              {sideSections.map(({ key, label, type }) => {
-                const val = display[key];
-                return (
-                  <div key={key as string}>
-                    <h5 className="text-[11px] font-bold text-violet-400 uppercase tracking-widest mb-1.5">{label}</h5>
-                    {type === 'text' ? (
-                      editing ? (
-                        <textarea
-                          className="w-full bg-[#111827] border border-[#1f2a45] rounded-lg px-2.5 py-2 text-xs text-slate-200 outline-none focus:border-violet-500/40 resize-none min-h-[50px]"
-                          value={val as string}
-                          onChange={(e) => setLocal({ ...local, [key]: e.target.value })}
-                        />
-                      ) : (
-                        <p className={cn('text-xs leading-relaxed', isTBC(val as string) ? 'text-amber-400/60 italic' : 'text-slate-300')}>
-                          {val as string}
-                        </p>
-                      )
-                    ) : (
-                      <ul className="space-y-1">
-                        {(val as string[]).map((item, i) => (
-                          <li key={i} className="flex items-start gap-1.5">
-                            <span className="text-violet-400/50 text-[10px] mt-1 flex-shrink-0">+</span>
-                            {editing ? (
-                              <div className="flex-1 flex items-center gap-1">
-                                <input
-                                  className="flex-1 bg-[#111827] border border-[#1f2a45] rounded px-2 py-1 text-xs text-slate-200 outline-none"
-                                  value={item}
-                                  onChange={(e) => updateArr(key, i, e.target.value)}
-                                />
-                                <button onClick={() => removeArr(key, i)} className="text-slate-600 hover:text-red-400 flex-shrink-0">
-                                  <Trash2 className="w-2.5 h-2.5" />
-                                </button>
-                              </div>
-                            ) : (
-                              <span className={cn('text-xs leading-relaxed', isTBC(item) ? 'text-amber-400/60 italic' : 'text-slate-400')}>
-                                {item}
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                        {editing && (
-                          <li>
-                            <button onClick={() => addArr(key)} className="text-xs text-violet-400 hover:text-violet-300 ml-3 mt-0.5">
-                              + Add
-                            </button>
-                          </li>
-                        )}
-                      </ul>
-                    )}
-                  </div>
-                );
-              })}
+          {/* Key details sidebar */}
+          <div>
+            <div style={{ background: '#F9FAF8', borderRadius: 10, border: '1px solid #E2E8E0', padding: '14px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <p style={{ fontSize: 11, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Key Details</p>
+              {SIDE.map(({ key, label, type }) => (
+                <div key={key as string}>
+                  <p style={{ fontSize: 11, fontWeight: 600, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 5 }}>{label}</p>
+                  {type === 'text' ? (
+                    editing
+                      ? <textarea value={d[key] as string} onChange={(e) => setLocal({ ...local, [key]: e.target.value })}
+                          style={{ width: '100%', border: '1px solid #E2E8E0', borderRadius: 6, padding: '6px 8px', fontSize: 12, resize: 'none', outline: 'none', minHeight: 48, fontFamily: 'inherit', background: '#FAFAFA' }} />
+                      : <p style={{ fontSize: 12, color: isTBC(d[key] as string) ? '#D97706' : '#374151', fontStyle: isTBC(d[key] as string) ? 'italic' : 'normal' }}>{d[key] as string}</p>
+                  ) : (
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      {(d[key] as string[]).map((item, i) => (
+                        <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                          <span style={{ color: '#0D9488', fontSize: 11, flexShrink: 0 }}>+</span>
+                          {editing ? (
+                            <div style={{ flex: 1, display: 'flex', gap: 4 }}>
+                              <input value={item} onChange={(e) => updArr(key, i, e.target.value)}
+                                style={{ flex: 1, border: '1px solid #E2E8E0', borderRadius: 5, padding: '4px 7px', fontSize: 11, outline: 'none', fontFamily: 'inherit' }} />
+                              <button onClick={() => delArr(key, i)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}><Trash2 size={11} /></button>
+                            </div>
+                          ) : (
+                            <span style={{ fontSize: 12, color: isTBC(item) ? '#D97706' : '#374151', fontStyle: isTBC(item) ? 'italic' : 'normal' }}>{item}</span>
+                          )}
+                        </li>
+                      ))}
+                      {editing && <li><button onClick={() => addArr(key)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: '#0D9488', display: 'flex', gap: 3, alignItems: 'center' }}><Plus size={11} />Add</button></li>}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+function BtnOutline({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer' }}>
+      {icon}{children}
+    </button>
+  );
+}
+function BtnTeal({ onClick, children }: { onClick: () => void; children?: React.ReactNode }) {
+  return (
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', border: 'none', cursor: 'pointer' }}>
+      {children}
+    </button>
   );
 }

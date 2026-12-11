@@ -5,17 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FileText, Plus, Trash2, Calendar, Loader2, LogIn } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDate } from '@/lib/utils';
 
-interface ProjectSummary {
-  id: string;
-  project_title: string;
-  original_request: string;
-  created_at: string;
-  updated_at: string;
-}
+interface ProjectSummary { id: string; project_title: string; original_request: string; created_at: string; updated_at: string; }
 
 export default function ProjectsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -25,122 +18,77 @@ export default function ProjectsPage() {
   const [deleting, setDeleting] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!authLoading && !user) return;
-    if (user) fetchProjects();
-    else setLoading(false);
+    if (!authLoading && user) fetchProjects();
+    else if (!authLoading) setLoading(false);
   }, [user, authLoading]);
 
   const fetchProjects = async () => {
-    try {
-      const res = await fetch('/api/projects');
-      if (res.ok) {
-        const json = await res.json();
-        setProjects(json.data ?? []);
-      }
-    } catch {
-      // silent
-    } finally {
-      setLoading(false);
-    }
+    try { const res = await fetch('/api/projects'); if (res.ok) { const j = await res.json(); setProjects(j.data ?? []); } }
+    catch { /* silent */ } finally { setLoading(false); }
   };
 
-  const deleteProject = async (id: string) => {
+  const del = async (id: string) => {
     if (!confirm('Delete this project?')) return;
     setDeleting(id);
-    try {
-      await fetch(`/api/projects/${id}`, { method: 'DELETE' });
-      setProjects((prev) => prev.filter((p) => p.id !== id));
-    } catch {
-      // silent
-    } finally {
-      setDeleting(null);
-    }
+    try { await fetch(`/api/projects/${id}`, { method: 'DELETE' }); setProjects((p) => p.filter((x) => x.id !== id)); }
+    catch { /* silent */ } finally { setDeleting(null); }
   };
 
   return (
     <AppShell>
-      <div className="max-w-4xl mx-auto px-4 py-6">
-        <div className="flex items-center justify-between mb-6">
+      <div style={{ padding: '36px 44px 72px', maxWidth: 760, margin: '0 auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
           <div>
-            <h1 className="text-2xl font-bold text-white">My Briefs</h1>
-            <p className="text-sm text-gray-400 mt-1">Your saved project analyses</p>
+            <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1A2332' }}>My Briefs</h1>
+            <p style={{ fontSize: 13, color: '#6B7280', marginTop: 3 }}>Your saved project analyses</p>
           </div>
-          <Link href="/">
-            <Button className="gap-2 text-sm">
-              <Plus className="w-4 h-4" />
-              New Brief
-            </Button>
+          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#0D9488', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none', boxShadow: '0 1px 6px rgba(13,148,136,0.3)' }}>
+            <Plus size={14} /> New Brief
           </Link>
         </div>
 
         {authLoading || loading ? (
-          <div className="flex justify-center py-16">
-            <Loader2 className="w-6 h-6 text-violet-400 animate-spin" />
-          </div>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#0D9488" className="spin" /></div>
         ) : !user ? (
-          <div className="rounded-2xl bg-[#111527] border border-[#1e2340] p-10 text-center">
-            <LogIn className="w-10 h-10 text-gray-500 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-white mb-2">Sign in to view your briefs</h3>
-            <p className="text-sm text-gray-400 mb-5">Create a free account to save and manage your project briefs.</p>
-            <div className="flex items-center justify-center gap-3">
-              <Link href="/login">
-                <Button variant="outline" className="text-sm">Sign In</Button>
-              </Link>
-              <Link href="/signup">
-                <Button className="text-sm">Sign Up Free</Button>
-              </Link>
+          <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
+            <LogIn size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
+            <p style={{ fontSize: 15, fontWeight: 700, color: '#1A2332', marginBottom: 6 }}>Sign in to view your briefs</p>
+            <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Create a free account to save and manage your project briefs.</p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
+              <Link href="/login" style={{ padding: '8px 18px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>Sign In</Link>
+              <Link href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#0D9488', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
             </div>
           </div>
         ) : projects.length === 0 ? (
-          <div className="rounded-2xl bg-[#111527] border border-[#1e2340] p-10 text-center">
-            <FileText className="w-10 h-10 text-gray-500 mx-auto mb-3" />
-            <h3 className="text-base font-semibold text-white mb-2">No saved briefs yet</h3>
-            <p className="text-sm text-gray-400 mb-5">Analyze a client request and save it to see it here.</p>
-            <Link href="/">
-              <Button className="gap-2 text-sm">
-                <Plus className="w-4 h-4" />
-                Create Your First Brief
-              </Button>
+          <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
+            <FileText size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
+            <p style={{ fontSize: 15, fontWeight: 700, color: '#1A2332', marginBottom: 6 }}>No saved briefs yet</p>
+            <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Analyse a client request and save it to see it here.</p>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#0D9488', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+              <Plus size={14} /> Create Your First Brief
             </Link>
           </div>
         ) : (
-          <div className="space-y-3">
-            {projects.map((project) => (
-              <div
-                key={project.id}
-                className="rounded-2xl bg-[#111527] border border-[#1e2340] hover:border-[#2a2f4a] transition-colors p-4 flex items-start gap-4 group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-violet-900/40 border border-violet-500/20 flex items-center justify-center flex-shrink-0">
-                  <FileText className="w-4 h-4 text-violet-400" />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {projects.map((p) => (
+              <div key={p.id} style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div style={{ width: 36, height: 36, borderRadius: 9, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <FileText size={16} color="#0D9488" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <Link href={`/projects/${project.id}`}>
-                    <h3 className="text-sm font-semibold text-white hover:text-violet-300 transition-colors truncate">
-                      {project.project_title}
-                    </h3>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <Link href={`/projects/${p.id}`} style={{ fontSize: 13, fontWeight: 600, color: '#1A2332', textDecoration: 'none', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {p.project_title}
                   </Link>
-                  <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">
-                    {project.original_request}
-                  </p>
-                  <div className="flex items-center gap-1.5 mt-1.5">
-                    <Calendar className="w-3 h-3 text-gray-600" />
-                    <span className="text-xs text-gray-600">{formatDate(project.updated_at)}</span>
+                  <p style={{ fontSize: 12, color: '#9CA3AF', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.original_request}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 }}>
+                    <Calendar size={11} color="#9CA3AF" />
+                    <span style={{ fontSize: 11, color: '#9CA3AF' }}>{formatDate(p.updated_at)}</span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  <Link href={`/projects/${project.id}`}>
-                    <Button variant="outline" size="sm" className="text-xs h-7">View</Button>
-                  </Link>
-                  <button
-                    onClick={() => deleteProject(project.id)}
-                    disabled={deleting === project.id}
-                    className="p-1.5 text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
-                  >
-                    {deleting === project.id ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Trash2 className="w-3.5 h-3.5" />
-                    )}
+                <div style={{ display: 'flex', gap: 7, flexShrink: 0 }}>
+                  <Link href={`/projects/${p.id}`} style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #E2E8E0', fontSize: 12, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>View</Link>
+                  <button onClick={() => del(p.id)} disabled={deleting === p.id} style={{ padding: '6px 8px', borderRadius: 7, border: '1px solid #FEE2E2', background: 'white', cursor: 'pointer', color: '#DC2626', display: 'flex', alignItems: 'center' }}>
+                    {deleting === p.id ? <Loader2 size={13} className="spin" /> : <Trash2 size={13} />}
                   </button>
                 </div>
               </div>

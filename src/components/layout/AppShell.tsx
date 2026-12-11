@@ -6,33 +6,45 @@ import { Menu, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0b0f1e]">
-      <Sidebar mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
+    <>
+      <Sidebar mobileOpen={open} onMobileClose={() => setOpen(false)} />
 
-      <div className="lg:pl-56 flex flex-col min-h-screen">
-        {/* Mobile top bar */}
-        <header className="lg:hidden sticky top-0 z-20 flex items-center gap-3 px-4 h-14 bg-[#0d1120]/95 backdrop-blur-sm border-b border-[#1f2a45]">
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-[#1a2035] rounded-lg transition-colors"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-violet-600 flex items-center justify-center">
-              <Sparkles className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span className="font-bold text-white text-sm">
-              Brief<span className="text-violet-400">Ready</span>
-            </span>
-          </Link>
-        </header>
-
-        <main className="flex-1">{children}</main>
+      {/* Mobile topbar */}
+      <div
+        className="lg:hidden"
+        style={{
+          position: 'sticky', top: 0, zIndex: 20,
+          height: 50, background: '#14243A',
+          borderBottom: '1px solid rgba(255,255,255,0.07)',
+          display: 'flex', alignItems: 'center', gap: 10, padding: '0 14px',
+        }}
+      >
+        <button onClick={() => setOpen(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.6)', padding: 4, display: 'flex' }}>
+          <Menu size={18} />
+        </button>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none' }}>
+          <div style={{ width: 24, height: 24, borderRadius: 6, background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Sparkles size={13} color="white" />
+          </div>
+          <span style={{ fontWeight: 700, fontSize: 14, color: 'white' }}>Brief<span style={{ color: '#5EEAD4' }}>Ready</span></span>
+        </Link>
       </div>
-    </div>
+
+      {/* Page content pushed right of sidebar on desktop */}
+      <div style={{ background: '#F4F4EF', minHeight: '100vh' }}>
+        <div id="app-main" style={{ minHeight: '100vh', background: '#F4F4EF' }}>
+          {children}
+        </div>
+      </div>
+
+      <style>{`
+        @media (min-width: 1024px) {
+          #app-main { margin-left: 220px; }
+        }
+      `}</style>
+    </>
   );
 }
