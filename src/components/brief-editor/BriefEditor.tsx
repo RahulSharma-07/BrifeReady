@@ -59,7 +59,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
       {items.map((item, i) => (
         <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-          <span style={{ color: '#27187E', fontSize: 13, marginTop: 2, flexShrink: 0 }}>âœ“</span>
+          <span style={{ color: '#27187E', fontSize: 13, marginTop: 2, flexShrink: 0 }}></span>
           {editing ? (
             <div style={{ flex: 1, display: 'flex', gap: 6 }}>
               <input value={item} onChange={(e) => updArr(k, i, e.target.value)}
@@ -120,7 +120,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
             : <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1A2332' }}>{brief.project_title}</h2>}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 210px', gap: 24 }}>
+        <div className="brief-layout">
           {/* Main sections */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             {MAIN.map(({ key, label, type }) => (

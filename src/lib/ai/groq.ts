@@ -64,7 +64,7 @@ export async function callGroq(systemPrompt: string, userPrompt: string): Promis
       });
       const content = completion.choices[0]?.message?.content ?? '';
       if (content) {
-        console.log(`[Groq] âœ“ Success with model: ${model}`);
+        console.log(`[Groq] Success with model: ${model}`);
         return content;
       }
     } catch (err: unknown) {

@@ -47,7 +47,7 @@ export async function callAI(systemPrompt: string, userPrompt: string): Promise<
     try {
       console.log(`[AI Provider] Trying ${provider.name}...`);
       const result = await provider.call();
-      console.log(`[AI Provider] âœ“ ${provider.name} succeeded`);
+      console.log(`[AI Provider] ${provider.name} succeeded`);
       return result;
     } catch (err) {
       console.error(`[AI Provider] âœ— ${provider.name} failed:`, err);

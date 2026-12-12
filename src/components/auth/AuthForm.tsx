@@ -35,7 +35,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#7B9EFF', overflow: 'auto', lineHeight: 1.6, marginBottom: 14 }}>{`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
             <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: 12, color: '#27187E', marginBottom: 16 }}>
-              Get your keys from supabase.com â†’
+              Get your keys from supabase.com
             </a>
             <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '9px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none' }}>
               â† Back to App (Guest Mode)
@@ -141,7 +141,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
           </div>
         </div>
         <p style={{ textAlign: 'center', fontSize: 12, color: '#9CA3AF', marginTop: 14 }}>
-          <Link href="/" style={{ color: '#6B7280', textDecoration: 'none' }}>Continue without an account â†’</Link>
+          <Link href="/" style={{ color: '#6B7280', textDecoration: 'none' }}>Continue without an account</Link>
         </p>
       </div>
     </div>

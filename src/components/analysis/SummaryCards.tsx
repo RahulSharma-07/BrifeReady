@@ -28,7 +28,7 @@ export default function SummaryCards({ analysis, activeTab, onTabChange }: Props
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12 }}>
+    <div className="summary-cards">
       {CARDS.map(({ key, label, sub, Icon, ic, ib, bd, ab }) => {
         const active = activeTab === key;
         const items = previews[key];

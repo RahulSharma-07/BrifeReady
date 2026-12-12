@@ -39,7 +39,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
-      <div style={{ maxWidth: 680, margin: '0 auto', padding: '36px 44px 72px' }}>
+      <div className="page-pad" style={{ maxWidth: 680, margin: '0 auto' }}>
 
         {/* Page header */}
         <div style={{ marginBottom: 28 }}>
@@ -108,7 +108,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
             <Section>
               <SectionHeader icon={<User size={15} color="#27187E" />} title="Profile" />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 16 }}>
+              <div className="info-grid" style={{ marginTop: 16 }}>
                 <Field label="Full Name">
                   <input
                     value={name}
@@ -176,11 +176,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <Link href="/projects" style={quickLinkStyle}>
                   <span>My Saved Briefs</span>
-                  <span style={{ color: '#9CA3AF' }}>â†’</span>
+                  <span style={{ color: '#9CA3AF' }}></span>
                 </Link>
                 <Link href="/" style={quickLinkStyle}>
                   <span>Create New Brief</span>
-                  <span style={{ color: '#9CA3AF' }}>â†’</span>
+                  <span style={{ color: '#9CA3AF' }}></span>
                 </Link>
               </div>
             </Section>

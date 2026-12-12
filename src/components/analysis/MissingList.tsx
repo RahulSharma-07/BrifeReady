@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { AlertTriangle } from 'lucide-react';
 import type { MissingInformation } from '@/types/analysis';
@@ -17,13 +17,13 @@ export default function MissingList({ items }: { items: MissingInformation[] }) 
             <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: '#FEF3C7', color: '#D97706', flexShrink: 0 }}>Missing</span>
           </div>
           <p style={{ fontSize: 11, color: '#D97706', fontStyle: 'italic', marginLeft: 22, marginBottom: 8 }}>Not specified in the request</p>
-          <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
+          <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 8, marginBottom: 8 }}>
             <InfoBox label="Why it matters" value={item.why_it_matters} />
             <InfoBox label="Impact" value={item.impact} />
           </div>
           {item.suggested_question && (
             <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: '#F5F3FF', border: '1px solid #C4B5FD', display: 'flex', gap: 8 }}>
-              <span style={{ fontSize: 11, color: '#7C3AED', flexShrink: 0 }}>ðŸ’¬</span>
+              <span style={{ fontSize: 11, color: '#7C3AED', flexShrink: 0 }}>💬</span>
               <div>
                 <span style={{ fontSize: 10, fontWeight: 600, color: '#7C3AED', display: 'block', marginBottom: 2 }}>Suggested question</span>
                 <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.suggested_question}"</span>

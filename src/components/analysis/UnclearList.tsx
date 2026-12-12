@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { HelpCircle } from 'lucide-react';
 import type { UnclearRequirement } from '@/types/analysis';
@@ -23,7 +23,7 @@ export default function UnclearList({ items }: { items: UnclearRequirement[] }) 
               <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
             </div>
           )}
-          <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 8 }}>
             <InfoBox label="Why unclear" value={item.why_unclear} />
             <InfoBox label="Impact" value={item.impact} />
           </div>

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { GitMerge, CheckCircle2 } from 'lucide-react';
 import type { Contradiction } from '@/types/analysis';
@@ -26,7 +26,7 @@ export default function ContradictionsList({ items }: { items: Contradiction[] }
             <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>Contradiction detected</span>
           </div>
           <div style={{ marginLeft: 34 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 8, marginBottom: 8 }}>
               {[{ label: 'Statement A', val: item.source_phrase_a }, { label: 'Statement B', val: item.source_phrase_b }].map(({ label, val }) => (
                 <div key={label} style={{ padding: '8px 10px', borderRadius: 7, background: 'white', border: '1px solid #FED7AA' }}>
                   <span style={{ fontSize: 10, fontWeight: 600, color: '#9CA3AF', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>

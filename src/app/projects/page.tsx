@@ -36,7 +36,7 @@ export default function ProjectsPage() {
 
   return (
     <AppShell>
-      <div style={{ padding: '36px 44px 72px', maxWidth: 760, margin: '0 auto' }}>
+      <div className="page-pad" style={{ maxWidth: 760, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
           <div>
             <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1A2332' }}>My Briefs</h1>
