@@ -28,7 +28,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
       {/* ── Logo ────────────────────────────────────────── */}
       <div style={{
-        padding: '16px 12px 14px',
+        padding: '14px 12px 12px',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
@@ -36,10 +36,10 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
           <Image
             src="/logo.svg"
             alt="BriefReady"
-            width={190}
-            height={44}
+            width={196}
+            height={50}
             priority
-            style={{ height: 44, width: 'auto', maxWidth: 190, display: 'block' }}
+            style={{ height: 46, width: 196, display: 'block' }}
           />
         </Link>
 
@@ -47,7 +47,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         {onClose && (
           <button
             onClick={onClose}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', padding: 4, display: 'flex', alignItems: 'center', flexShrink: 0, marginLeft: 4 }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', padding: 4, display: 'flex', alignItems: 'center', flexShrink: 0, marginLeft: 2 }}
             aria-label="Close menu"
           >
             <X size={16} />
