@@ -11,15 +11,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {/* ── Responsive layout styles ───────────────────────────────── */}
       <style>{`
-        /* Desktop: show sidebar, hide mobile bar, offset content */
         @media (min-width: 1024px) {
           #app-sidebar-desktop { display: flex !important; }
           #app-mobile-topbar   { display: none !important; }
           #app-main            { margin-left: 220px; }
         }
-        /* Mobile: hide sidebar panel, show mobile bar */
         @media (max-width: 1023px) {
           #app-sidebar-desktop { display: none !important; }
           #app-mobile-topbar   { display: flex !important; }
@@ -27,16 +24,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         }
       `}</style>
 
-      {/* ── Desktop fixed sidebar ──────────────────────────────────── */}
+      {/* Desktop sidebar */}
       <aside
         id="app-sidebar-desktop"
         style={{
-          display: 'none', /* overridden by media query above */
+          display: 'none',
           flexDirection: 'column',
           position: 'fixed', left: 0, top: 0,
           width: 220, height: '100vh',
-          background: '#14243A',
-          borderRight: '1px solid rgba(255,255,255,0.06)',
+          background: '#27187E',
+          borderRight: '1px solid rgba(255,255,255,0.08)',
           zIndex: 30,
           overflowY: 'auto',
         }}
@@ -44,37 +41,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Sidebar />
       </aside>
 
-      {/* ── Mobile drawer + backdrop (controlled by state) ─────────── */}
+      {/* Mobile drawer */}
       <Sidebar mobileOpen={open} onMobileClose={() => setOpen(false)} mobileOnly />
 
-      {/* ── Mobile top bar ─────────────────────────────────────────── */}
+      {/* Mobile topbar */}
       <div
         id="app-mobile-topbar"
         style={{
-          display: 'none', /* overridden by media query */
+          display: 'none',
           position: 'sticky', top: 0, zIndex: 20,
-          height: 50, background: '#14243A',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
+          height: 52, background: '#27187E',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
           alignItems: 'center', gap: 10, padding: '0 14px',
         }}
       >
         <button
           onClick={() => setOpen(true)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.7)', padding: 6, display: 'flex', alignItems: 'center', borderRadius: 6 }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.75)', padding: 6, display: 'flex', alignItems: 'center', borderRadius: 6 }}
           aria-label="Open menu"
         >
           <Menu size={20} />
         </button>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-          <Image src="/favicon.svg" alt="BriefReady" width={28} height={28} style={{ width: 28, height: 28 }} />
-          <span style={{ fontWeight: 700, fontSize: 15, color: 'white', letterSpacing: '-0.3px' }}>
-            Brief<span style={{ color: '#F4B942' }}>Ready</span>
-          </span>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <Image src="/logo.svg" alt="BriefReady" width={130} height={36} style={{ height: 36, width: 'auto' }} />
         </Link>
       </div>
 
-      {/* ── Page content ───────────────────────────────────────────── */}
-      <div id="app-main" style={{ minHeight: '100vh', background: '#F4F4EF' }}>
+      {/* Page content */}
+      <div id="app-main" style={{ minHeight: '100vh', background: '#F7F7FF' }}>
         {children}
       </div>
     </>

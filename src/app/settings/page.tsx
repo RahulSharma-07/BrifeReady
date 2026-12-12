@@ -66,7 +66,7 @@ export default function SettingsPage() {
                 <p style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginBottom: 10 }}>
                   Add your Supabase credentials to <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code> to enable accounts and project saving.
                 </p>
-                <pre style={{ background: '#14243A', borderRadius: 8, padding: '10px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>
+                <pre style={{ background: '#27187E', borderRadius: 8, padding: '10px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>
 {`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                 </pre>

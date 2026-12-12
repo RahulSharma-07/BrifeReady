@@ -21,7 +21,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
   if (!isSupabaseConfigured()) {
     return (
-      <div style={{ minHeight: '100vh', background: '#F4F4EF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+      <div style={{ minHeight: '100vh', background: '#F7F7FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
         <div style={{ width: '100%', maxWidth: 400 }}>
           <Logo />
           <div style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: 28 }}>
@@ -32,7 +32,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             <p style={{ fontSize: 13, color: '#374151', marginBottom: 12, lineHeight: 1.5 }}>
               Add your Supabase credentials to <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code>:
             </p>
-            <pre style={{ background: '#14243A', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6, marginBottom: 14 }}>{`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+            <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6, marginBottom: 14 }}>{`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
             <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: 12, color: '#0D9488', marginBottom: 16 }}>
               Get your keys from supabase.com →
@@ -70,7 +70,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F4F4EF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+    <div style={{ minHeight: '100vh', background: '#F7F7FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div style={{ width: '100%', maxWidth: 380 }}>
         <Logo />
         <div style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: '28px 28px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>

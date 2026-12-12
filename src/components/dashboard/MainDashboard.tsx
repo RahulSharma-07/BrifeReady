@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft } from 'lucide-react';
@@ -104,9 +104,9 @@ export default function MainDashboard() {
     };
     line(`PROJECT BRIEF: ${projectBrief.project_title}`, 16, true); y += 4;
     line('Overview', 13, true); line(projectBrief.project_overview); y += 2;
-    line('Deliverables', 13, true); projectBrief.deliverables.forEach((d) => line(`• ${d}`)); y += 2;
+    line('Deliverables', 13, true); projectBrief.deliverables.forEach((d) => line(`â€¢ ${d}`)); y += 2;
     line('Timeline', 13, true); line(projectBrief.timeline); y += 2;
-    line('Open Decisions', 13, true); projectBrief.open_decisions.forEach((o) => line(`• ${o}`));
+    line('Open Decisions', 13, true); projectBrief.open_decisions.forEach((o) => line(`â€¢ ${o}`));
     doc.save(`brief-${projectBrief.project_title.toLowerCase().replace(/\s+/g, '-')}.pdf`);
   };
 
@@ -132,7 +132,7 @@ export default function MainDashboard() {
       <div style={{ position: 'relative', marginBottom: 12 }}>
         <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.18, color: '#1A2332', letterSpacing: '-0.4px', paddingRight: status === 'done' ? 180 : 0 }}>
           Paste your client&apos;s message,{' '}
-          <span style={{ color: '#0D9488' }}>and let AI do the clarity for you</span>
+          <span style={{ color: '#27187E' }}>and let AI do the clarity for you</span>
         </h1>
         {status === 'done' && (
           <div style={{ position: 'absolute', right: 0, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
@@ -164,15 +164,15 @@ export default function MainDashboard() {
       {/* Setup */}
       {setupRequired && (
         <div id="setup" style={{ marginTop: 16, padding: '16px 20px', borderRadius: 12, background: '#FFFBEB', border: '1px solid #FDE68A' }} className="fade-up">
-          <p style={{ fontSize: 13, fontWeight: 600, color: '#92400E', marginBottom: 8 }}>⚙️ AI Provider Setup Required</p>
+          <p style={{ fontSize: 13, fontWeight: 600, color: '#92400E', marginBottom: 8 }}>âš™ï¸ AI Provider Setup Required</p>
           <p style={{ fontSize: 12, color: '#78350F', marginBottom: 10, lineHeight: 1.5 }}>
             Add at least one key to <code style={{ background: '#FEF3C7', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code>:
           </p>
-          <pre style={{ background: '#14243A', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>{`GROQ_API_KEY=your_key_here    # fastest & free
+          <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>{`GROQ_API_KEY=your_key_here    # fastest & free
 GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
           <div style={{ marginTop: 10, display: 'flex', gap: 16 }}>
-            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>🔑 Get free Groq key →</a>
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>🔑 Get free Gemini key →</a>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>ðŸ”‘ Get free Groq key â†’</a>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>ðŸ”‘ Get free Gemini key â†’</a>
           </div>
         </div>
       )}
