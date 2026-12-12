@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Sparkles, Loader2, AlertCircle, RotateCcw, Save, CheckCircle2, FileText, Flag, MessageSquare, AlignLeft } from 'lucide-react';
+import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft } from 'lucide-react';
 import RequestInput from '@/components/request-input/RequestInput';
 import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
@@ -53,16 +53,43 @@ export default function MainDashboard() {
     finally { setGeneratingBrief(false); }
   };
 
+  const [saveError, setSaveError] = useState<string | null>(null);
+
   const handleSave = async () => {
-    if (!user || !analysis) return;
+    if (!analysis) return;
+    if (!user) {
+      // Redirect to signup with return URL
+      window.location.href = '/signup';
+      return;
+    }
     setSaving(true);
+    setSaveError(null);
     try {
       const res = await fetch('/api/projects', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ project_title: projectBrief?.project_title || 'Untitled Project', original_request: originalRequest, analysis_result: analysis, project_brief: projectBrief, deliverables: checklist, client_questions: questions }),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          project_title: projectBrief?.project_title || 'Untitled Project',
+          original_request: originalRequest,
+          analysis_result: analysis,
+          project_brief: projectBrief,
+          deliverables: checklist,
+          client_questions: questions,
+        }),
       });
-      if (res.ok) { setSaved(true); setTimeout(() => setSaved(false), 3000); }
-    } catch { /* silent */ } finally { setSaving(false); }
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3000);
+      } else {
+        setSaveError(json.error || 'Failed to save project.');
+      }
+    } catch {
+      setSaveError('Network error. Could not save project.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleExportPDF = async () => {
@@ -108,14 +135,21 @@ export default function MainDashboard() {
           <span style={{ color: '#0D9488' }}>and let AI do the clarity for you</span>
         </h1>
         {status === 'done' && (
-          <div style={{ position: 'absolute', right: 0, top: 0, display: 'flex', gap: 8 }}>
-            {user && (
+          <div style={{ position: 'absolute', right: 0, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
+            <div style={{ display: 'flex', gap: 8 }}>
               <BtnOutline onClick={handleSave} disabled={saving}>
-                {saving ? <Loader2 size={12} className="spin" /> : saved ? <CheckCircle2 size={12} color="#10B981" /> : <Save size={12} />}
-                {saved ? 'Saved!' : 'Save'}
+                {saving
+                  ? <SpinIcon />
+                  : saved
+                  ? <CheckCircle2Icon />
+                  : <SaveIcon />}
+                {saved ? 'Saved!' : user ? 'Save' : 'Save (Sign in)'}
               </BtnOutline>
+              <BtnGhost onClick={reset}><RotateCcwIcon /> New Brief</BtnGhost>
+            </div>
+            {saveError && (
+              <span style={{ fontSize: 11, color: '#DC2626' }}>{saveError}</span>
             )}
-            <BtnGhost onClick={reset}><RotateCcw size={12} /> New Brief</BtnGhost>
           </div>
         )}
       </div>
@@ -220,7 +254,7 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
                 )}
               </div>
               <BtnTeal onClick={handleGenerateBrief} disabled={generatingBrief}>
-                {generatingBrief ? <><Loader2 size={14} className="spin" /> Generating...</> : <><Sparkles size={14} /> Generate Brief</>}
+                {generatingBrief ? <><SpinIcon /> Generating...</> : <><Sparkles size={14} /> Generate Brief</>}
               </BtnTeal>
             </div>
           )}
@@ -260,11 +294,35 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
 }
 
 function BtnOutline({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
-  return <button onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer', opacity: disabled ? 0.6 : 1 }}>{children}</button>;
+  return <button type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.6 : 1 }}>{children}</button>;
 }
 function BtnGhost({ onClick, children }: { onClick: () => void; children?: React.ReactNode }) {
-  return <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#6B7280', background: 'transparent', border: 'none', cursor: 'pointer' }}>{children}</button>;
+  return <button type="button" onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#6B7280', background: 'transparent', border: 'none', cursor: 'pointer' }}>{children}</button>;
 }
 function BtnTeal({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
-  return <button onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#0D9488', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 1px 6px rgba(13,148,136,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
+  return <button type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#0D9488', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 1px 6px rgba(13,148,136,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
+}
+
+function SpinIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" style={{ animation: 'spinner 0.75s linear infinite', flexShrink: 0 }}><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /></svg>;
+}
+function SaveIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>;
+}
+function CheckCircle2Icon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+}
+function RotateCcwIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.35"/></svg>;
+}
+
+// keyframes injected globally
+if (typeof document !== 'undefined') {
+  const id = 'briefready-keyframes';
+  if (!document.getElementById(id)) {
+    const s = document.createElement('style');
+    s.id = id;
+    s.textContent = '@keyframes spinner { to { transform: rotate(360deg); } }';
+    document.head.appendChild(s);
+  }
 }

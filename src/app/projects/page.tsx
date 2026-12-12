@@ -48,7 +48,7 @@ export default function ProjectsPage() {
         </div>
 
         {authLoading || loading ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#0D9488" className="spin" /></div>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#0D9488" style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} /></div>
         ) : !user ? (
           <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
             <LogIn size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
@@ -88,7 +88,7 @@ export default function ProjectsPage() {
                 <div style={{ display: 'flex', gap: 7, flexShrink: 0 }}>
                   <Link href={`/projects/${p.id}`} style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #E2E8E0', fontSize: 12, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>View</Link>
                   <button onClick={() => del(p.id)} disabled={deleting === p.id} style={{ padding: '6px 8px', borderRadius: 7, border: '1px solid #FEE2E2', background: 'white', cursor: 'pointer', color: '#DC2626', display: 'flex', alignItems: 'center' }}>
-                    {deleting === p.id ? <Loader2 size={13} className="spin" /> : <Trash2 size={13} />}
+                    {deleting === p.id ? <Loader2 size={13} style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} /> : <Trash2 size={13} />}
                   </button>
                 </div>
               </div>

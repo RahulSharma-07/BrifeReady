@@ -123,7 +123,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
                 </div>
               )}
               <button type="submit" disabled={loading} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '10px', borderRadius: 8, background: loading ? '#9CA3AF' : '#0D9488', border: 'none', fontSize: 13, fontWeight: 600, color: 'white', cursor: loading ? 'default' : 'pointer', marginTop: 2 }}>
-                {loading && <Loader2 size={14} className="spin" />}
+                {loading && <Loader2 size={14} style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} />}
                 {mode === 'login' ? 'Sign In' : mode === 'signup' ? 'Create Account' : 'Send Reset Link'}
               </button>
             </form>

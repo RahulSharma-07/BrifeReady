@@ -12,52 +12,93 @@ function getClient(): Groq {
 }
 
 /**
- * Groq's fastest models for structured JSON output:
- *   - llama-3.3-70b-versatile  (best quality)
- *   - llama3-8b-8192            (fastest / lowest latency)
- * We default to llama-3.3-70b-versatile and fall back to llama3-8b-8192.
+ * Active Groq production models as of December 2026.
+ * Source: https://console.groq.com/docs/models
+ *
+ * Order: fastest/cheapest first so free-tier keys work first.
  */
-// Models in preference order — first available will be used
 const GROQ_MODELS = [
-  'llama-3.3-70b-versatile',
-  'llama3-70b-8192',
-  'llama3-8b-8192',
-  'mixtral-8x7b-32768',
+  'llama-3.1-8b-instant',   // 560 t/s — free tier, fastest
+  'openai/gpt-oss-20b',     // 1000 t/s — paid but very fast
+  'qwen/qwen3.8-27b',       // 450 t/s — paid
+  'openai/gpt-oss-120b',    // 500 t/s — paid, highest quality
 ];
+
+function isModelGone(msg: string): boolean {
+  const lc = msg.toLowerCase();
+  return (
+    lc.includes('decommission') ||
+    lc.includes('deprecated') ||
+    lc.includes('not found') ||
+    lc.includes('does not exist') ||
+    lc.includes('model_decommissioned') ||
+    lc.includes('model_not_found') ||
+    lc.includes('invalid model') ||
+    lc.includes('404') ||
+    lc.includes('no longer supported') ||
+    // Groq uses 400 for decommissioned models
+    (lc.includes('400') && lc.includes('model'))
+  );
+}
 
 export async function callGroq(systemPrompt: string, userPrompt: string): Promise<string> {
   const groq = getClient();
-
   let lastErr: unknown;
+
   for (const model of GROQ_MODELS) {
     try {
+      console.log(`[Groq] Trying model: ${model}`);
       const completion = await groq.chat.completions.create({
         model,
         messages: [
-          { role: 'system', content: systemPrompt },
+          {
+            role: 'system',
+            content: systemPrompt + '\n\nIMPORTANT: Return ONLY valid JSON. No markdown, no code fences, no explanation. Start your response with { and end with }.',
+          },
           { role: 'user', content: userPrompt },
         ],
         temperature: 0.1,
         max_tokens: 4096,
+        // Note: response_format json_object requires the word "JSON" to appear in the prompt
         response_format: { type: 'json_object' },
       });
       const content = completion.choices[0]?.message?.content ?? '';
-      if (content) return content;
+      if (content) {
+        console.log(`[Groq] ✓ Success with model: ${model}`);
+        return content;
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error(`[Groq] Model ${model} failed: ${msg}`);
+      console.error(`[Groq] Model ${model} failed: ${msg.slice(0, 300)}`);
       lastErr = err;
-      // If it's a model-not-found / deactivated error, try the next model
-      if (msg.includes('deactivated') || msg.includes('not found') || msg.includes('404') || msg.includes('model')) {
+
+      // Auth failure — stop immediately, no point trying other models
+      if (msg.includes('401') || msg.includes('invalid_api_key') || msg.includes('authentication')) {
+        throw new Error(`Groq authentication failed. Check your GROQ_API_KEY.`);
+      }
+
+      // Model gone or not on this plan — try next
+      if (isModelGone(msg) || msg.includes('403') || msg.includes('subscription')) {
         continue;
       }
-      // For rate limit or auth errors, fail fast
-      throw err;
+
+      // Rate limit — try next model
+      if (msg.includes('rate_limit') || msg.includes('429') || msg.includes('quota')) {
+        continue;
+      }
+
+      // Any other error — still try the next model
+      continue;
     }
   }
-  throw lastErr ?? new Error('All Groq models failed');
+
+  throw new Error(
+    `All Groq models failed. Last error: ${
+      lastErr instanceof Error ? lastErr.message.slice(0, 200) : String(lastErr)
+    }`
+  );
 }
 
 export function isGroqConfigured(): boolean {
-  return !!(process.env.GROQ_API_KEY && process.env.GROQ_API_KEY !== '');
+  return !!(process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() !== '');
 }

@@ -62,7 +62,7 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
         </div>
         <div style={{ display: 'flex', gap: 7 }}>
           {onRegenerate && (
-            <Btn onClick={onRegenerate} icon={<RefreshCw size={12} className={isRegenerating ? 'spin' : ''} />}>Regenerate</Btn>
+            <Btn onClick={onRegenerate} icon={<RefreshCw size={12} style={isRegenerating ? { animation: 'spinner 0.75s linear infinite' } : {}} />}>Regenerate</Btn>
           )}
           <Btn onClick={copyAsMessage} icon={<MessageSquare size={12} />}>As message</Btn>
           <BtnTeal onClick={copyAll} icon={copiedAll ? <Check size={12} /> : <Copy size={12} />}>Copy All</BtnTeal>

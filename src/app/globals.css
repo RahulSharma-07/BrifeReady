@@ -18,7 +18,8 @@ body {
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinner { to { transform: rotate(360deg); } }
+@keyframes spin    { to { transform: rotate(360deg); } }
 .spin { animation: spin 0.75s linear infinite; display: inline-block; }
 
 @keyframes progress-bar {
