@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Disable Next.js telemetry in CI/production
+  // Build trigger: 2026-12-12 13:56 - Next.js 16.5.1
   env: {
     NEXT_TELEMETRY_DISABLED: '1',
   },
