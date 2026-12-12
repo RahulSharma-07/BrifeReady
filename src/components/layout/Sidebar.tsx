@@ -28,18 +28,18 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
       {/* ── Logo ────────────────────────────────────────── */}
       <div style={{
-        padding: '22px 16px 20px',
+        padding: '12px 14px 10px',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
-        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flex: 1, minWidth: 0 }}>
+        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flex: 1, minWidth: 0, overflow: 'hidden' }}>
           <Image
             src="/logo.svg"
             alt="BriefReady"
-            width={320}
-            height={80}
+            width={155}
+            height={38}
             priority
-            style={{ height: 'auto', width: '100%', maxWidth: 200 }}
+            style={{ height: 38, width: 'auto', maxWidth: 155, display: 'block' }}
           />
         </Link>
 
@@ -47,7 +47,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         {onClose && (
           <button
             onClick={onClose}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', padding: 4, display: 'flex', alignItems: 'center', flexShrink: 0 }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.4)', padding: 4, display: 'flex', alignItems: 'center', flexShrink: 0, marginLeft: 4 }}
             aria-label="Close menu"
           >
             <X size={16} />
