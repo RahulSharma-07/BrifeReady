@@ -28,7 +28,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
       {/* ── Logo ────────────────────────────────────────── */}
       <div style={{
-        padding: '12px 14px 10px',
+        padding: '16px 12px 14px',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
@@ -36,10 +36,10 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
           <Image
             src="/logo.svg"
             alt="BriefReady"
-            width={155}
-            height={38}
+            width={190}
+            height={44}
             priority
-            style={{ height: 38, width: 'auto', maxWidth: 155, display: 'block' }}
+            style={{ height: 44, width: 'auto', maxWidth: 190, display: 'block' }}
           />
         </Link>
 
