@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { MessageSquare, Copy, Check, Trash2, RefreshCw, Edit3 } from 'lucide-react';
@@ -86,8 +86,8 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
                   <input value={editText} onChange={(e) => setEditText(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') saveEdit(q.id); if (e.key === 'Escape') setEditingId(null); }}
                     autoFocus
-                    style={{ flex: 1, border: '1px solid #0D9488', borderRadius: 7, padding: '5px 10px', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
-                  <button onClick={() => saveEdit(q.id)} style={{ padding: '5px 10px', borderRadius: 7, background: '#0D9488', border: 'none', fontSize: 12, fontWeight: 600, color: 'white', cursor: 'pointer' }}>Save</button>
+                    style={{ flex: 1, border: '1px solid #27187E', borderRadius: 7, padding: '5px 10px', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
+                  <button onClick={() => saveEdit(q.id)} style={{ padding: '5px 10px', borderRadius: 7, background: '#27187E', border: 'none', fontSize: 12, fontWeight: 600, color: 'white', cursor: 'pointer' }}>Save</button>
                   <button onClick={() => setEditingId(null)} style={{ padding: '5px 10px', borderRadius: 7, background: 'white', border: '1px solid #E2E8E0', fontSize: 12, cursor: 'pointer' }}>Cancel</button>
                 </div>
               ) : (
@@ -120,7 +120,7 @@ function Btn({ onClick, icon, children }: { onClick: () => void; icon?: React.Re
 }
 function BtnTeal({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', border: 'none', cursor: 'pointer' }}>
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
       {icon}{children}
     </button>
   );

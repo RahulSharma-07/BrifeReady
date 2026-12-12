@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { Sparkles, AlertCircle, ExternalLink } from 'lucide-react';
@@ -73,9 +73,9 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
                 color: '#374151', transition: 'all 0.15s',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#0D9488';
-                e.currentTarget.style.color = '#0D9488';
-                e.currentTarget.style.background = '#E6F4F3';
+                e.currentTarget.style.borderColor = '#27187E';
+                e.currentTarget.style.color = '#27187E';
+                e.currentTarget.style.background = '#ECEAFF';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = '#E2E8E0';
@@ -104,8 +104,8 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
               padding: '9px 18px', borderRadius: 8, border: 'none',
               cursor: canSubmit ? 'pointer' : 'default',
               fontSize: 13, fontWeight: 600, color: 'white',
-              background: canSubmit ? '#0D9488' : '#9CA3AF',
-              boxShadow: canSubmit ? '0 2px 8px rgba(13,148,136,0.3)' : 'none',
+              background: canSubmit ? '#27187E' : '#9CA3AF',
+              boxShadow: canSubmit ? '0 2px 8px rgba(39,24,126,0.3)' : 'none',
               transition: 'background 0.15s', whiteSpace: 'nowrap',
             }}
           >
@@ -117,7 +117,7 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
             ) : (
               <>
                 <Sparkles size={13} />
-                Analyse Brief →
+                Analyse Brief â†’
               </>
             )}
           </button>
@@ -126,11 +126,11 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
 
       {/* Analysing state */}
       {isAnalyzing && (
-        <div style={{ padding: '10px 18px 14px', background: '#F0FDF9', borderTop: '1px solid #CCFBF1' }}>
+        <div style={{ padding: '10px 18px 14px', background: '#F3F0FF', borderTop: '1px solid #E8E4FF' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <SpinnerIcon color="#0D9488" size={14} />
+            <SpinnerIcon color="#27187E" size={14} />
             <div>
-              <p style={{ fontSize: 13, fontWeight: 500, color: '#0D9488' }}>
+              <p style={{ fontSize: 13, fontWeight: 500, color: '#27187E' }}>
                 Understanding your project requirements...
               </p>
               <p style={{ fontSize: 11, color: '#6B7280', marginTop: 1 }}>
@@ -138,10 +138,10 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
               </p>
             </div>
           </div>
-          <div style={{ height: 3, background: '#CCFBF1', borderRadius: 99, overflow: 'hidden' }}>
+          <div style={{ height: 3, background: '#E8E4FF', borderRadius: 99, overflow: 'hidden' }}>
             <div
               style={{
-                height: '100%', background: '#0D9488', borderRadius: 99,
+                height: '100%', background: '#27187E', borderRadius: 99,
                 animation: 'progress-bar 10s ease-out forwards',
               }}
             />
@@ -163,7 +163,7 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
             {setupRequired && (
               <a
                 href="#setup"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: '#0D9488', marginTop: 4, textDecoration: 'none' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, color: '#27187E', marginTop: 4, textDecoration: 'none' }}
               >
                 <ExternalLink size={11} /> View setup instructions
               </a>
@@ -187,7 +187,7 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
   );
 }
 
-/** Inline SVG spinner — avoids className issues with Lucide icons */
+/** Inline SVG spinner â€” avoids className issues with Lucide icons */
 function SpinnerIcon({ color = 'white', size = 13 }: { color?: string; size?: number }) {
   return (
     <svg

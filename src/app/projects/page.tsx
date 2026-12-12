@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -42,13 +42,13 @@ export default function ProjectsPage() {
             <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1A2332' }}>My Briefs</h1>
             <p style={{ fontSize: 13, color: '#6B7280', marginTop: 3 }}>Your saved project analyses</p>
           </div>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#0D9488', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none', boxShadow: '0 1px 6px rgba(13,148,136,0.3)' }}>
+          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none', boxShadow: '0 1px 6px rgba(39,24,126,0.3)' }}>
             <Plus size={14} /> New Brief
           </Link>
         </div>
 
         {authLoading || loading ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#0D9488" style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} /></div>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#27187E" style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} /></div>
         ) : !user ? (
           <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
             <LogIn size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Create a free account to save and manage your project briefs.</p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
               <Link href="/login" style={{ padding: '8px 18px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>Sign In</Link>
-              <Link href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#0D9488', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
+              <Link href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
             </div>
           </div>
         ) : projects.length === 0 ? (
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
             <FileText size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
             <p style={{ fontSize: 15, fontWeight: 700, color: '#1A2332', marginBottom: 6 }}>No saved briefs yet</p>
             <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Analyse a client request and save it to see it here.</p>
-            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#0D9488', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
               <Plus size={14} /> Create Your First Brief
             </Link>
           </div>
@@ -72,8 +72,8 @@ export default function ProjectsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {projects.map((p) => (
               <div key={p.id} style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 9, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <FileText size={16} color="#0D9488" />
+                <div style={{ width: 36, height: 36, borderRadius: 9, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <FileText size={16} color="#27187E" />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <Link href={`/projects/${p.id}`} style={{ fontSize: 13, fontWeight: 600, color: '#1A2332', textDecoration: 'none', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

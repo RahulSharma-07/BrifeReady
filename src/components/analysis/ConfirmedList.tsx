@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { CheckCircle2 } from 'lucide-react';
 import type { ConfirmedRequirement } from '@/types/analysis';
@@ -15,14 +15,14 @@ export default function ConfirmedList({ items }: { items: ConfirmedRequirement[]
               <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>{item.title}</span>
             </div>
             <div style={{ display: 'flex', gap: 5, flexShrink: 0 }}>
-              <Chip bg="#D1FAE5" color="#059669">Confirmed</Chip>
+              <Chip bg="#D1FAE5" color="#27187E">Confirmed</Chip>
               {item.category && <Chip bg="#F3F4F6" color="#6B7280">{item.category}</Chip>}
             </div>
           </div>
           <p style={{ fontSize: 12, color: '#374151', marginLeft: 22, lineHeight: 1.5, marginBottom: 8 }}>{item.description}</p>
           {item.source_phrase && (
             <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: item.source_verified !== false ? '#ECFDF5' : '#FFFBEB', border: `1px solid ${item.source_verified !== false ? '#6EE7B7' : '#FCD34D'}` }}>
-              <span style={{ fontSize: 10, fontWeight: 600, color: item.source_verified !== false ? '#059669' : '#D97706', display: 'block', marginBottom: 2 }}>
+              <span style={{ fontSize: 10, fontWeight: 600, color: item.source_verified !== false ? '#27187E' : '#D97706', display: 'block', marginBottom: 2 }}>
                 {item.source_verified !== false ? 'Source evidence' : 'Approximate match'}
               </span>
               <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>

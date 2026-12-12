@@ -1,4 +1,4 @@
-import type { AnalysisResult } from './analysis';
+﻿import type { AnalysisResult } from './analysis';
 
 export interface ProjectBriefSection {
   id: string;

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { CheckSquare, Square, Plus, Trash2, Copy, Check } from 'lucide-react';
@@ -40,7 +40,7 @@ export default function DeliverableChecklist({ items, onUpdate }: Props) {
       {items.length > 0 && (
         <div style={{ padding: '10px 18px 2px' }}>
           <div style={{ height: 3, background: '#F1F1EC', borderRadius: 99, overflow: 'hidden' }}>
-            <div style={{ height: '100%', background: '#0D9488', borderRadius: 99, width: `${(done / items.length) * 100}%`, transition: 'width 0.4s' }} />
+            <div style={{ height: '100%', background: '#27187E', borderRadius: 99, width: `${(done / items.length) * 100}%`, transition: 'width 0.4s' }} />
           </div>
         </div>
       )}
@@ -52,7 +52,7 @@ export default function DeliverableChecklist({ items, onUpdate }: Props) {
               {item.checked ? <CheckSquare size={15} color="#10B981" /> : <Square size={15} color="#9CA3AF" />}
             </div>
             <span style={{ flex: 1, fontSize: 13, color: item.checked ? '#6B7280' : '#1A2332', textDecoration: item.checked ? 'line-through' : 'none' }}>{item.title}</span>
-            <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 20, background: item.status === 'confirmed' ? '#ECFDF5' : '#FEF3C7', color: item.status === 'confirmed' ? '#059669' : '#D97706' }}>
+            <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 20, background: item.status === 'confirmed' ? '#ECFDF5' : '#FEF3C7', color: item.status === 'confirmed' ? '#27187E' : '#D97706' }}>
               {item.status === 'confirmed' ? 'Confirmed' : 'TBC'}
             </span>
             <button onClick={(e) => { e.stopPropagation(); del(item.id); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#D1D5DB', display: 'flex', padding: 2 }}>
@@ -65,7 +65,7 @@ export default function DeliverableChecklist({ items, onUpdate }: Props) {
           <input value={newItem} onChange={(e) => setNewItem(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()}
             placeholder="Add a deliverable..."
             style={{ flex: 1, border: '1px solid #E2E8E0', borderRadius: 8, padding: '8px 12px', fontSize: 13, outline: 'none', fontFamily: 'inherit', color: '#1A2332', background: '#FAFAFA' }} />
-          <button onClick={add} disabled={!newItem.trim()} style={{ padding: '8px 14px', borderRadius: 8, background: newItem.trim() ? '#0D9488' : '#E2E8E0', border: 'none', cursor: newItem.trim() ? 'pointer' : 'default', color: newItem.trim() ? 'white' : '#9CA3AF', display: 'flex', alignItems: 'center' }}>
+          <button onClick={add} disabled={!newItem.trim()} style={{ padding: '8px 14px', borderRadius: 8, background: newItem.trim() ? '#27187E' : '#E2E8E0', border: 'none', cursor: newItem.trim() ? 'pointer' : 'default', color: newItem.trim() ? 'white' : '#9CA3AF', display: 'flex', alignItems: 'center' }}>
             <Plus size={15} />
           </button>
         </div>

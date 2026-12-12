@@ -123,7 +123,7 @@ export default function MainDashboard() {
 
       {/* AI badge */}
       <div style={{ marginBottom: 18 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 12px', borderRadius: 20, background: 'rgba(13,148,136,0.09)', border: '1px solid rgba(13,148,136,0.22)', fontSize: 11, fontWeight: 600, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 12px', borderRadius: 20, background: 'rgba(39,24,126,0.09)', border: '1px solid rgba(39,24,126,0.22)', fontSize: 11, fontWeight: 600, color: '#27187E', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
           <Sparkles size={10} /> AI Clarification
         </span>
       </div>
@@ -168,11 +168,11 @@ export default function MainDashboard() {
           <p style={{ fontSize: 12, color: '#78350F', marginBottom: 10, lineHeight: 1.5 }}>
             Add at least one key to <code style={{ background: '#FEF3C7', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code>:
           </p>
-          <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>{`GROQ_API_KEY=your_key_here    # fastest & free
+          <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#7B9EFF', overflow: 'auto', lineHeight: 1.6 }}>{`GROQ_API_KEY=your_key_here    # fastest & free
 GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
           <div style={{ marginTop: 10, display: 'flex', gap: 16 }}>
-            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>ðŸ”‘ Get free Groq key â†’</a>
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0D9488', fontWeight: 500 }}>ðŸ”‘ Get free Gemini key â†’</a>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#27187E', fontWeight: 500 }}>ðŸ”‘ Get free Groq key â†’</a>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#27187E', fontWeight: 500 }}>ðŸ”‘ Get free Gemini key â†’</a>
           </div>
         </div>
       )}
@@ -183,8 +183,8 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
           {FEATURES.map(({ icon: Icon, title, desc }) => (
             <div key={title} style={{ padding: '14px 16px', background: 'white', borderRadius: 10, border: '1px solid #E8EBE6' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
-                <div style={{ width: 24, height: 24, borderRadius: 6, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Icon size={12} color="#0D9488" />
+                <div style={{ width: 24, height: 24, borderRadius: 6, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Icon size={12} color="#27187E" />
                 </div>
                 <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>{title}</span>
               </div>
@@ -200,7 +200,7 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
 
           {/* Summary strip */}
           <div style={{ padding: '12px 16px', background: 'white', borderRadius: 10, border: '1px solid #E8EBE6', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-            <Sparkles size={14} color="#0D9488" style={{ flexShrink: 0, marginTop: 2 }} />
+            <Sparkles size={14} color="#27187E" style={{ flexShrink: 0, marginTop: 2 }} />
             <p style={{ fontSize: 13, color: '#374151', lineHeight: 1.6 }}>{analysis.summary}</p>
           </div>
 
@@ -215,12 +215,12 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '11px 16px', fontSize: 13, fontWeight: 500,
                   cursor: 'pointer', background: 'transparent', border: 'none',
-                  borderBottom: activeTab === tab.key ? '2px solid #0D9488' : '2px solid transparent',
-                  color: activeTab === tab.key ? '#0D9488' : '#6B7280',
+                  borderBottom: activeTab === tab.key ? '2px solid #27187E' : '2px solid transparent',
+                  color: activeTab === tab.key ? '#27187E' : '#6B7280',
                   whiteSpace: 'nowrap', marginBottom: -1, flexShrink: 0,
                 }}>
                   {tab.label}
-                  <span style={{ fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 10, background: activeTab === tab.key ? 'rgba(13,148,136,0.1)' : '#F3F4F6', color: activeTab === tab.key ? '#0D9488' : '#9CA3AF' }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, padding: '1px 7px', borderRadius: 10, background: activeTab === tab.key ? 'rgba(39,24,126,0.1)' : '#F3F4F6', color: activeTab === tab.key ? '#27187E' : '#9CA3AF' }}>
                     {tabCounts[tab.key]}
                   </span>
                 </button>
@@ -240,8 +240,8 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
             <div style={{ padding: '18px 20px', background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20 }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                  <div style={{ width: 26, height: 26, borderRadius: 7, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <FileText size={13} color="#0D9488" />
+                  <div style={{ width: 26, height: 26, borderRadius: 7, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <FileText size={13} color="#27187E" />
                   </div>
                   <span style={{ fontSize: 14, fontWeight: 700, color: '#1A2332' }}>Generate Project Brief</span>
                 </div>
@@ -283,7 +283,7 @@ GEMINI_API_KEY=your_key_here  # or use Gemini`}</pre>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
                 <a href="/login" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', textDecoration: 'none' }}>Sign In</a>
-                <a href="/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', textDecoration: 'none' }}>Sign Up Free</a>
+                <a href="/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', textDecoration: 'none' }}>Sign Up Free</a>
               </div>
             </div>
           )}
@@ -300,7 +300,7 @@ function BtnGhost({ onClick, children }: { onClick: () => void; children?: React
   return <button type="button" onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#6B7280', background: 'transparent', border: 'none', cursor: 'pointer' }}>{children}</button>;
 }
 function BtnTeal({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
-  return <button type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#0D9488', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 1px 6px rgba(13,148,136,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
+  return <button type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#27187E', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 1px 6px rgba(39,24,126,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
 }
 
 function SpinIcon() {

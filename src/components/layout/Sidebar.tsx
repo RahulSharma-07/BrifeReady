@@ -48,7 +48,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
               onMouseLeave={(e) => { if (!active) (e.currentTarget as HTMLElement).style.background = 'transparent'; }}>
               <Icon size={15} color={active ? '#ffffff' : 'rgba(255,255,255,0.5)'} style={{ flexShrink: 0 }} />
               {label}
-              {active && <div style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#0D9488' }} />}
+              {active && <div style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#27187E' }} />}
             </Link>
           );
         })}
@@ -58,8 +58,8 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       <div style={{ padding: '0 8px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ borderRadius: 10, padding: '12px 14px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
-            <div style={{ width: 20, height: 20, borderRadius: 5, background: 'rgba(13,148,136,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Zap size={11} color="#5EEAD4" />
+            <div style={{ width: 20, height: 20, borderRadius: 5, background: 'rgba(39,24,126,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Zap size={11} color="#7B9EFF" />
             </div>
             <span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.9)' }}>Turn vague requests</span>
           </div>
@@ -69,7 +69,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         {!loading && (user ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', borderRadius: 8, background: 'rgba(255,255,255,0.08)' }}>
-              <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+              <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#27187E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', flexShrink: 0 }}>
                 {user.email?.[0]?.toUpperCase() ?? 'U'}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -86,7 +86,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
             <Link href="/login" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.15)', textDecoration: 'none', background: 'transparent' }}>
               <LogIn size={13} /> Sign In
             </Link>
-            <Link href="/signup" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', textDecoration: 'none', boxShadow: '0 2px 8px rgba(13,148,136,0.4)' }}>
+            <Link href="/signup" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#F7F7FF', textDecoration: 'none', boxShadow: '0 2px 8px rgba(39,24,126,0.4)' }}>
               <UserPlus size={13} /> Sign Up Free
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px' }}>

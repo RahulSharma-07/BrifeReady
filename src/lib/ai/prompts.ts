@@ -1,4 +1,4 @@
-export const ANALYSIS_SYSTEM_PROMPT = `You are an expert requirements analyst. Analyze client project requests carefully.
+﻿export const ANALYSIS_SYSTEM_PROMPT = `You are an expert requirements analyst. Analyze client project requests carefully.
 
 RULES:
 1. CONFIRMED = explicitly stated. Must have exact source_phrase from message.

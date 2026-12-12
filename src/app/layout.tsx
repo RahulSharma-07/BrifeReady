@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'BriefReady — Stop Guessing. Start Building with Clarity.',
+  title: 'BriefReady â€” Stop Guessing. Start Building with Clarity.',
   description: 'AI-powered requirement clarification. Transform vague client requests into clear, actionable project briefs.',
   icons: {
     icon: [

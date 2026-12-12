@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -8,12 +8,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  default:     { background: '#0D9488', color: 'white', border: 'none' },
+  default:     { background: '#27187E', color: 'white', border: 'none' },
   outline:     { background: 'white', color: '#374151', border: '1px solid #E2E8E0' },
   ghost:       { background: 'transparent', color: '#6B7280', border: 'none' },
   destructive: { background: '#DC2626', color: 'white', border: 'none' },
   secondary:   { background: '#F3F4F6', color: '#374151', border: '1px solid #E2E8E0' },
-  link:        { background: 'transparent', color: '#0D9488', border: 'none', padding: 0, textDecoration: 'underline' },
+  link:        { background: 'transparent', color: '#27187E', border: 'none', padding: 0, textDecoration: 'underline' },
 };
 
 const sizes: Record<string, React.CSSProperties> = {

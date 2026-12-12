@@ -1,4 +1,4 @@
-import { callGemini, isGeminiConfigured } from './gemini';
+﻿import { callGemini, isGeminiConfigured } from './gemini';
 import { callOpenAI, isOpenAIConfigured } from './openai';
 import { callGroq, isGroqConfigured } from './groq';
 
@@ -6,9 +6,9 @@ export type AIProvider = 'gemini' | 'openai' | 'groq';
 
 /**
  * Provider priority order:
- *   1. Groq  — if GROQ_API_KEY is set (fastest, free tier available)
- *   2. Gemini — if GEMINI_API_KEY is set
- *   3. OpenAI — if OPENAI_API_KEY is set
+ *   1. Groq  â€” if GROQ_API_KEY is set (fastest, free tier available)
+ *   2. Gemini â€” if GEMINI_API_KEY is set
+ *   3. OpenAI â€” if OPENAI_API_KEY is set
  *
  * Each provider is tried in order. If one fails and the next is configured,
  * it falls through automatically. The app never crashes just because one
@@ -47,10 +47,10 @@ export async function callAI(systemPrompt: string, userPrompt: string): Promise<
     try {
       console.log(`[AI Provider] Trying ${provider.name}...`);
       const result = await provider.call();
-      console.log(`[AI Provider] ✓ ${provider.name} succeeded`);
+      console.log(`[AI Provider] âœ“ ${provider.name} succeeded`);
       return result;
     } catch (err) {
-      console.error(`[AI Provider] ✗ ${provider.name} failed:`, err);
+      console.error(`[AI Provider] âœ— ${provider.name} failed:`, err);
       lastError = err;
       // Continue to next provider
     }

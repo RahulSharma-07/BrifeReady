@@ -1,4 +1,4 @@
-import Groq from 'groq-sdk';
+﻿import Groq from 'groq-sdk';
 
 let client: Groq | null = null;
 
@@ -18,10 +18,10 @@ function getClient(): Groq {
  * Order: fastest/cheapest first so free-tier keys work first.
  */
 const GROQ_MODELS = [
-  'llama-3.1-8b-instant',   // 560 t/s — free tier, fastest
-  'openai/gpt-oss-20b',     // 1000 t/s — paid but very fast
-  'qwen/qwen3.8-27b',       // 450 t/s — paid
-  'openai/gpt-oss-120b',    // 500 t/s — paid, highest quality
+  'llama-3.1-8b-instant',   // 560 t/s â€” free tier, fastest
+  'openai/gpt-oss-20b',     // 1000 t/s â€” paid but very fast
+  'qwen/qwen3.8-27b',       // 450 t/s â€” paid
+  'openai/gpt-oss-120b',    // 500 t/s â€” paid, highest quality
 ];
 
 function isModelGone(msg: string): boolean {
@@ -64,7 +64,7 @@ export async function callGroq(systemPrompt: string, userPrompt: string): Promis
       });
       const content = completion.choices[0]?.message?.content ?? '';
       if (content) {
-        console.log(`[Groq] ✓ Success with model: ${model}`);
+        console.log(`[Groq] âœ“ Success with model: ${model}`);
         return content;
       }
     } catch (err: unknown) {
@@ -72,22 +72,22 @@ export async function callGroq(systemPrompt: string, userPrompt: string): Promis
       console.error(`[Groq] Model ${model} failed: ${msg.slice(0, 300)}`);
       lastErr = err;
 
-      // Auth failure — stop immediately, no point trying other models
+      // Auth failure â€” stop immediately, no point trying other models
       if (msg.includes('401') || msg.includes('invalid_api_key') || msg.includes('authentication')) {
         throw new Error(`Groq authentication failed. Check your GROQ_API_KEY.`);
       }
 
-      // Model gone or not on this plan — try next
+      // Model gone or not on this plan â€” try next
       if (isModelGone(msg) || msg.includes('403') || msg.includes('subscription')) {
         continue;
       }
 
-      // Rate limit — try next model
+      // Rate limit â€” try next model
       if (msg.includes('rate_limit') || msg.includes('429') || msg.includes('quota')) {
         continue;
       }
 
-      // Any other error — still try the next model
+      // Any other error â€” still try the next model
       continue;
     }
   }

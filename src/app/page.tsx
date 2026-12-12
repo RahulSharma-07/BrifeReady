@@ -1,4 +1,4 @@
-import AppShell from '@/components/layout/AppShell';
+﻿import AppShell from '@/components/layout/AppShell';
 import MainDashboard from '@/components/dashboard/MainDashboard';
 
 export default function HomePage() {

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
@@ -9,7 +9,7 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // If Supabase is not configured, just mark loading done — no user
+    // If Supabase is not configured, just mark loading done â€” no user
     if (!isSupabaseConfigured()) {
       setLoading(false);
       return;

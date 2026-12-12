@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import { callAI } from '@/lib/ai/provider';
 import { BRIEF_SYSTEM_PROMPT, BRIEF_USER_PROMPT } from '@/lib/ai/prompts';
 import { GenerateBriefRequestSchema } from '@/lib/validation/schemas';

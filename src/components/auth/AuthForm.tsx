@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -32,13 +32,13 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             <p style={{ fontSize: 13, color: '#374151', marginBottom: 12, lineHeight: 1.5 }}>
               Add your Supabase credentials to <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code>:
             </p>
-            <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6, marginBottom: 14 }}>{`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+            <pre style={{ background: '#27187E', borderRadius: 8, padding: '12px 14px', fontSize: 11, color: '#7B9EFF', overflow: 'auto', lineHeight: 1.6, marginBottom: 14 }}>{`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
-            <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: 12, color: '#0D9488', marginBottom: 16 }}>
-              Get your keys from supabase.com →
+            <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: 12, color: '#27187E', marginBottom: 16 }}>
+              Get your keys from supabase.com â†’
             </a>
             <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '9px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none' }}>
-              ← Back to App (Guest Mode)
+              â† Back to App (Guest Mode)
             </Link>
           </div>
         </div>
@@ -104,7 +104,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
                 <div>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 5 }}>Password</label>
                   <div style={{ position: 'relative' }}>
-                    <input type={showPw ? 'text' : 'password'} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={loading} minLength={6}
+                    <input type={showPw ? 'text' : 'password'} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={loading} minLength={6}
                       style={{ width: '100%', border: '1px solid #E2E8E0', borderRadius: 8, padding: '9px 36px 9px 12px', fontSize: 13, outline: 'none', fontFamily: 'inherit', color: '#1A2332', background: '#FAFAFA' }} />
                     <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}>
                       {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -120,10 +120,10 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
               )}
               {mode === 'login' && (
                 <div style={{ textAlign: 'right', marginTop: -6 }}>
-                  <Link href="/forgot-password" style={{ fontSize: 12, color: '#0D9488', textDecoration: 'none' }}>Forgot password?</Link>
+                  <Link href="/forgot-password" style={{ fontSize: 12, color: '#27187E', textDecoration: 'none' }}>Forgot password?</Link>
                 </div>
               )}
-              <button type="submit" disabled={loading} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '10px', borderRadius: 8, background: loading ? '#9CA3AF' : '#0D9488', border: 'none', fontSize: 13, fontWeight: 600, color: 'white', cursor: loading ? 'default' : 'pointer', marginTop: 2 }}>
+              <button type="submit" disabled={loading} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, padding: '10px', borderRadius: 8, background: loading ? '#9CA3AF' : '#27187E', border: 'none', fontSize: 13, fontWeight: 600, color: 'white', cursor: loading ? 'default' : 'pointer', marginTop: 2 }}>
                 {loading && <Loader2 size={14} style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} />}
                 {mode === 'login' ? 'Sign In' : mode === 'signup' ? 'Create Account' : 'Send Reset Link'}
               </button>
@@ -132,16 +132,16 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
 
           <div style={{ marginTop: 18, textAlign: 'center', fontSize: 12, color: '#9CA3AF' }}>
             {mode === 'login' ? (
-              <>Don&apos;t have an account?{' '}<Link href="/signup" style={{ color: '#0D9488', fontWeight: 600, textDecoration: 'none' }}>Sign Up</Link></>
+              <>Don&apos;t have an account?{' '}<Link href="/signup" style={{ color: '#27187E', fontWeight: 600, textDecoration: 'none' }}>Sign Up</Link></>
             ) : mode === 'signup' ? (
-              <>Already have an account?{' '}<Link href="/login" style={{ color: '#0D9488', fontWeight: 600, textDecoration: 'none' }}>Sign In</Link></>
+              <>Already have an account?{' '}<Link href="/login" style={{ color: '#27187E', fontWeight: 600, textDecoration: 'none' }}>Sign In</Link></>
             ) : (
-              <Link href="/login" style={{ color: '#0D9488', fontWeight: 600, textDecoration: 'none' }}>Back to Sign In</Link>
+              <Link href="/login" style={{ color: '#27187E', fontWeight: 600, textDecoration: 'none' }}>Back to Sign In</Link>
             )}
           </div>
         </div>
         <p style={{ textAlign: 'center', fontSize: 12, color: '#9CA3AF', marginTop: 14 }}>
-          <Link href="/" style={{ color: '#6B7280', textDecoration: 'none' }}>Continue without an account →</Link>
+          <Link href="/" style={{ color: '#6B7280', textDecoration: 'none' }}>Continue without an account â†’</Link>
         </p>
       </div>
     </div>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { FileText, Edit3, Copy, Download, Check, Plus, Trash2 } from 'lucide-react';
@@ -34,8 +34,8 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
   const cancel = () => { setLocal(brief); setEditing(false); };
   const copy = async () => {
     const lines = [`PROJECT BRIEF: ${brief.project_title}`, '', 'OVERVIEW', brief.project_overview, '',
-      'DELIVERABLES', ...brief.deliverables.map((d) => `• ${d}`), '', 'TIMELINE', brief.timeline,
-      '', 'OPEN DECISIONS', ...brief.open_decisions.map((o) => `• ${o}`)];
+      'DELIVERABLES', ...brief.deliverables.map((d) => `â€¢ ${d}`), '', 'TIMELINE', brief.timeline,
+      '', 'OPEN DECISIONS', ...brief.open_decisions.map((o) => `â€¢ ${o}`)];
     await navigator.clipboard.writeText(lines.join('\n'));
     setCopied(true); setTimeout(() => setCopied(false), 2000);
   };
@@ -59,7 +59,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
       {items.map((item, i) => (
         <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-          <span style={{ color: '#0D9488', fontSize: 13, marginTop: 2, flexShrink: 0 }}>✓</span>
+          <span style={{ color: '#27187E', fontSize: 13, marginTop: 2, flexShrink: 0 }}>âœ“</span>
           {editing ? (
             <div style={{ flex: 1, display: 'flex', gap: 6 }}>
               <input value={item} onChange={(e) => updArr(k, i, e.target.value)}
@@ -73,7 +73,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
       ))}
       {editing && (
         <li>
-          <button onClick={() => addArr(k)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#0D9488', display: 'flex', alignItems: 'center', gap: 4, marginLeft: 20 }}>
+          <button onClick={() => addArr(k)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: '#27187E', display: 'flex', alignItems: 'center', gap: 4, marginLeft: 20 }}>
             <Plus size={12} /> Add item
           </button>
         </li>
@@ -86,8 +86,8 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid #F1F1EC' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <FileText size={15} color="#0D9488" />
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <FileText size={15} color="#27187E" />
           </div>
           <div>
             <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Project Brief</p>
@@ -116,7 +116,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
         <div style={{ marginBottom: 20 }}>
           {editing
             ? <input value={local.project_title} onChange={(e) => setLocal({ ...local, project_title: e.target.value })}
-                style={{ fontSize: 20, fontWeight: 800, color: '#1A2332', border: 'none', borderBottom: '2px solid #0D9488', paddingBottom: 4, width: '100%', outline: 'none', fontFamily: 'inherit', background: 'transparent' }} />
+                style={{ fontSize: 20, fontWeight: 800, color: '#1A2332', border: 'none', borderBottom: '2px solid #27187E', paddingBottom: 4, width: '100%', outline: 'none', fontFamily: 'inherit', background: 'transparent' }} />
             : <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1A2332' }}>{brief.project_title}</h2>}
         </div>
 
@@ -125,7 +125,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             {MAIN.map(({ key, label, type }) => (
               <div key={key as string}>
-                <h4 style={{ fontSize: 11, fontWeight: 700, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 8 }}>{label}</h4>
+                <h4 style={{ fontSize: 11, fontWeight: 700, color: '#27187E', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 8 }}>{label}</h4>
                 {type === 'text' ? renderText(key, d[key] as string) : renderList(key, d[key] as string[])}
               </div>
             ))}
@@ -137,7 +137,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
               <p style={{ fontSize: 11, fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.6px' }}>Key Details</p>
               {SIDE.map(({ key, label, type }) => (
                 <div key={key as string}>
-                  <p style={{ fontSize: 11, fontWeight: 600, color: '#0D9488', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 5 }}>{label}</p>
+                  <p style={{ fontSize: 11, fontWeight: 600, color: '#27187E', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 5 }}>{label}</p>
                   {type === 'text' ? (
                     editing
                       ? <textarea value={d[key] as string} onChange={(e) => setLocal({ ...local, [key]: e.target.value })}
@@ -147,7 +147,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
                     <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                       {(d[key] as string[]).map((item, i) => (
                         <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <span style={{ color: '#0D9488', fontSize: 11, flexShrink: 0 }}>+</span>
+                          <span style={{ color: '#27187E', fontSize: 11, flexShrink: 0 }}>+</span>
                           {editing ? (
                             <div style={{ flex: 1, display: 'flex', gap: 4 }}>
                               <input value={item} onChange={(e) => updArr(key, i, e.target.value)}
@@ -159,7 +159,7 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
                           )}
                         </li>
                       ))}
-                      {editing && <li><button onClick={() => addArr(key)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: '#0D9488', display: 'flex', gap: 3, alignItems: 'center' }}><Plus size={11} />Add</button></li>}
+                      {editing && <li><button onClick={() => addArr(key)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: '#27187E', display: 'flex', gap: 3, alignItems: 'center' }}><Plus size={11} />Add</button></li>}
                     </ul>
                   )}
                 </div>
@@ -181,7 +181,7 @@ function BtnOutline({ onClick, icon, children }: { onClick: () => void; icon?: R
 }
 function BtnTeal({ onClick, children }: { onClick: () => void; children?: React.ReactNode }) {
   return (
-    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#0D9488', border: 'none', cursor: 'pointer' }}>
+    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
       {children}
     </button>
   );

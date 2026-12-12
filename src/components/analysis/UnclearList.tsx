@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { HelpCircle } from 'lucide-react';
 import type { UnclearRequirement } from '@/types/analysis';

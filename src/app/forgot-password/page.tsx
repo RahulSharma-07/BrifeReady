@@ -1,4 +1,4 @@
-import AuthForm from '@/components/auth/AuthForm';
+﻿import AuthForm from '@/components/auth/AuthForm';
 
 export default function ForgotPasswordPage() {
   return <AuthForm mode="forgot" />;

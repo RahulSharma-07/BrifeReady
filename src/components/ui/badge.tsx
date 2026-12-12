@@ -1,12 +1,12 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'confirmed' | 'unclear' | 'missing' | 'high' | 'medium' | 'low' | 'outline' | 'vague';
 }
 
 const variantStyles: Record<string, React.CSSProperties> = {
-  default:   { background: 'rgba(13,148,136,0.12)', color: '#0D9488' },
-  confirmed: { background: '#ECFDF5', color: '#059669' },
+  default:   { background: 'rgba(39,24,126,0.12)', color: '#27187E' },
+  confirmed: { background: '#ECFDF5', color: '#27187E' },
   unclear:   { background: '#FEF3C7', color: '#D97706' },
   missing:   { background: '#FEF2F2', color: '#DC2626' },
   high:      { background: '#FEF2F2', color: '#DC2626' },

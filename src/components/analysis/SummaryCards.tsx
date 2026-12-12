@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { CheckCircle2, AlertTriangle, HelpCircle } from 'lucide-react';
 import type { AnalysisResult } from '@/types/analysis';

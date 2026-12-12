@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { User, Mail, Shield, Bell, Trash2, LogOut, ExternalLink } from 'lucide-react';
@@ -49,11 +49,11 @@ export default function SettingsPage() {
 
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}>
-            <SpinnerSVG size={22} color="#0D9488" />
+            <SpinnerSVG size={22} color="#27187E" />
           </div>
 
         ) : !isSupabaseConfigured() ? (
-          /* ── Supabase not configured ──────────────────── */
+          /* â”€â”€ Supabase not configured â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
           <Section>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10, background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -66,12 +66,12 @@ export default function SettingsPage() {
                 <p style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginBottom: 10 }}>
                   Add your Supabase credentials to <code style={{ background: '#F3F4F6', padding: '1px 6px', borderRadius: 4, fontSize: 11 }}>.env.local</code> to enable accounts and project saving.
                 </p>
-                <pre style={{ background: '#27187E', borderRadius: 8, padding: '10px 14px', fontSize: 11, color: '#5EEAD4', overflow: 'auto', lineHeight: 1.6 }}>
+                <pre style={{ background: '#27187E', borderRadius: 8, padding: '10px 14px', fontSize: 11, color: '#7B9EFF', overflow: 'auto', lineHeight: 1.6 }}>
 {`NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                 </pre>
                 <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#0D9488', marginTop: 10, textDecoration: 'none' }}>
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#27187E', marginTop: 10, textDecoration: 'none' }}>
                   <ExternalLink size={12} /> Open Supabase Dashboard
                 </a>
               </div>
@@ -79,7 +79,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
           </Section>
 
         ) : !user ? (
-          /* ── Not logged in ────────────────────────────── */
+          /* â”€â”€ Not logged in â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
           <Section>
             <div style={{ textAlign: 'center', padding: '24px 0' }}>
               <div style={{ width: 48, height: 48, borderRadius: 14, background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px' }}>
@@ -93,7 +93,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                 <Link href="/login" style={{ padding: '8px 20px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>
                   Sign In
                 </Link>
-                <Link href="/signup" style={{ padding: '8px 20px', borderRadius: 8, background: '#0D9488', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>
+                <Link href="/signup" style={{ padding: '8px 20px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>
                   Create Account
                 </Link>
               </div>
@@ -101,12 +101,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
           </Section>
 
         ) : (
-          /* ── Authenticated ────────────────────────────── */
+          /* â”€â”€ Authenticated â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
             {/* Profile section */}
             <Section>
-              <SectionHeader icon={<User size={15} color="#0D9488" />} title="Profile" />
+              <SectionHeader icon={<User size={15} color="#27187E" />} title="Profile" />
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 16 }}>
                 <Field label="Full Name">
@@ -140,9 +140,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                     display: 'inline-flex', alignItems: 'center', gap: 7,
                     padding: '8px 18px', borderRadius: 8, border: 'none',
                     fontSize: 13, fontWeight: 600, color: 'white',
-                    background: saving ? '#9CA3AF' : '#0D9488',
+                    background: saving ? '#9CA3AF' : '#27187E',
                     cursor: saving ? 'default' : 'pointer',
-                    boxShadow: saving ? 'none' : '0 1px 6px rgba(13,148,136,0.3)',
+                    boxShadow: saving ? 'none' : '0 1px 6px rgba(39,24,126,0.3)',
                   }}
                 >
                   {saving
@@ -159,28 +159,28 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
 
             {/* Account section */}
             <Section>
-              <SectionHeader icon={<Mail size={15} color="#0D9488" />} title="Account" />
+              <SectionHeader icon={<Mail size={15} color="#27187E" />} title="Account" />
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <InfoRow label="Account ID" value={user.id.slice(0, 8) + '...'} />
-                <InfoRow label="Email" value={user.email ?? '—'} />
+                <InfoRow label="Email" value={user.email ?? 'â€”'} />
                 <InfoRow label="Account created"
-                  value={user.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '—'} />
+                  value={user.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'â€”'} />
                 <InfoRow label="Last sign in"
-                  value={user.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—'} />
+                  value={user.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : 'â€”'} />
               </div>
             </Section>
 
             {/* Quick links */}
             <Section>
-              <SectionHeader icon={<Bell size={15} color="#0D9488" />} title="Quick Links" />
+              <SectionHeader icon={<Bell size={15} color="#27187E" />} title="Quick Links" />
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <Link href="/projects" style={quickLinkStyle}>
                   <span>My Saved Briefs</span>
-                  <span style={{ color: '#9CA3AF' }}>→</span>
+                  <span style={{ color: '#9CA3AF' }}>â†’</span>
                 </Link>
                 <Link href="/" style={quickLinkStyle}>
                   <span>Create New Brief</span>
-                  <span style={{ color: '#9CA3AF' }}>→</span>
+                  <span style={{ color: '#9CA3AF' }}>â†’</span>
                 </Link>
               </div>
             </Section>
@@ -211,7 +211,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
   );
 }
 
-// ── Sub-components ─────────────────────────────────────────────────────────
+// â”€â”€ Sub-components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function Section({ children, danger }: { children: React.ReactNode; danger?: boolean }) {
   return (
@@ -228,7 +228,7 @@ function Section({ children, danger }: { children: React.ReactNode; danger?: boo
 function SectionHeader({ icon, title, danger }: { icon: React.ReactNode; title: string; danger?: boolean }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <div style={{ width: 28, height: 28, borderRadius: 8, background: danger ? '#FEF2F2' : '#E6F4F3', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+      <div style={{ width: 28, height: 28, borderRadius: 8, background: danger ? '#FEF2F2' : '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {icon}
       </div>
       <span style={{ fontSize: 14, fontWeight: 700, color: danger ? '#991B1B' : '#1A2332' }}>{title}</span>
@@ -268,7 +268,7 @@ const quickLinkStyle: React.CSSProperties = {
   border: '1px solid #F1F1EC', transition: 'all 0.15s',
 };
 
-function SpinnerSVG({ size = 14, color = '#0D9488' }: { size?: number; color?: string }) {
+function SpinnerSVG({ size = 14, color = '#27187E' }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round"
       style={{ animation: 'spinner 0.75s linear infinite', flexShrink: 0 }}>

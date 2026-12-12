@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { GitMerge, CheckCircle2 } from 'lucide-react';
 import type { Contradiction } from '@/types/analysis';

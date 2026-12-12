@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import { callAI, getActiveProvider } from '@/lib/ai/provider';
 import { ANALYSIS_SYSTEM_PROMPT, ANALYSIS_USER_PROMPT } from '@/lib/ai/prompts';
 import { AnalysisResultSchema, AnalyzeRequestSchema } from '@/lib/validation/schemas';

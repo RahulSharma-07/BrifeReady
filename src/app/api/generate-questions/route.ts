@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import { callAI } from '@/lib/ai/provider';
 import { QUESTIONS_SYSTEM_PROMPT, QUESTIONS_USER_PROMPT } from '@/lib/ai/prompts';
 import { GenerateQuestionsRequestSchema } from '@/lib/validation/schemas';
