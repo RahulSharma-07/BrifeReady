@@ -74,7 +74,7 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
         {sorted.map((q, i) => {
           const ps = P_STYLE[q.priority];
           return (
-            <div key={q.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, border: '1px solid #F1F1EC', background: '#FAFAFA' }}>
+            <div key={q.id} className="question-row" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 8, border: '1px solid #F1F1EC', background: '#FAFAFA' }}>
               {/* Number */}
               <div style={{ width: 24, height: 24, borderRadius: '50%', background: ps.badge, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: ps.badgeText }}>{i + 1}</span>
@@ -87,7 +87,7 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
                     onKeyDown={(e) => { if (e.key === 'Enter') saveEdit(q.id); if (e.key === 'Escape') setEditingId(null); }}
                     autoFocus
                     style={{ flex: 1, border: '1px solid #27187E', borderRadius: 7, padding: '5px 10px', fontSize: 13, outline: 'none', fontFamily: 'inherit' }} />
-                  <button onClick={() => saveEdit(q.id)} style={{ padding: '5px 10px', borderRadius: 7, background: '#27187E', border: 'none', fontSize: 12, fontWeight: 600, color: 'white', cursor: 'pointer' }}>Save</button>
+                  <button className="button-primary" onClick={() => saveEdit(q.id)} style={{ padding: '5px 10px', borderRadius: 7, background: '#27187E', border: 'none', fontSize: 12, fontWeight: 600, color: 'white', cursor: 'pointer' }}>Save</button>
                   <button onClick={() => setEditingId(null)} style={{ padding: '5px 10px', borderRadius: 7, background: 'white', border: '1px solid #E2E8E0', fontSize: 12, cursor: 'pointer' }}>Cancel</button>
                 </div>
               ) : (
@@ -120,7 +120,7 @@ function Btn({ onClick, icon, children }: { onClick: () => void; icon?: React.Re
 }
 function BtnTeal({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
+    <button className="button-primary" onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
       {icon}{children}
     </button>
   );

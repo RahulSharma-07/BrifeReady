@@ -39,7 +39,7 @@ export default function SettingsPage() {
 
   return (
     <AppShell>
-      <div className="page-pad" style={{ maxWidth: 680, margin: '0 auto' }}>
+      <div className="page-pad workspace-theme" style={{ maxWidth: 680, margin: '0 auto' }}>
 
         {/* Page header */}
         <div style={{ marginBottom: 28 }}>
@@ -93,7 +93,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                 <Link href="/login" style={{ padding: '8px 20px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>
                   Sign In
                 </Link>
-                <Link href="/signup" style={{ padding: '8px 20px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>
+                <Link className="button-primary" href="/signup" style={{ padding: '8px 20px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>
                   Create Account
                 </Link>
               </div>
@@ -133,6 +133,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
 
               <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 10 }}>
                 <button
+                  className="button-primary"
                   type="button"
                   onClick={handleSave}
                   disabled={saving}

@@ -36,13 +36,13 @@ export default function ProjectsPage() {
 
   return (
     <AppShell>
-      <div className="page-pad" style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div className="page-pad workspace-theme" style={{ maxWidth: 760, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
           <div>
             <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1A2332' }}>My Briefs</h1>
             <p style={{ fontSize: 13, color: '#6B7280', marginTop: 3 }}>Your saved project analyses</p>
           </div>
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none', boxShadow: '0 1px 6px rgba(39,24,126,0.3)' }}>
+          <Link className="button-primary" href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none', boxShadow: '0 1px 6px rgba(39,24,126,0.3)' }}>
             <Plus size={14} /> New Brief
           </Link>
         </div>
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Create a free account to save and manage your project briefs.</p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
               <Link href="/login" style={{ padding: '8px 18px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>Sign In</Link>
-              <Link href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
+              <Link className="button-primary" href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
             </div>
           </div>
         ) : projects.length === 0 ? (
@@ -64,14 +64,14 @@ export default function ProjectsPage() {
             <FileText size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />
             <p style={{ fontSize: 15, fontWeight: 700, color: '#1A2332', marginBottom: 6 }}>No saved briefs yet</p>
             <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>Analyse a client request and save it to see it here.</p>
-            <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
+            <Link className="button-primary" href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, textDecoration: 'none' }}>
               <Plus size={14} /> Create Your First Brief
             </Link>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="project-list" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {projects.map((p) => (
-              <div key={p.id} style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div key={p.id} className="project-list-row" style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14 }}>
                 <div style={{ width: 36, height: 36, borderRadius: 9, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <FileText size={16} color="#27187E" />
                 </div>

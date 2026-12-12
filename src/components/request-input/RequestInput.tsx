@@ -43,7 +43,7 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
           {SAMPLES.map((s) => (
             <button key={s.label} type="button" onClick={() => setText(s.text)} disabled={isAnalyzing}
               style={{ padding: '3px 9px', borderRadius: 20, fontSize: 11, fontWeight: 500, cursor: 'pointer', background: '#F9FAF8', border: '1px solid #E2E8E0', color: '#374151', transition: 'all 0.15s', whiteSpace: 'nowrap' }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#27187E'; e.currentTarget.style.color = '#27187E'; e.currentTarget.style.background = '#ECEAFF'; }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#BFC2C6'; e.currentTarget.style.color = '#ECEDEE'; e.currentTarget.style.background = 'rgba(255,255,255,0.09)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#E2E8E0'; e.currentTarget.style.color = '#374151'; e.currentTarget.style.background = '#F9FAF8'; }}>
               {s.label}
             </button>
@@ -55,7 +55,7 @@ export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequi
           {text.length > 0 && (
             <span style={{ fontSize: 11, color: over ? '#DC2626' : '#9CA3AF' }}>{text.length}/5000</span>
           )}
-          <button type="button" onClick={() => canSubmit && onAnalyze(text.trim())} disabled={!canSubmit}
+          <button className="button-primary" type="button" onClick={() => canSubmit && onAnalyze(text.trim())} disabled={!canSubmit}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 8, border: 'none', cursor: canSubmit ? 'pointer' : 'default', fontSize: 13, fontWeight: 600, color: 'white', background: canSubmit ? '#27187E' : '#9CA3AF', boxShadow: canSubmit ? '0 2px 8px rgba(39,24,126,0.3)' : 'none', transition: 'background 0.15s', whiteSpace: 'nowrap' }}>
             {isAnalyzing ? <><SpinIcon /> Analysing...</> : <><Sparkles size={13} /> Analyse Brief →</>}
           </button>

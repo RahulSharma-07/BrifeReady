@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body style={{ margin: 0, background: '#F7F7FF' }}>
+      <body style={{ margin: 0 }}>
         {children}
       </body>
     </html>

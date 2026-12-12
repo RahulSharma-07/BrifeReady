@@ -36,6 +36,7 @@ export default function SummaryCards({ analysis, activeTab, onTabChange }: Props
         return (
           <button
             key={key}
+            className={`summary-card${active ? ' is-active' : ''}`}
             onClick={() => onTabChange(key)}
             style={{
               textAlign: 'left', borderRadius: 12, padding: '12px 14px',
@@ -48,7 +49,7 @@ export default function SummaryCards({ analysis, activeTab, onTabChange }: Props
             {/* Title row */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
-                <div style={{ width: 26, height: 26, borderRadius: 7, background: ib, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div className="summary-card-icon" style={{ width: 26, height: 26, borderRadius: 7, background: ib, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Icon size={13} color={ic} />
                 </div>
                 <span style={{ fontSize: 13, fontWeight: 700, color: '#1A2332', whiteSpace: 'nowrap' }}>{label}</span>

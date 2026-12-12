@@ -95,7 +95,7 @@ export default function MainDashboard() {
   };
 
   return (
-    <div className="page-pad" style={{ maxWidth: 760, margin: '0 auto' }}>
+    <div className="page-pad workspace-theme dashboard-theme" style={{ maxWidth: 1040, margin: '0 auto' }}>
 
       {/* ── Header ──────────────────────────────────────── */}
       <div style={{ marginBottom: 20, position: 'relative' }}>
@@ -173,7 +173,7 @@ export default function MainDashboard() {
           <SummaryCards analysis={analysis} activeTab={activeTab} onTabChange={(t) => setActiveTab(t as Tab)} />
 
           {/* Detail tabs */}
-          <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', overflow: 'hidden' }}>
+          <div className="analysis-tabs" style={{ background: 'white', borderRadius: 12, border: '1px solid #E8EBE6', overflow: 'hidden' }}>
             <div style={{ display: 'flex', borderBottom: '1px solid #F1F1EC', overflowX: 'auto' }} className="scrollbar-hide">
               {TABS.map((tab) => (
                 <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '10px 14px', fontSize: 12, fontWeight: 500, cursor: 'pointer', background: 'transparent', border: 'none', borderBottom: activeTab === tab.key ? '2px solid #27187E' : '2px solid transparent', color: activeTab === tab.key ? '#27187E' : '#6B7280', whiteSpace: 'nowrap', marginBottom: -1, flexShrink: 0, transition: 'color 0.15s' }}>
@@ -236,7 +236,7 @@ export default function MainDashboard() {
               </div>
               <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
                 <a href="/login" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', textDecoration: 'none' }}>Sign In</a>
-                <a href="/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', textDecoration: 'none' }}>Sign Up Free</a>
+                <a className="button-primary" href="/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '7px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', textDecoration: 'none' }}>Sign Up Free</a>
               </div>
             </div>
           )}
@@ -253,7 +253,7 @@ function BtnGhost({ onClick, children }: { onClick: () => void; children?: React
   return <button type="button" onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#6B7280', background: 'transparent', border: 'none', cursor: 'pointer' }}>{children}</button>;
 }
 function BtnPersian({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children?: React.ReactNode }) {
-  return <button type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#27187E', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 2px 8px rgba(39,24,126,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
+  return <button className="button-primary" type="button" onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'white', background: disabled ? '#9CA3AF' : '#27187E', border: 'none', cursor: disabled ? 'default' : 'pointer', boxShadow: disabled ? 'none' : '0 2px 8px rgba(39,24,126,0.3)', whiteSpace: 'nowrap', flexShrink: 0 }}>{children}</button>;
 }
 function SpinIcon({ color = 'currentColor' }: { color?: string }) {
   return <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" style={{ animation: 'spinner 0.75s linear infinite', flexShrink: 0 }}><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /></svg>;

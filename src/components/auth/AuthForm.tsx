@@ -21,10 +21,10 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
   if (!isSupabaseConfigured()) {
     return (
-      <div style={{ minHeight: '100vh', background: '#F7F7FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+      <div className="auth-page" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
         <div style={{ width: '100%', maxWidth: 400 }}>
           <Logo />
-          <div style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: 28 }}>
+          <div className="auth-panel" style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: 28 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
               <Settings size={18} color="#D97706" />
               <p style={{ fontSize: 15, fontWeight: 700, color: '#1A2332' }}>Supabase Setup Required</p>
@@ -70,10 +70,10 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#F7F7FF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+    <div className="auth-page" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div style={{ width: '100%', maxWidth: 380 }}>
         <Logo />
-        <div style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: '28px 28px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+        <div className="auth-panel" style={{ background: 'white', borderRadius: 14, border: '1px solid #E2E8E0', padding: '28px 28px 24px', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
           <h1 style={{ fontSize: 20, fontWeight: 800, color: '#1A2332', marginBottom: 4 }}>
             {mode === 'login' ? 'Welcome back' : mode === 'signup' ? 'Create account' : 'Reset password'}
           </h1>
