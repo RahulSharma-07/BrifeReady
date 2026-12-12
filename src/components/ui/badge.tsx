@@ -1,33 +1,34 @@
 import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '@/lib/utils';
 
-const badgeVariants = cva(
-  'inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide transition-colors whitespace-nowrap',
-  {
-    variants: {
-      variant: {
-        default:    'bg-violet-500/15 text-violet-300 ring-1 ring-violet-500/25',
-        confirmed:  'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25',
-        unclear:    'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25',
-        missing:    'bg-red-500/15 text-red-300 ring-1 ring-red-500/25',
-        high:       'bg-red-500/15 text-red-300 ring-1 ring-red-500/25',
-        medium:     'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25',
-        low:        'bg-blue-500/15 text-blue-300 ring-1 ring-blue-500/25',
-        outline:    'ring-1 ring-[#1f2a45] text-slate-400',
-        vague:      'bg-purple-500/15 text-purple-300 ring-1 ring-purple-500/25',
-      },
-    },
-    defaultVariants: { variant: 'default' },
-  }
-);
-
-export interface BadgeProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof badgeVariants> {}
-
-function Badge({ className, variant, ...props }: BadgeProps) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
+export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: 'default' | 'confirmed' | 'unclear' | 'missing' | 'high' | 'medium' | 'low' | 'outline' | 'vague';
 }
 
-export { Badge, badgeVariants };
+const variantStyles: Record<string, React.CSSProperties> = {
+  default:   { background: 'rgba(13,148,136,0.12)', color: '#0D9488' },
+  confirmed: { background: '#ECFDF5', color: '#059669' },
+  unclear:   { background: '#FEF3C7', color: '#D97706' },
+  missing:   { background: '#FEF2F2', color: '#DC2626' },
+  high:      { background: '#FEF2F2', color: '#DC2626' },
+  medium:    { background: '#FEF3C7', color: '#D97706' },
+  low:       { background: '#EFF6FF', color: '#2563EB' },
+  outline:   { background: 'transparent', color: '#6B7280', border: '1px solid #E2E8E0' },
+  vague:     { background: '#F5F3FF', color: '#7C3AED' },
+};
+
+function Badge({ className, variant = 'default', style, ...props }: BadgeProps) {
+  return (
+    <div
+      style={{
+        display: 'inline-flex', alignItems: 'center',
+        padding: '2px 8px', borderRadius: 20,
+        fontSize: 10, fontWeight: 600,
+        ...variantStyles[variant],
+        ...style,
+      }}
+      {...props}
+    />
+  );
+}
+
+export { Badge };

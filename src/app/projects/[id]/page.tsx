@@ -96,11 +96,13 @@ export default function ProjectDetailPage() {
     return (
       <AppShell>
         <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-          <AlertCircle className="w-10 h-10 text-red-400 mx-auto mb-3" />
-          <h2 className="text-lg font-semibold text-white mb-2">Project not found</h2>
-          <p className="text-sm text-gray-400 mb-5">{error ?? 'This project does not exist or you do not have access.'}</p>
-          <Link href="/projects">
-            <Button variant="outline">Back to Projects</Button>
+          <div style={{ width: 48, height: 48, margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <AlertCircle size={40} color="#DC6B6B" />
+          </div>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: '#1A2332', marginBottom: 8 }}>Project not found</h2>
+          <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>{error ?? 'This project does not exist or you do not have access.'}</p>
+          <Link href="/projects" style={{ display: 'inline-flex', alignItems: 'center', padding: '8px 18px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>
+            Back to Projects
           </Link>
         </div>
       </AppShell>

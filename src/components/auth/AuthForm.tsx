@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Sparkles, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2, Settings } from 'lucide-react';
+import { Eye, EyeOff, Loader2, AlertCircle, CheckCircle2, Settings } from 'lucide-react';
+import Image from 'next/image';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 type Mode = 'login' | 'signup' | 'forgot';
@@ -150,11 +151,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
 function Logo() {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none' }}>
-        <div style={{ width: 32, height: 32, borderRadius: 9, background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Sparkles size={16} color="white" />
-        </div>
-        <span style={{ fontWeight: 800, fontSize: 18, color: '#1A2332' }}>Brief<span style={{ color: '#0D9488' }}>Ready</span></span>
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
+        <Image src="/favicon.svg" alt="BriefReady" width={36} height={36} style={{ width: 36, height: 36 }} />
+        <span style={{ fontWeight: 800, fontSize: 20, color: '#1A2332', letterSpacing: '-0.4px' }}>
+          Brief<span style={{ color: '#F4B942' }}>Ready</span>
+        </span>
       </Link>
     </div>
   );

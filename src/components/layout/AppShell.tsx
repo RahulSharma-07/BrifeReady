@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Sidebar from './Sidebar';
-import { Menu, Sparkles } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -64,12 +65,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         >
           <Menu size={20} />
         </button>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 7, textDecoration: 'none' }}>
-          <div style={{ width: 24, height: 24, borderRadius: 6, background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Sparkles size={13} color="white" />
-          </div>
-          <span style={{ fontWeight: 700, fontSize: 14, color: 'white' }}>
-            Brief<span style={{ color: '#5EEAD4' }}>Ready</span>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+          <Image src="/favicon.svg" alt="BriefReady" width={28} height={28} style={{ width: 28, height: 28 }} />
+          <span style={{ fontWeight: 700, fontSize: 15, color: 'white', letterSpacing: '-0.3px' }}>
+            Brief<span style={{ color: '#F4B942' }}>Ready</span>
           </span>
         </Link>
       </div>

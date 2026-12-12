@@ -1,54 +1,42 @@
 import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0f1e] select-none cursor-pointer',
-  {
-    variants: {
-      variant: {
-        default:
-          'bg-violet-600 text-white hover:bg-violet-700 active:bg-violet-800 shadow-sm shadow-violet-900/40',
-        outline:
-          'border border-[#1f2a45] bg-transparent text-slate-300 hover:bg-[#1a2035] hover:text-slate-100 hover:border-[#2a3a5c]',
-        ghost:
-          'text-slate-400 hover:bg-[#1a2035] hover:text-slate-200',
-        destructive:
-          'bg-red-600/90 text-white hover:bg-red-600',
-        secondary:
-          'bg-[#1a2035] text-slate-200 hover:bg-[#1f2a45] border border-[#1f2a45]',
-        link:
-          'text-violet-400 underline-offset-4 hover:underline p-0 h-auto font-normal',
-      },
-      size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 px-3 text-xs',
-        lg: 'h-11 px-6 text-base',
-        icon: 'h-9 w-9 p-0',
-        xs: 'h-7 px-2.5 text-xs',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
-  }
-);
-
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'default' | 'outline' | 'ghost' | 'destructive' | 'secondary' | 'link';
+  size?: 'default' | 'sm' | 'lg' | 'icon' | 'xs';
   asChild?: boolean;
 }
 
+const styles: Record<string, React.CSSProperties> = {
+  default:     { background: '#0D9488', color: 'white', border: 'none' },
+  outline:     { background: 'white', color: '#374151', border: '1px solid #E2E8E0' },
+  ghost:       { background: 'transparent', color: '#6B7280', border: 'none' },
+  destructive: { background: '#DC2626', color: 'white', border: 'none' },
+  secondary:   { background: '#F3F4F6', color: '#374151', border: '1px solid #E2E8E0' },
+  link:        { background: 'transparent', color: '#0D9488', border: 'none', padding: 0, textDecoration: 'underline' },
+};
+
+const sizes: Record<string, React.CSSProperties> = {
+  default: { padding: '8px 16px', fontSize: 13, borderRadius: 8 },
+  sm:      { padding: '5px 11px', fontSize: 12, borderRadius: 7 },
+  lg:      { padding: '10px 20px', fontSize: 15, borderRadius: 9 },
+  icon:    { padding: '8px', fontSize: 13, borderRadius: 8, width: 36, height: 36 },
+  xs:      { padding: '3px 8px', fontSize: 11, borderRadius: 6 },
+};
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
+  ({ className, variant = 'default', size = 'default', asChild: _asChild, style, ...props }, ref) => {
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+      <button
         ref={ref}
+        style={{
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          gap: 6, fontWeight: 500, cursor: 'pointer',
+          ...styles[variant],
+          ...sizes[size],
+          ...(props.disabled ? { opacity: 0.5, cursor: 'default' } : {}),
+          ...style,
+        }}
         {...props}
       />
     );
@@ -56,4 +44,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
-export { Button, buttonVariants };
+export { Button };

@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Home, FolderOpen, Settings, LogIn, UserPlus, LogOut, Sparkles, X, Zap } from 'lucide-react';
+import { Home, FolderOpen, Settings, LogIn, UserPlus, LogOut, X, Zap } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
 const NAV = [
@@ -27,17 +28,19 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
       {/* ── Logo ────────────────────────────────────────── */}
       <div style={{
-        padding: '18px 16px 14px',
+        padding: '14px 16px 12px',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
-        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none' }}>
-          <div style={{ width: 30, height: 30, borderRadius: 8, background: '#0D9488', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Sparkles size={15} color="white" />
-          </div>
-          <span style={{ fontWeight: 700, fontSize: 15, color: 'white', letterSpacing: '-0.3px' }}>
-            Brief<span style={{ color: '#5EEAD4' }}>Ready</span>
-          </span>
+        <Link href="/" onClick={onClose} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <Image
+            src="/logo.svg"
+            alt="BriefReady"
+            width={148}
+            height={37}
+            priority
+            style={{ height: 37, width: 'auto', maxWidth: 148 }}
+          />
         </Link>
 
         {/* Close button — only shown in mobile drawer */}
