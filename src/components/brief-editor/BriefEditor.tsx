@@ -181,7 +181,7 @@ function BtnOutline({ onClick, icon, children }: { onClick: () => void; icon?: R
 }
 function BtnTeal({ onClick, children }: { onClick: () => void; children?: React.ReactNode }) {
   return (
-    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
+    <button className="button-primary" onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 14px', borderRadius: 7, fontSize: 12, fontWeight: 600, color: 'white', background: '#27187E', border: 'none', cursor: 'pointer' }}>
       {children}
     </button>
   );

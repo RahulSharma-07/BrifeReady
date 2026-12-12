@@ -95,7 +95,7 @@ export default function ProjectDetailPage() {
   if (error || !project) {
     return (
       <AppShell>
-        <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+        <div className="workspace-theme max-w-2xl mx-auto px-4 py-16 text-center">
           <div style={{ width: 48, height: 48, margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <AlertCircle size={40} color="#DC6B6B" />
           </div>
@@ -111,7 +111,7 @@ export default function ProjectDetailPage() {
 
   return (
     <AppShell>
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
+      <div className="workspace-theme max-w-4xl mx-auto px-4 py-6 space-y-5">
         {/* Header */}
         <div className="flex items-center gap-3">
           <Link href="/projects">

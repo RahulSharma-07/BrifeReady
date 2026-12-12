@@ -65,7 +65,7 @@ export default function DeliverableChecklist({ items, onUpdate }: Props) {
           <input value={newItem} onChange={(e) => setNewItem(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()}
             placeholder="Add a deliverable..."
             style={{ flex: 1, border: '1px solid #E2E8E0', borderRadius: 8, padding: '8px 12px', fontSize: 13, outline: 'none', fontFamily: 'inherit', color: '#1A2332', background: '#FAFAFA' }} />
-          <button onClick={add} disabled={!newItem.trim()} style={{ padding: '8px 14px', borderRadius: 8, background: newItem.trim() ? '#27187E' : '#E2E8E0', border: 'none', cursor: newItem.trim() ? 'pointer' : 'default', color: newItem.trim() ? 'white' : '#9CA3AF', display: 'flex', alignItems: 'center' }}>
+          <button className="button-primary" onClick={add} disabled={!newItem.trim()} style={{ padding: '8px 14px', borderRadius: 8, background: newItem.trim() ? '#27187E' : '#E2E8E0', border: 'none', cursor: newItem.trim() ? 'pointer' : 'default', color: newItem.trim() ? 'white' : '#9CA3AF', display: 'flex', alignItems: 'center' }}>
             <Plus size={15} />
           </button>
         </div>

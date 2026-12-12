@@ -15,7 +15,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         @media (min-width: 1024px) {
           #app-sidebar-desktop { display: flex !important; }
           #app-mobile-topbar   { display: none !important; }
-          #app-main            { margin-left: 220px; }
+          #app-main            { margin-left: 248px; }
         }
         @media (max-width: 1023px) {
           #app-sidebar-desktop { display: none !important; }
@@ -34,7 +34,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           flexDirection: 'column',
           position: 'fixed', left: 0, top: 0,
           width: 220, height: '100vh',
-          background: '#27187E',
+          background: 'rgba(38, 40, 43, 0.48)',
           borderRight: '1px solid rgba(255,255,255,0.08)',
           zIndex: 30,
           overflowY: 'auto',
@@ -52,7 +52,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         style={{
           display: 'none',
           position: 'sticky', top: 0, zIndex: 20,
-          height: 52, background: '#27187E',
+          height: 52, background: 'rgba(38, 40, 43, 0.48)',
           borderBottom: '1px solid rgba(255,255,255,0.08)',
           alignItems: 'center', gap: 10, padding: '0 14px',
         }}
@@ -70,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Page content */}
-      <div id="app-main" style={{ minHeight: '100vh', background: '#F7F7FF', overflowX: 'hidden' }}>
+      <div id="app-main" className="app-main" style={{ minHeight: '100vh', overflowX: 'hidden' }}>
         {children}
       </div>
     </>
