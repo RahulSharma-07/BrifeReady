@@ -22,6 +22,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           #app-mobile-topbar   { display: flex !important; }
           #app-main            { margin-left: 0; }
         }
+        * { max-width: 100%; }
+        img, svg { max-width: 100%; }
       `}</style>
 
       {/* Desktop sidebar */}
@@ -68,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Page content */}
-      <div id="app-main" style={{ minHeight: '100vh', background: '#F7F7FF' }}>
+      <div id="app-main" style={{ minHeight: '100vh', background: '#F7F7FF', overflowX: 'hidden' }}>
         {children}
       </div>
     </>

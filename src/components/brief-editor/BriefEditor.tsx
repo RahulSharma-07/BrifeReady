@@ -84,17 +84,17 @@ export default function BriefEditor({ brief, onUpdate, onExportPDF }: Props) {
   return (
     <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', overflow: 'hidden' }}>
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid #F1F1EC' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid #F1F1EC', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <FileText size={15} color="#27187E" />
           </div>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Project Brief</p>
             <p style={{ fontSize: 11, color: '#9CA3AF' }}>{editing ? 'Editing...' : 'Generated from confirmed data only'}</p>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 7 }}>
+        <div className="brief-header-btns">
           {!editing ? (
             <>
               <BtnOutline onClick={copy} icon={copied ? <Check size={12} color="#10B981" /> : <Copy size={12} />}>{copied ? 'Copied!' : 'Copy'}</BtnOutline>

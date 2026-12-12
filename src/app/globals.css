@@ -3,6 +3,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
+/* Prevent horizontal overflow globally */
+html, body { overflow-x: hidden; max-width: 100vw; }
+
 body {
   background: #F7F7FF;
   color: #1A2332;
@@ -36,67 +39,129 @@ body {
 }
 .fade-up { animation: fade-up 0.3s ease-out both; }
 
-/* ── Responsive grid helpers ─────────────────────────── */
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.col-5-3 { display: grid; grid-template-columns: 1fr 210px; gap: 24px; }
-
-@media (max-width: 768px) {
-  .grid-3  { grid-template-columns: 1fr !important; }
-  .grid-2  { grid-template-columns: 1fr !important; }
-  .col-5-3 { grid-template-columns: 1fr !important; }
-}
-
-/* ── Page padding responsive ─────────────────────────── */
-.page-pad { padding: 24px 32px 60px; }
-@media (max-width: 768px) {
-  .page-pad { padding: 16px 16px 48px; }
-}
-
-/* ── Summary cards responsive ────────────────────────── */
-.summary-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+/* ── Page padding ────────────────────────────────────── */
+.page-pad { padding: 24px 28px 60px; }
 @media (max-width: 640px) {
-  .summary-cards { grid-template-columns: 1fr; gap: 8px; }
+  .page-pad { padding: 14px 14px 48px; }
 }
-@media (min-width: 641px) and (max-width: 900px) {
-  .summary-cards { grid-template-columns: repeat(3, 1fr); }
+
+/* ── Summary cards ───────────────────────────────────── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .summary-cards { grid-template-columns: 1fr; gap: 8px; }
 }
 
 /* ── Feature cards ───────────────────────────────────── */
-.feature-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
-@media (max-width: 640px) {
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (max-width: 600px) {
   .feature-cards { grid-template-columns: 1fr; gap: 8px; }
 }
 
-/* ── Request toolbar ─────────────────────────────────── */
-.req-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 12px; border-top: 1px solid #F1F1EC; flex-wrap: wrap; gap: 8px; }
-.req-samples { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-/* ── Brief editor layout ─────────────────────────────── */
-.brief-layout { display: grid; grid-template-columns: 1fr 210px; gap: 24px; }
-@media (max-width: 768px) {
-  .brief-layout { grid-template-columns: 1fr; gap: 16px; }
+/* ── Brief editor two-col ────────────────────────────── */
+.brief-layout {
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  gap: 20px;
+}
+@media (max-width: 700px) {
+  .brief-layout { grid-template-columns: 1fr; gap: 14px; }
 }
 
-/* ── Questions / checklist row ───────────────────────── */
-.q-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid #F1F1EC; background: #FAFAFA; }
-@media (max-width: 480px) {
-  .q-row { flex-wrap: wrap; }
+/* ── Info 2-col grid ─────────────────────────────────── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
 }
-
-/* ── Info grid 2-col ─────────────────────────────────── */
-.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 540px) {
   .info-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Heading size responsive ─────────────────────────── */
-.page-title { font-size: 32px; font-weight: 800; line-height: 1.18; color: #1A2332; letter-spacing: -0.4px; }
-@media (max-width: 640px) {
-  .page-title { font-size: 22px; letter-spacing: -0.2px; }
+/* ── Analysis detail 2-col ───────────────────────────── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 540px) {
+  .detail-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Hide text on very small screens ────────────────────*/
-@media (max-width: 400px) {
-  .hide-xs { display: none !important; }
+/* ── Request toolbar ─────────────────────────────────── */
+.req-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 12px;
+  border-top: 1px solid #F1F1EC;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.req-samples {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* ── Page heading ────────────────────────────────────── */
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1A2332;
+  letter-spacing: -0.3px;
+}
+@media (max-width: 640px) {
+  .page-title { font-size: 20px; letter-spacing: -0.1px; }
+}
+
+/* ── Card text overflow safety ───────────────────────── */
+.card-text {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+/* ── Flex row wrap on mobile ─────────────────────────── */
+.flex-wrap-mobile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .flex-wrap-mobile { flex-wrap: wrap; }
+}
+
+/* ── Brief header buttons ────────────────────────────── */
+.brief-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Questions row ───────────────────────────────────── */
+.q-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #F1F1EC;
+  background: #FAFAFA;
+}
+@media (max-width: 480px) {
+  .q-item { flex-wrap: wrap; gap: 6px; }
+  .q-item .q-actions { opacity: 1 !important; }
 }
