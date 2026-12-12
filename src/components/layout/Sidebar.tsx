@@ -86,7 +86,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
             <Link href="/login" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 500, color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.15)', textDecoration: 'none', background: 'transparent' }}>
               <LogIn size={13} /> Sign In
             </Link>
-            <Link href="/signup" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'white', background: '#F7F7FF', textDecoration: 'none', boxShadow: '0 2px 8px rgba(39,24,126,0.4)' }}>
+            <Link href="/signup" onClick={onClose} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#27187E', background: '#ffffff', textDecoration: 'none', boxShadow: '0 2px 8px rgba(39,24,126,0.25)' }}>
               <UserPlus size={13} /> Sign Up Free
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 10px' }}>
