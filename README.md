@@ -1,407 +1,619 @@
 # BriefReady
- 
-**Stop Guessing. Start Building with Clarity.**
- 
-BriefReady turns unstructured client messages into structured project briefs by separating what the client has **confirmed**, what is **unclear**, and what is **missing**.
- 
-![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
- 
+### Stop Guessing. Start Building with Clarity.
+
+BriefReady is an AI-powered platform that transforms unstructured client messages into structured, actionable project briefs. It helps freelancers and small teams identify what a client has confirmed, what remains unclear, and what information is missing before work begins.
+
+By organising client requirements into clear categories, generating project briefs, preparing deliverables checklists and suggesting clarification questions, BriefReady aims to reduce miscommunication, unnecessary revisions and scope-related misunderstandings.
+
 **Repository:** https://github.com/RahulSharma-07/BrifeReady
- 
-> **Note:** the GitHub repository is spelled `BrifeReady`, while the product name is **BriefReady**.
- 
+
+> Note: The GitHub repository is named `BrifeReady`, while the product name is **BriefReady**.
+
 ---
- 
+
 ## Table of Contents
- 
-- [About the Project](#about-the-project)
-- [Problem Statement](#problem-statement)
-- [Our Solution](#our-solution)
-- [Key Features](#key-features)
-- [How It Works](#how-it-works)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Project Structure](#project-structure)
-- [Installation and Setup](#installation-and-setup)
-- [Environment Variables](#environment-variables)
-- [API Documentation](#api-documentation)
-- [Database Structure](#database-structure)
-- [AI Processing and Requirement Classification](#ai-processing-and-requirement-classification)
-- [Authentication and User Access](#authentication-and-user-access)
-- [Screenshots and Demo](#screenshots-and-demo)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Security and Privacy](#security-and-privacy)
-- [Limitations](#limitations)
-- [Future Scope](#future-scope)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgements and Team](#acknowledgements-and-team)
- 
+
+1. About the Project
+2. Problem Statement
+3. Our Solution
+4. Key Features
+5. How It Works
+6. Technology Stack
+7. System Architecture
+8. Project Structure
+9. Installation and Setup
+10. Environment Variables
+11. API Documentation
+12. Database Structure
+13. AI Processing and Requirement Classification
+14. Authentication and User Access
+15. Screenshots and Demo
+16. Testing and Validation
+17. Deployment
+18. Security and Privacy
+19. Limitations
+20. Future Scope
+21. Contributing
+22. License
+23. Acknowledgements and Team
+
 ---
- 
-## About the Project
- 
-BriefReady is a web application for freelancers and small teams who receive project requests as informal chat messages or emails. A person pastes a client's message, and AI analyses it to produce a structured project brief.
- 
-The core idea: **BriefReady transforms unstructured client messages into structured, editable project briefs by identifying confirmed requirements, unclear requirements, and missing information.**
- 
-**Who it is for**
- 
-- Freelancers who start work from short, informal client messages.
-- Small agencies and teams that need a shared understanding of scope before building.
-- Anyone who wants a consistent list of follow-up questions to send back to a client.
- 
-## Problem Statement
- 
-Client requests often arrive like this:
- 
+
+## 1. About the Project
+
+Freelancers and small teams frequently receive project requirements through informal emails, chat messages and short conversations. These requests often contain incomplete information, ambiguous expectations and undefined deliverables.
+
+BriefReady helps organise these requests before project execution begins.
+
+Users can provide a client's original message, which is analysed by AI and organised into three categories:
+
+- **Confirmed:** Requirements explicitly stated by the client.
+- **Unclear:** Requirements that are mentioned but vague, ambiguous or open to interpretation.
+- **Missing:** Important information that has not been provided.
+
+The analysis forms the basis for a structured project brief, a deliverables checklist and clarification questions that users can review and share with clients.
+
+### Intended Users
+
+- Freelancers handling projects through informal client communication.
+- Independent designers, developers and creative professionals.
+- Small agencies and project teams.
+- Professionals who want clearer project expectations before starting work.
+
+---
+
+## 2. Problem Statement
+
+Client requests often arrive in an informal format, such as:
+
 > "I need a modern website for my bakery. People should be able to order online. ASAP!"
- 
-A request like this rarely defines:
- 
-- Which pages are required
-- Which features are included
-- Who provides content (text, images, logos)
-- Deadlines
-- Project scope
-- Acceptance criteria and definition of done
- 
-Words such as "modern" and "ASAP" mean different things to different people. When assumptions fill the gaps, the usual results are communication gaps, scope creep, rework, delays, and mismatched expectations.
- 
-## Our Solution
- 
-BriefReady analyses the original message and sorts its content into three groups:
- 
-| | Meaning | Example from the bakery request |
+
+Although this message communicates a general idea, it leaves several important details unanswered:
+
+- Which pages are required?
+- What features should the website include?
+- Who will provide the text, images and branding assets?
+- What is the actual project deadline?
+- What is the expected budget?
+- What are the acceptance criteria?
+
+Words such as "modern", "simple" and "ASAP" can have different meanings for different people.
+
+When freelancers make assumptions instead of clarifying these details, projects can experience miscommunication, repeated revisions, delays and scope creep.
+
+BriefReady addresses this problem by helping users identify unclear and missing information before committing to project execution.
+
+---
+
+## 3. Our Solution
+
+BriefReady converts unstructured client requests into organised project information.
+
+| Category | Meaning | Bakery website example |
 |---|---|---|
-| ✅ **Confirmed** | Explicitly stated by the client | Bakery website with online ordering |
-| ⚠️ **Unclear** | Mentioned, but vague or ambiguous | "modern", "ASAP" |
-| ❓ **Missing** | Important information not stated | Budget, payment method, delivery or pickup |
- 
-Confirmed items feed the project brief. Unclear and missing items become questions to send back to the client.
- 
-> The example above is the illustrative example used in the project's original README. It shows the intended classification, not a recorded output.
- 
-## Key Features
- 
-The status column reflects what could be verified from the repository's configuration files (`package.json`, `.env.example`). Items marked **Needs confirmation** have supporting dependencies or configuration but their UI/logic was not reviewed for this README.
- 
-| Feature | Status | Evidence / note |
-|---|---|---|
-| Client message analysis with AI | Core purpose of the project | AI SDKs for Groq, Gemini, and OpenAI are installed |
-| Multi-provider AI with automatic fallback (Groq → Gemini → OpenAI) | Configured | Documented in `.env.example`; at least one key is required |
-| Confirmed / Unclear / Missing classification | Core concept of the project | Described in the original README |
-| Structured output validation | Needs confirmation | `zod` is a dependency |
-| PDF export | Needs confirmation | `jspdf` is a dependency |
-| Supabase integration (auth and/or storage) | Needs confirmation | `@supabase/supabase-js` and `@supabase/ssr` are dependencies; a `supabase/` folder exists |
-| Editable brief, deliverables checklist, prioritized client questions | Needs confirmation | Not verified in code |
-| Source-phrase evidence, vague-language and contradiction detection | Needs confirmation | Not verified in code |
-| Copy to clipboard | Needs confirmation | Not verified in code |
-| Guest access, project history | Needs confirmation | Not verified in code |
- 
-<!-- Before publishing: change every "Needs confirmation" row to either "Implemented" or move it into Future Scope. -->
- 
-## How It Works
- 
+| Confirmed | Explicitly stated by the client | Bakery website with online ordering |
+| Unclear | Mentioned but not sufficiently defined | "Modern" design and "ASAP" deadline |
+| Missing | Important information not provided | Budget, required pages and payment details |
+
+Confirmed requirements form the basis of the project brief, while unclear and missing requirements help generate clarification questions.
+
+The aim is not to replace communication between freelancers and clients, but to make that communication more structured and effective.
+
+---
+
+## 4. Key Features
+
+BriefReady is designed around the following core capabilities:
+
+### 4.1 Client Message Analysis
+Accepts an original client request and processes it through an AI-powered backend.
+
+### 4.2 Requirement Classification
+Organises extracted requirements into Confirmed, Unclear and Missing categories.
+
+### 4.3 Structured Project Brief
+Converts the analysed information into a more organised project description.
+
+### 4.4 Deliverables Checklist
+Organises expected project deliverables into a checklist for easier review.
+
+### 4.5 Clarification Question Generation
+Suggests questions that freelancers can ask clients to resolve incomplete or ambiguous requirements.
+
+### 4.6 Project Management
+Provides backend API functionality for creating, retrieving, updating and deleting project records.
+
+### Development Improvements
+
+The following improvements are part of the planned development direction for subsequent rounds. They should not be considered completed until implemented and tested:
+
+- **Evidence Traceability:** Connect extracted requirements to the exact phrases in the original client message.
+- **Smart Clarification Prioritisation:** Rank questions according to their impact on project planning and execution.
+- **Scope Boundary Checker:** Identify potentially additional or undefined work that may lead to scope expansion.
+
+---
+
+## 5. How It Works
+
+The intended user workflow is:
+
+1. The user pastes a client's original message.
+2. The application sends the request to its backend.
+3. The backend processes the request using the configured AI provider.
+4. Requirements are organised into Confirmed, Unclear and Missing categories.
+5. The analysed information is used to prepare a structured project brief.
+6. A deliverables checklist and clarification questions are generated.
+7. The user reviews the generated information and communicates with the client.
+
 ```mermaid
-flowchart LR
-    A[Client message] --> B[AI analysis]
-    B --> C[Confirmed]
-    B --> D[Unclear]
-    B --> E[Missing]
-    C --> F[Project brief]
-    D --> G[Questions for client]
-    E --> G
+flowchart TD
+    A[Client Message] --> B[Next.js Application]
+    B --> C[Backend API]
+    C --> D[AI Requirement Analysis]
+    D --> E[Confirmed Requirements]
+    D --> F[Unclear Requirements]
+    D --> G[Missing Information]
+    E --> H[Structured Project Brief]
+    F --> I[Clarification Questions]
+    G --> I
+    H --> J[User Review]
+    I --> J
 ```
- 
-1. The user pastes a client message.
-2. The app sends it to an AI provider (Groq first, then Gemini, then OpenAI if earlier providers are not configured or fail).
-3. The result is organised into confirmed, unclear, and missing items.
-4. Confirmed items form the basis of the project brief; unclear and missing items become questions for the client.
- 
-## Technology Stack
- 
-Taken from `package.json`.
- 
-| Category | Technology | Version |
+
+The generated output is intended to support human review. Users should verify the analysis before making project commitments.
+
+---
+
+## 6. Technology Stack
+
+The following technologies and libraries are included in the project configuration.
+
+| Category | Technology | Purpose |
 |---|---|---|
-| Framework | Next.js | 15.3.3 |
-| UI library | React / React DOM | ^19.0.0 |
-| Language | TypeScript | ^5 |
-| Styling | Tailwind CSS (+ `@tailwindcss/postcss`) | ^4 |
-| UI primitives | Radix UI (dialog, dropdown-menu, label, separator, slot, tabs, toast, tooltip) | see `package.json` |
-| Styling utilities | class-variance-authority, clsx, tailwind-merge | see `package.json` |
-| Icons | lucide-react | ^0.469.0 |
-| AI providers | `groq-sdk`, `@google/generative-ai`, `openai` | ^1.6.0 / ^0.21.0 / ^4.103.0 |
-| Validation | zod | ^3.24.2 |
-| Backend services | Supabase (`@supabase/supabase-js`, `@supabase/ssr`) | ^2.49.4 / ^0.6.1 |
-| PDF generation | jsPDF | ^2.5.2 |
-| Linting | ESLint + `eslint-config-next` | ^9 / 15.3.3 |
-| Deployment config | Vercel (`vercel.json` present) | – |
- 
-## System Architecture
- 
+| Framework | Next.js 15 | Application framework |
+| Frontend | React 19 | User interface |
+| Language | TypeScript 5 | Type-safe development |
+| Styling | Tailwind CSS 4 | Interface styling |
+| UI Components | Radix UI | Interface primitives |
+| Icons | Lucide React | Icons |
+| Backend | Node.js and Next.js API Routes | Server-side operations |
+| Primary AI Provider | Groq API | AI processing |
+| AI Model | Llama 3.1 | Requirement analysis and generation |
+| Alternative AI Provider | OpenAI API | Alternative AI processing |
+| Database | Supabase | Database and backend services |
+| Validation | Zod | Data validation |
+| PDF Library | jsPDF | PDF generation support |
+| Deployment Configuration | Vercel | Deployment configuration |
+
+### Why Groq and OpenAI?
+
+During development, the team initially explored Gemini API integration. However, the integration was not working reliably.
+
+The team therefore adopted Groq with the Llama 3.1 model as the primary AI provider and configured OpenAI as an alternative provider.
+
+The application is designed to switch to OpenAI when the Groq API usage limit is reached, helping maintain AI functionality.
+
+---
+
+## 7. System Architecture
+
+BriefReady follows a web application architecture in which the frontend communicates with server-side API routes. The backend handles request processing, AI provider communication, validation and project data operations.
+
 ```mermaid
-flowchart TB
-    U[User in browser] --> UI[Next.js UI]
-    UI --> API[Server-side code in the Next.js app]
-    API --> V[Input and output validation]
-    V --> G{AI provider}
-    G -->|1st| GR[Groq]
-    G -->|2nd| GE[Gemini]
-    G -->|3rd| OA[OpenAI]
-    API --> SB[(Supabase)]
+flowchart TD
+    U[User] --> F[Next.js Frontend]
+    F --> API[Next.js API Routes]
+    API --> V[Input and Output Validation]
+    V --> G[Groq API - Primary]
+    G -->|Usage Limit Reached| O[OpenAI API - Alternative]
+    API --> DB[(Supabase Database)]
+    API --> F
 ```
- 
-> **Needs confirmation:** this diagram reflects the dependencies and environment variables in the repository. The exact routes, the place where validation runs, and which operations read or write Supabase should be checked against `src/` before publishing.
- 
-## Project Structure
- 
-Top-level contents of the repository:
- 
+
+### Main Components
+
+**Frontend:** Built using Next.js, React, TypeScript and Tailwind CSS. It provides the user interface for submitting client messages and reviewing project information.
+
+**Backend:** Next.js API routes handle analysis requests, brief generation, question generation and project data operations.
+
+**AI Processing:** Groq is the primary provider using Llama 3.1. OpenAI is configured as an alternative when the Groq usage limit is reached.
+
+**Database:** Supabase stores project-related information and user profile records according to the database schema.
+
+---
+
+## 8. Project Structure
+
+The repository contains the following main directories and configuration files:
+
 ```text
 BrifeReady/
-├── public/               # Static assets
-├── src/                  # Application source code
-├── supabase/             # Supabase-related files (contents to be documented)
-├── .env.example          # Template for required environment variables
+├── public/
+├── src/
+│   └── app/
+│       └── api/
+│           ├── analyze/
+│           ├── generate-brief/
+│           ├── generate-questions/
+│           └── projects/
+├── supabase/
+│   └── schema.sql
+├── .env.example
 ├── .gitignore
-├── DEPLOY.md             # Deployment notes
+├── DEPLOY.md
 ├── README.md
-├── eslint.config.mjs     # ESLint configuration
-├── next.config.ts        # Next.js configuration
+├── eslint.config.mjs
+├── next.config.ts
 ├── package.json
 ├── package-lock.json
-├── postcss.config.mjs    # PostCSS / Tailwind configuration
-├── tsconfig.json         # TypeScript configuration
-├── tsconfig.tsbuildinfo  # TypeScript incremental build cache
-└── vercel.json           # Vercel configuration
+├── postcss.config.mjs
+├── tsconfig.json
+└── vercel.json
 ```
- 
-> **Needs confirmation:** the internals of `src/` and `supabase/` are not listed here because they were not reviewed. Add the real sub-folders (for example pages, components, library code, and migrations) once confirmed.
- 
-## Installation and Setup
- 
-**Prerequisites**
- 
-- Node.js (a version compatible with Next.js 15 and React 19)
-- npm
-- A Supabase project
-- At least one AI provider API key (Groq, Gemini, or OpenAI)
- 
-**Steps**
- 
+
+The `src` directory contains application source code and API routes. The `supabase` directory contains database-related files, while the root directory contains project configuration and setup instructions.
+
+---
+
+## 9. Installation and Setup
+
+### Prerequisites
+
+- Node.js compatible with Next.js 15.
+- npm.
+- A Supabase project.
+- A Groq API key.
+- An OpenAI API key for the alternative provider.
+
+### Step 1: Clone the repository
+
 ```bash
-# 1. Clone the repository
 git clone https://github.com/RahulSharma-07/BrifeReady.git
 cd BrifeReady
- 
-# 2. Install dependencies
+```
+
+### Step 2: Install dependencies
+
+```bash
 npm install
- 
-# 3. Create your local environment file
+```
+
+### Step 3: Configure environment variables
+
+Create a local environment file:
+
+```bash
 cp .env.example .env.local
-# then edit .env.local and fill in your values
- 
-# 4. Start the development server
+```
+
+Add the required credentials to `.env.local`.
+
+### Step 4: Start the development server
+
+```bash
 npm run dev
 ```
- 
-Open http://localhost:3000 in your browser.
- 
-**Available scripts** (from `package.json`)
- 
+
+Open the application at:
+
+```text
+http://localhost:3000
+```
+
+### Available Commands
+
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production build |
-| `npm run lint` | Run ESLint |
- 
-**Supabase setup:** the repository contains a `supabase/` folder. Follow the files inside it to create the required tables and policies. *(Document the exact steps here once confirmed.)*
- 
-## Environment Variables
- 
-Copy `.env.example` to `.env.local`. Never commit `.env.local`.
- 
-| Variable | Purpose | Required |
-|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | Yes |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon (public) key | Yes |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (server-side only) | Listed in `.env.example` |
-| `GROQ_API_KEY` | Groq API key (first priority provider) | At least one AI key required |
-| `GEMINI_API_KEY` | Google Gemini API key (second priority) | At least one AI key required |
-| `OPENAI_API_KEY` | OpenAI API key (optional fallback) | At least one AI key required |
- 
-Where to get the credentials:
- 
-- **Supabase:** Dashboard → Project → Settings → API
-- **Groq:** https://console.groq.com/keys
-- **Gemini:** https://aistudio.google.com/app/apikey
-- **OpenAI:** https://platform.openai.com/api-keys
- 
-Variables without the `NEXT_PUBLIC_` prefix are not exposed to the browser by Next.js and must stay server-side. In particular, keep `SUPABASE_SERVICE_ROLE_KEY` and all AI keys secret.
- 
-## API Documentation
- 
-> **Needs confirmation.** The backend route files under `src/` were not reviewed, so no endpoints are documented here rather than risk listing routes that do not exist.
- 
-Use this template for each route once verified:
- 
-| Field | Value |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs ESLint |
+
+For database setup, refer to the SQL files in the `supabase` directory.
+
+---
+
+## 10. Environment Variables
+
+The project uses environment variables to configure external services and API credentials.
+
+| Variable | Purpose |
 |---|---|
-| Method and URL | e.g. `POST /api/...` |
-| Purpose | |
-| Authentication | |
-| Request body | |
-| Response | |
-| Validation rules | |
-| Error responses | |
- 
-## Database Structure
- 
-> **Needs confirmation.** The `supabase/` folder exists, but its schema and migrations were not reviewed. Document the following from the actual SQL files:
->
-> - Tables, columns, and data types
-> - Primary and foreign keys
-> - Row Level Security policies
-> - How rows are tied to users
->
-> Add a Mermaid `erDiagram` only after the schema is confirmed.
- 
-## AI Processing and Requirement Classification
- 
-BriefReady classifies content from the client's message into three categories:
- 
-- **Confirmed:** explicitly stated by the client.
-- **Unclear:** mentioned but ambiguous, vague, or conflicting.
-- **Missing:** important information that the client did not state.
- 
-Principles the project is built around:
- 
-- Confirmed and unclear items should point back to the client's original wording.
-- Missing items must not carry invented source quotes.
-- Assumptions must not be silently turned into facts; unknown information should stay "To be confirmed".
- 
-**Provider selection:** per `.env.example`, the app tries providers in the order Groq → Gemini → OpenAI and falls back to the next configured provider.
- 
-> **Needs confirmation:** the prompts, the output schema (zod), and the error handling for invalid AI output are in `src/` and should be summarised here after review.
- 
-## Authentication and User Access
- 
-Supabase client libraries (`@supabase/supabase-js`, `@supabase/ssr`) are installed, which indicates Supabase is used for authentication and/or data storage.
- 
-> **Needs confirmation:** whether guest access is supported, and whether sign-up, login, logout, password reset, saved projects, and project history are implemented. Do not list them as available until verified.
- 
-## Screenshots and Demo
- 
-No screenshot files were found at the repository root. The `public/` folder was not inspected. Add real images here once available, for example:
- 
-<!--
-![Main application](public/screenshots/main.png)
--->
- 
-Suggested screenshots:
- 
-1. Main application
-2. Client request input
-3. AI analysis results (Confirmed / Unclear / Missing)
-4. Project brief editor
-5. Deliverables checklist and client questions
-6. Login and signup
- 
-No live demo link is verified at this time.
- 
-## Testing
- 
-- The `package.json` has **no `test` script** and no testing framework in its dependencies, so automated tests are not currently set up.
-- Linting is available with `npm run lint`.
- 
-Suggested manual test scenarios:
- 
-- A vague request (for example "Build a modern website quickly")
-- A detailed request
-- A request with missing information
-- A request with contradictory requirements
-- Empty input
-- Invalid or malformed AI output
-- Behaviour with each AI provider key removed, to check fallback
-- Guest access and authentication (if implemented)
-- Access to another user's saved project (if implemented)
- 
-## Deployment
- 
-The repository contains a `vercel.json` and a `DEPLOY.md`. Follow `DEPLOY.md` for the project's deployment notes.
- 
-General Vercel flow:
- 
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anonymous key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side Supabase service key |
+| `GROQ_API_KEY` | Groq API credential |
+| `OPENAI_API_KEY` | OpenAI API credential |
+
+The application uses Groq as its primary AI provider and OpenAI as its alternative provider.
+
+### Important Security Note
+
+- Never commit `.env.local` to GitHub.
+- Keep AI API keys on the server side.
+- Do not expose secret keys through frontend code.
+- Use the `.env.example` file as a template without including actual credentials.
+
+---
+
+## 11. API Documentation
+
+The application uses Next.js API routes to handle backend operations.
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/analyze` | POST | Analyses the original client message and processes requirement classification. |
+| `/api/generate-brief` | POST | Handles project brief generation. |
+| `/api/generate-questions` | POST | Handles clarification question generation. |
+| `/api/projects` | GET | Retrieves project records. |
+| `/api/projects` | POST | Creates a project record. |
+| `/api/projects/[id]` | GET | Retrieves a project by ID. |
+| `/api/projects/[id]` | PATCH | Updates a project record. |
+| `/api/projects/[id]` | DELETE | Deletes a project record. |
+
+### Request Validation
+
+The analysis endpoint validates the original request before processing it. The input validation rules include a minimum length of 10 characters and a maximum length of 5,000 characters.
+
+Zod is included in the project for structured data validation.
+
+The exact request and response schemas should be taken from the corresponding API route implementations.
+
+---
+
+## 12. Database Structure
+
+BriefReady uses Supabase for project-related data storage.
+
+The repository's database schema defines two main tables:
+
+### Profiles
+
+Stores user profile information.
+
+| Column | Description |
+|---|---|
+| `id` | User UUID and primary key |
+| `full_name` | User's full name |
+| `email` | User's email address |
+| `created_at` | Profile creation timestamp |
+
+### Projects
+
+Stores project information and generated analysis.
+
+| Column | Description |
+|---|---|
+| `id` | Project UUID and primary key |
+| `user_id` | Associated user UUID |
+| `project_title` | Project title |
+| `original_request` | Original client message |
+| `analysis_result` | Structured AI analysis in JSONB format |
+| `project_brief` | Generated project brief in JSONB format |
+| `deliverables` | Deliverables data in JSONB format |
+| `client_questions` | Generated clarification questions in JSONB format |
+| `created_at` | Project creation timestamp |
+| `updated_at` | Last update timestamp |
+
+### Relationship
+
+One user can have multiple projects.
+
+```mermaid
+erDiagram
+    PROFILES ||--o{ PROJECTS : owns
+    PROFILES {
+        uuid id PK
+        string full_name
+        string email
+        timestamp created_at
+    }
+    PROJECTS {
+        uuid id PK
+        uuid user_id FK
+        string project_title
+        string original_request
+        jsonb analysis_result
+        jsonb project_brief
+        jsonb deliverables
+        jsonb client_questions
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+The schema also includes database triggers and Row Level Security policies. Their effectiveness should be verified in the deployed Supabase project.
+
+---
+
+## 13. AI Processing and Requirement Classification
+
+AI processing is one of the central components of BriefReady.
+
+### Requirement Categories
+
+**Confirmed:** Information explicitly stated by the client.
+
+**Unclear:** Information that is mentioned but requires further explanation.
+
+**Missing:** Important project details that have not been supplied.
+
+### AI Provider Strategy
+
+The current provider strategy is:
+
+1. Groq API with Llama 3.1 is the primary provider.
+2. OpenAI API is configured as the alternative provider.
+3. When the Groq API usage limit is reached, the application switches to OpenAI.
+
+Gemini was explored during development but was not continued because its integration was not working reliably.
+
+### Structured Processing
+
+The backend processes AI responses and uses validation to help maintain the expected data structure.
+
+The generated analysis should be reviewed by the user. AI-generated results may require corrections, especially when client requests are vague or incomplete.
+
+---
+
+## 14. Authentication and User Access
+
+Supabase client libraries are included in the project configuration.
+
+The database schema defines user profiles associated with Supabase authentication users and project records associated with user IDs.
+
+Authentication flows and access permissions should be evaluated against the deployed application before relying on them for production use.
+
+---
+
+## 15. Screenshots and Demo
+
+The application interface is designed to provide a simple workflow for submitting client messages and reviewing the generated project information.
+
+Suggested screenshots to include:
+
+1. Main application dashboard.
+2. Client message input.
+3. Confirmed, Unclear and Missing analysis.
+4. Generated project brief.
+5. Deliverables checklist.
+6. Clarification questions.
+
+**Live Demo:** https://brife-ready.vercel.app/
+
+**GitHub Repository:** https://github.com/RahulSharma-07/BrifeReady
+
+---
+
+## 16. Testing and Validation
+
+Testing is important to ensure that the application processes different kinds of client requests correctly.
+
+The following scenarios are recommended for manual validation:
+
+| Test Scenario | Expected Behaviour |
+|---|---|
+| Empty input | The request should be rejected. |
+| Very short input | Input validation should prevent processing. |
+| Vague client request | Ambiguous requirements should be identified. |
+| Missing project details | Missing information should be highlighted. |
+| Detailed client request | Explicit requirements should be identified. |
+| Contradictory instructions | Conflicting information should be flagged where supported. |
+| Groq usage limit reached | The configured OpenAI alternative should be used. |
+| Project creation | Project data should be saved successfully. |
+| Project retrieval | The corresponding project data should be returned. |
+| Project update and deletion | The requested project operation should be processed. |
+
+The repository provides an ESLint command through `npm run lint`. A dedicated automated test script is not currently listed in `package.json`.
+
+Manual testing results should be recorded as the team verifies each scenario.
+
+---
+
+## 17. Deployment
+
+The repository includes Vercel deployment configuration and a `DEPLOY.md` file.
+
+The general deployment process is:
+
 1. Import the GitHub repository into Vercel.
-2. Add the environment variables from `.env.example` in the Vercel project settings.
-3. Add your deployed URL to the allowed redirect/site URLs in Supabase, if authentication is used.
-4. Deploy and test the production URL.
- 
-> **Needs confirmation:** reconcile the steps above with `DEPLOY.md` and `vercel.json`.
- 
-## Security and Privacy
- 
-Verified from the repository:
- 
-- `.env.example` instructs users never to commit `.env.local`.
-- Secret keys (`SUPABASE_SERVICE_ROLE_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`) have no `NEXT_PUBLIC_` prefix, so Next.js does not expose them to browser code.
- 
-Not yet verified (document only after review):
- 
-- Server-side input validation
-- Supabase Row Level Security
-- User-specific project access
-- Error handling
- 
-Client messages are sent to third-party AI providers for analysis. Avoid pasting confidential information you are not permitted to share.
- 
-## Limitations
- 
-- AI-generated briefs can be wrong or incomplete and should be reviewed by a person.
-- Results depend on the availability and limits of the configured AI provider(s).
-- Automated tests are not set up.
-- Input-size limits, guest data persistence, and supported export formats still need to be documented after code review.
- 
-## Future Scope
- 
-These are ideas, not current features:
- 
-- Additional export formats (for example DOCX)
-- Multiple project templates
-- Improved requirement classification and contradiction detection
-- Client approval workflow
-- Multi-language support
-- Collaboration on projects
-- Integrations with communication platforms
-- Automated test suite
- 
-## Contributing
- 
+2. Configure the required environment variables in the Vercel project settings.
+3. Connect the required Supabase project.
+4. Deploy the application.
+5. Test the deployed application and its backend API operations.
+
+The production URL should be tested after deployment to ensure that the frontend, AI provider integration and database operations work as expected.
+
+---
+
+## 18. Security and Privacy
+
+BriefReady uses environment variables to manage API credentials and external service configuration.
+
+Security practices include:
+
+- Keeping AI provider keys outside frontend code.
+- Excluding local environment files from the public repository.
+- Using server-side API routes for AI operations.
+- Using Supabase for database services.
+- Defining Row Level Security policies in the database schema.
+
+Client messages may be sent to third-party AI providers for processing. Users should avoid submitting confidential information that they are not authorised to share.
+
+Security configurations, database access policies and deployed permissions should be tested before production use.
+
+---
+
+## 19. Limitations
+
+The current project has the following limitations:
+
+- AI-generated results may contain incorrect interpretations and require human review.
+- Results depend on external AI provider availability and usage limits.
+- Clarification questions must be shared with clients manually.
+- Advanced features such as scope checking and evidence traceability require further development.
+- The project does not currently provide automatic client communication through email or WhatsApp.
+- Automated testing coverage requires further development.
+
+---
+
+## 20. Future Scope
+
+Potential future enhancements include:
+
+- Evidence Traceability for extracted requirements.
+- Smart Clarification Prioritisation.
+- Scope Boundary Checker.
+- Comparison and clarity ranking of multiple client requests.
+- Multiple project templates.
+- Client approval and feedback workflows.
+- Freelancer profiles and work portfolios.
+- Freelancer discovery and leaderboard functionality.
+- Collaboration between freelancers and clients.
+- Integration with communication platforms.
+- Expanded export formats and multi-language support.
+
+These are future development possibilities and should not be interpreted as currently available functionality.
+
+---
+
+## 21. Contributing
+
+Contributions and suggestions are welcome.
+
 1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Make your changes.
-4. Run `npm run lint` and `npm run build`, and test the affected flows manually.
-5. Commit and push your branch.
-6. Open a pull request describing your changes.
- 
-## License
- 
-No license file is currently provided. Please contact the repository owner for permission before reusing this project.
- 
-## Acknowledgements and Team
- 
-- Repository owner: [RahulSharma-07](https://github.com/RahulSharma-07)
- 
-Additional acknowledgements and team members can be added here.
- 
+2. Create a feature branch.
+3. Implement your changes.
+4. Run linting and build checks.
+5. Test the affected functionality.
+6. Submit a pull request describing your changes.
+
+Example:
+
+```bash
+git checkout -b feature/your-feature
+npm run lint
+npm run build
+```
+
+---
+
+## 22. License
+
+No license file is currently provided in the repository. Please contact the repository owner for permission before reusing or distributing the project.
+
+---
+
+## 23. Acknowledgements and Team
+
+BriefReady was developed as a collaborative hackathon project.
+
+**Repository Owner:** [Rahul Sharma](https://github.com/RahulSharma-07)
+
+**GitHub Repository:** https://github.com/RahulSharma-07/BrifeReady
+
+We would like to acknowledge the organisers, mentors and everyone who contributed feedback and support during the development process.
+
+---
+
+**BriefReady — Stop Guessing. Start Building with Clarity.**
