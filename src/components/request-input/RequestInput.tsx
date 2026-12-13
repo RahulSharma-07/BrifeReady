@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Sparkles, AlertCircle, ExternalLink } from 'lucide-react';
 
 const SAMPLES = [
@@ -14,10 +14,15 @@ interface Props {
   isAnalyzing: boolean;
   error: string | null;
   setupRequired?: boolean;
+  initialText?: string;
 }
 
-export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired }: Props) {
-  const [text, setText] = useState('');
+export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired, initialText }: Props) {
+  const [text, setText] = useState(initialText || '');
+
+  useEffect(() => {
+    if (initialText) setText(initialText);
+  }, [initialText]);
   const over = text.length > 5000;
   const canSubmit = text.trim().length >= 10 && !over && !isAnalyzing;
 

@@ -31,7 +31,7 @@ const FEATURES = [
   { icon: AlignLeft,     title: 'Structures a brief',      desc: 'Turns scattered messages into a clean project spec.' },
 ];
 
-export default function MainDashboard() {
+export default function MainDashboard({ initialText }: { initialText?: string }) {
   const { user } = useAuth();
   const {
     status, originalRequest, analysis, projectBrief, checklist, questions,
@@ -125,7 +125,7 @@ export default function MainDashboard() {
       </div>
 
       {/* ── Input ───────────────────────────────────────── */}
-      <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} />
+      <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} initialText={initialText} />
 
       {/* ── Setup notice ────────────────────────────────── */}
       {setupRequired && (
