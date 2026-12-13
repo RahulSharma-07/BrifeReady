@@ -8,11 +8,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  default:     { background: '#27187E', color: '#F7F7FF', border: 'none' },
-  outline:     { background: '#F7F7FF', color: '#27187E', border: '1px solid rgba(39,24,126,0.14)' },
-  ghost:       { background: 'transparent', color: '#27187E', border: 'none' },
-  destructive: { background: '#27187E', color: '#F7F7FF', border: 'none' },
-  secondary:   { background: 'rgba(39,24,126,0.06)', color: '#27187E', border: '1px solid rgba(39,24,126,0.14)' },
+  default:     { background: '#27187E', color: 'white', border: 'none' },
+  outline:     { background: 'white', color: '#374151', border: '1px solid #E2E8E0' },
+  ghost:       { background: 'transparent', color: '#6B7280', border: 'none' },
+  destructive: { background: '#DC2626', color: 'white', border: 'none' },
+  secondary:   { background: '#F3F4F6', color: '#374151', border: '1px solid #E2E8E0' },
   link:        { background: 'transparent', color: '#27187E', border: 'none', padding: 0, textDecoration: 'underline' },
 };
 

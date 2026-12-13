@@ -6,14 +6,14 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantStyles: Record<string, React.CSSProperties> = {
   default:   { background: 'rgba(39,24,126,0.12)', color: '#27187E' },
-  confirmed: { background: 'rgba(39,24,126,0.08)', color: '#27187E' },
-  unclear:   { background: 'rgba(39,24,126,0.08)', color: '#27187E' },
-  missing:   { background: 'rgba(39,24,126,0.08)', color: '#27187E' },
-  high:      { background: 'rgba(39,24,126,0.12)', color: '#27187E' },
-  medium:    { background: 'rgba(39,24,126,0.1)', color: '#27187E' },
-  low:       { background: 'rgba(39,24,126,0.08)', color: '#27187E' },
-  outline:   { background: 'transparent', color: '#27187E', border: '1px solid rgba(39,24,126,0.14)' },
-  vague:     { background: 'rgba(39,24,126,0.08)', color: '#27187E' },
+  confirmed: { background: '#ECFDF5', color: '#27187E' },
+  unclear:   { background: '#FEF3C7', color: '#D97706' },
+  missing:   { background: '#FEF2F2', color: '#DC2626' },
+  high:      { background: '#FEF2F2', color: '#DC2626' },
+  medium:    { background: '#FEF3C7', color: '#D97706' },
+  low:       { background: '#EFF6FF', color: '#2563EB' },
+  outline:   { background: 'transparent', color: '#6B7280', border: '1px solid #E2E8E0' },
+  vague:     { background: '#F5F3FF', color: '#7C3AED' },
 };
 
 function Badge({ className, variant = 'default', style, ...props }: BadgeProps) {

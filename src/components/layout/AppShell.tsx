@@ -34,8 +34,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           flexDirection: 'column',
           position: 'fixed', left: 0, top: 0,
           width: 220, height: '100vh',
-          background: 'rgba(247, 247, 255, 0.84)',
-          borderRight: '1px solid rgba(39,24,126,0.08)',
+          background: 'rgba(38, 40, 43, 0.48)',
+          borderRight: '1px solid rgba(255,255,255,0.08)',
           zIndex: 30,
           overflowY: 'auto',
         }}
@@ -52,14 +52,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         style={{
           display: 'none',
           position: 'sticky', top: 0, zIndex: 20,
-          height: 52, background: 'rgba(247, 247, 255, 0.84)',
-          borderBottom: '1px solid rgba(39,24,126,0.08)',
+          height: 52, background: 'rgba(38, 40, 43, 0.48)',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
           alignItems: 'center', gap: 10, padding: '0 14px',
         }}
       >
         <button
           onClick={() => setOpen(true)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(39,24,126,0.75)', padding: 6, display: 'flex', alignItems: 'center', borderRadius: 6 }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.75)', padding: 6, display: 'flex', alignItems: 'center', borderRadius: 6 }}
           aria-label="Open menu"
         >
           <Menu size={20} />
