@@ -1,8 +1,12 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { callAI } from '@/lib/ai/provider';
 import { QUESTIONS_SYSTEM_PROMPT, QUESTIONS_USER_PROMPT } from '@/lib/ai/prompts';
 import { GenerateQuestionsRequestSchema } from '@/lib/validation/schemas';
 import { z } from 'zod';
+import { getAuthenticatedUser } from '@/lib/supabase/auth';
+import { isSupabaseConfigured } from '@/lib/supabase/server';
+import { readJsonBody } from '@/lib/security/request';
+import { aiRateLimit } from '@/lib/security/rateLimit';
 
 const QuestionsArraySchema = z.array(
   z.object({
@@ -16,12 +20,44 @@ const QuestionsArraySchema = z.array(
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+        if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        { error: 'Database not configured.' },
+        { status: 503 }
+      );
+    }
+
+    const auth = await getAuthenticatedUser();
+
+    if (!auth) {
+      return NextResponse.json(
+        { error: 'Unauthorized. Please log in.' },
+        { status: 401 }
+      );
+    }
+    const { success } = await aiRateLimit.limit(auth.user.id);
+
+if (!success) {
+  return NextResponse.json(
+    { error: 'Too many requests. Please try again in a minute.' },
+    { status: 429 }
+  );
+}
+    const result = await readJsonBody(request);
+
+if (!result.success) {
+  return NextResponse.json(
+    { error: result.error },
+    { status: result.status }
+  );
+}
+
+const body = result.data;
     const parsed = GenerateQuestionsRequestSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message ?? 'Invalid request' },
+        { error: parsed.error.issues[0]?.message ?? 'Invalid request' },
         { status: 400 }
       );
     }
