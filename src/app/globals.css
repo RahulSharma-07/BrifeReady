@@ -479,7 +479,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .auth-page {
-  color-scheme: light;
+  color-scheme: dark;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -505,7 +505,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 #app-sidebar-desktop img,
 #app-mobile-topbar img,
 .app-sidebar-mobile img,
-.auth-page img { filter: none; }
+.auth-page img { filter: grayscale(1) brightness(1.15); }
 .auth-panel {
   background: rgba(247, 247, 255, 0.76) !important;
   border: 1px solid var(--line) !important;
