@@ -1,17 +1,53 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { callAI, getActiveProvider } from '@/lib/ai/provider';
 import { ANALYSIS_SYSTEM_PROMPT, ANALYSIS_USER_PROMPT } from '@/lib/ai/prompts';
 import { AnalysisResultSchema, AnalyzeRequestSchema } from '@/lib/validation/schemas';
 import { verifySourcePhrase } from '@/lib/utils';
+import { getAuthenticatedUser } from '@/lib/supabase/auth';
+import { isSupabaseConfigured } from '@/lib/supabase/server';
+import { readJsonBody } from '@/lib/security/request';
+import { aiRateLimit } from '@/lib/security/rateLimit';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+        if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        { error: 'Database not configured.' },
+        { status: 503 }
+      );
+    }
+
+    const auth = await getAuthenticatedUser();
+
+    if (!auth) {
+      return NextResponse.json(
+        { error: 'Unauthorized. Please log in.' },
+        { status: 401 }
+      );
+    }
+    const { success } = await aiRateLimit.limit(auth.user.id);
+
+if (!success) {
+  return NextResponse.json(
+    { error: 'Too many requests. Please try again in a minute.' },
+    { status: 429 }
+  );
+}
+    const result = await readJsonBody(request);
+
+if (!result.success) {
+  return NextResponse.json(
+    { error: result.error },
+    { status: result.status }
+  );
+}
+
+const body = result.data;
     const parsed = AnalyzeRequestSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message ?? 'Invalid request' },
+        { error: parsed.error.issues[0]?.message ?? 'Invalid request' },
         { status: 400 }
       );
     }
@@ -51,7 +87,7 @@ export async function POST(request: NextRequest) {
 
     const validated = AnalysisResultSchema.safeParse(parsedJson);
     if (!validated.success) {
-      console.error('[analyze] Zod validation errors:', JSON.stringify(validated.error.errors, null, 2));
+      console.error('[analyze] Zod validation errors:', JSON.stringify(validated.error.issues, null, 2));
 
       // Attempt a soft repair: fill in defaults for optional/missing arrays
       const raw = parsedJson as Record<string, unknown>;
@@ -68,7 +104,7 @@ export async function POST(request: NextRequest) {
 
       const revalidated = AnalysisResultSchema.safeParse(repaired);
       if (!revalidated.success) {
-        console.error('[analyze] Repair also failed:', JSON.stringify(revalidated.error.errors, null, 2));
+        console.error('[analyze] Repair also failed:', JSON.stringify(revalidated.error.issues, null, 2));
         return NextResponse.json(
           { error: 'AI response did not match the expected structure. Please try again.' },
           { status: 500 }
