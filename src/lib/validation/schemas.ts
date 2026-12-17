@@ -1,4 +1,5 @@
 ﻿import { z } from 'zod';
+import { z } from 'zod';
 
 export const ConfirmedRequirementSchema = z.object({
   id: z.string(),
@@ -97,4 +98,52 @@ export const GenerateQuestionsRequestSchema = z.object({
   missing: z.array(MissingInformationSchema),
   vague_terms: z.array(VagueTermSchema),
   original_request: z.string().min(1),
+});
+
+// ── Scope Boundary Checker schemas ──────────────────────────
+export const ScopeRiskSchema = z.object({
+  id: z.string(),
+  phrase: z.string().min(1),
+  sourceQuote: z.string().min(1),
+  category: z.enum([
+    'undefined_timeline',
+    'unlimited_revisions',
+    'open_ended_requirement',
+    'scope_expansion',
+    'hidden_deliverable_trigger',
+    'unclear_responsibility',
+  ]),
+  severity: z.enum(['high', 'medium', 'low']),
+  explanation: z.string().min(1),
+  recommendedBoundary: z.string().min(1),
+  clientQuestion: z.string().min(1),
+});
+
+export const HiddenDeliverableSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1),
+  reason: z.string().min(1),
+  status: z.literal('to_be_confirmed'),
+  relatedPhrase: z.string().optional(),
+});
+
+export const ScopeCheckResultSchema = z.object({
+  risks: z.array(ScopeRiskSchema),
+  hiddenDeliverables: z.array(HiddenDeliverableSchema),
+  summary: z.object({
+    totalRisks: z.number(),
+    high: z.number(),
+    medium: z.number(),
+    low: z.number(),
+    potentialAdditionalDeliverables: z.number(),
+  }),
+  overallAssessment: z.string(),
+});
+
+export const ScopeCheckRequestSchema = z.object({
+  original_request: z.string().min(10).max(5000),
+  confirmed: z.array(z.any()).optional(),
+  unclear: z.array(z.any()).optional(),
+  vague_terms: z.array(z.any()).optional(),
+  deliverables: z.array(z.any()).optional(),
 });
