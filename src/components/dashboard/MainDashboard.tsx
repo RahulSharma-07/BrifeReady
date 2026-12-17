@@ -1,7 +1,7 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft } from 'lucide-react';
+import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft, Check, ClipboardPenLine, ScanSearch, ListChecks, Download } from 'lucide-react';
 import RequestInput from '@/components/request-input/RequestInput';
 import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
@@ -31,6 +31,14 @@ const FEATURES = [
   { icon: AlignLeft,     title: 'Structures a brief',      desc: 'Turns scattered messages into a clean project spec.' },
 ];
 
+const WORKFLOW = [
+  { title: 'Enter Client Request', icon: ClipboardPenLine },
+  { title: 'Analyze Requirements', icon: ScanSearch },
+  { title: 'Review Confirmed, Unclear and Missing Requirements', icon: ListChecks },
+  { title: 'Generate Project Brief', icon: FileText },
+  { title: 'Review, Save and Export', icon: Download },
+];
+
 export default function MainDashboard() {
   const { user } = useAuth();
   const {
@@ -46,6 +54,10 @@ export default function MainDashboard() {
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [regenLoading, setRegenLoading] = useState(false);
+  const activeStage = status === 'idle' ? 0
+    : status === 'analyzing' || status === 'error' ? 1
+      : generatingBrief || briefError ? 3
+        : projectBrief ? 4 : 2;
 
   const handleGenerateBrief = async () => {
     setGeneratingBrief(true); setBriefError(null);
@@ -95,37 +107,83 @@ export default function MainDashboard() {
   };
 
   return (
-    <div className="page-pad" style={{ maxWidth: 760, margin: '0 auto' }}>
+    <div className="page-pad dashboard-page">
 
       {/* ── Header ──────────────────────────────────────── */}
-      <div style={{ marginBottom: 20, position: 'relative' }}>
-        <div style={{ marginBottom: 10 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '4px 10px', borderRadius: 20, background: 'rgba(39,24,126,0.08)', border: '1px solid rgba(39,24,126,0.18)', fontSize: 10, fontWeight: 600, color: '#27187E', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            <Sparkles size={9} /> AI Clarification
-          </span>
-        </div>
-        <h1 className="page-title">
-          Paste your client&apos;s message,{' '}
-          <span style={{ color: '#27187E' }}>and let AI do the clarity for you</span>
-        </h1>
-        <p style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.55, maxWidth: 520 }}>
-          Spot what&apos;s unclear, what&apos;s missing, and what needs clarification before you send a quote or kick off work.
-        </p>
-
-        {status === 'done' && (
-          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-            <BtnOutline onClick={handleSave} disabled={saving}>
-              {saving ? <SpinIcon /> : saved ? <CheckIcon /> : <SaveIcon />}
-              {saved ? 'Saved!' : user ? 'Save' : 'Save (Sign in)'}
-            </BtnOutline>
-            <BtnGhost onClick={reset}><RotateIcon /> New Brief</BtnGhost>
-            {saveError && <span style={{ fontSize: 11, color: '#DC2626', alignSelf: 'center' }}>{saveError}</span>}
+      <header className="dashboard-hero">
+        <div className="dashboard-heading">
+          <div style={{ marginBottom: 12 }}>
+            <span className="dashboard-eyebrow">
+              <Sparkles size={12} /> BriefReady workspace
+            </span>
           </div>
-        )}
-      </div>
+          <h1 className="page-title">
+            Turn client requests into <span className="heading-accent">clear project briefs.</span>
+          </h1>
+          <p className="dashboard-intro">
+            Start by pasting the client&apos;s message. Review what&apos;s clear, what needs clarification, and shape it into a brief you can confidently share.
+          </p>
+
+          {status === 'done' && (
+            <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+              <BtnOutline onClick={handleSave} disabled={saving}>
+                {saving ? <SpinIcon /> : saved ? <CheckIcon /> : <SaveIcon />}
+                {saved ? 'Saved!' : user ? 'Save' : 'Save (Sign in)'}
+              </BtnOutline>
+              <BtnGhost onClick={reset}><RotateIcon /> New Brief</BtnGhost>
+              {saveError && <span style={{ fontSize: 11, color: '#DC2626', alignSelf: 'center' }}>{saveError}</span>}
+            </div>
+          )}
+        </div>
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-orb-scene">
+            <span className="hero-orbit hero-orbit-back" />
+            <span className="hero-orbit hero-orbit-front" />
+            <div className="hero-orb">
+              <span className="hero-orb-core" />
+              <span className="hero-orb-glint" />
+            </div>
+            <div className="hero-glass-card hero-signal-card">
+              <span className="hero-card-kicker"><Sparkles size={12} /> Requirement signal</span>
+              <span className="hero-card-title">Clarity, taking shape</span>
+              <span className="hero-signal-bars"><i /><i /><i /><i /><i /><i /><i /></span>
+              <span className="hero-card-caption">From scattered notes to a shared plan</span>
+            </div>
+            <div className="hero-glass-card hero-note-card">
+              <span className="hero-note-icon"><Check size={12} /></span>
+              <span><strong>Scope, in focus</strong><small>Every detail has a place</small></span>
+            </div>
+          </div>
+        </div>
+      </header>
 
       {/* ── Input ───────────────────────────────────────── */}
       <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} />
+
+      <section className="workflow-section" aria-labelledby="workflow-title">
+        <div className="workflow-heading">
+          <div>
+            <p className="workflow-kicker">Your workflow</p>
+            <h2 id="workflow-title">From first message to ready-to-share brief</h2>
+          </div>
+          <p>Each step builds on the client&apos;s original request.</p>
+        </div>
+        <ol className="workflow-steps">
+          {WORKFLOW.map(({ title, icon: Icon }, index) => {
+            const complete = index < activeStage;
+            const current = index === activeStage;
+            return (
+              <li key={title} className={`workflow-step${complete ? ' is-complete' : ''}${current ? ' is-current' : ''}`} aria-current={current ? 'step' : undefined}>
+                <span className="workflow-marker" aria-hidden="true">
+                  {complete ? <Check size={15} strokeWidth={2.5} /> : <Icon size={15} strokeWidth={1.8} />}
+                </span>
+                <span className="workflow-number">0{index + 1}</span>
+                <span className="workflow-label">{title}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
 
       {/* ── Setup notice ────────────────────────────────── */}
       {setupRequired && (
@@ -146,7 +204,7 @@ export default function MainDashboard() {
       {status === 'idle' && (
         <div className="feature-cards fade-up">
           {FEATURES.map(({ icon: Icon, title, desc }) => (
-            <div key={title} style={{ padding: '14px 16px', background: 'white', borderRadius: 10, border: '1px solid #E8EBE6' }}>
+            <div key={title} className="feature-card">
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5 }}>
                 <div style={{ width: 26, height: 26, borderRadius: 7, background: '#ECEAFF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Icon size={13} color="#27187E" />
