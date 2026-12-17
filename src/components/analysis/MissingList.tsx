@@ -16,7 +16,7 @@ export default function MissingList({ items }: { items: MissingInformation[] }) 
             </div>
             <span style={{ fontSize: 10, fontWeight: 600, padding: '2px 8px', borderRadius: 20, background: '#FEF3C7', color: '#D97706', flexShrink: 0 }}>Missing</span>
           </div>
-          <p style={{ fontSize: 11, color: '#D97706', fontStyle: 'italic', marginLeft: 22, marginBottom: 8 }}>Not specified in the request</p>
+          <p style={{ fontSize: 11, color: '#D97706', fontStyle: 'italic', marginLeft: 22, marginBottom: 8 }}>No supporting source evidence was provided.</p>
           <div style={{ marginLeft: 22, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 8, marginBottom: 8 }}>
             <InfoBox label="Why it matters" value={item.why_it_matters} />
             <InfoBox label="Impact" value={item.impact} />

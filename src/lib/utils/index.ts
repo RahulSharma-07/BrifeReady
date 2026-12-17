@@ -14,6 +14,34 @@ export function verifySourcePhrase(originalText: string, sourcePhrase: string): 
   return originalText.toLowerCase().includes(sourcePhrase.toLowerCase());
 }
 
+export function getExactSourcePhrase(
+  originalText: string | null | undefined,
+  sourcePhrase: string | null | undefined
+): string | null {
+  if (!originalText || !sourcePhrase || sourcePhrase.trim() === '') return null;
+
+  const isWordCharacter = (character: string | undefined) =>
+    character !== undefined && /[\p{L}\p{N}\p{M}_]/u.test(character);
+  const firstCharacter = sourcePhrase.match(/^[\s\S]/u)?.[0];
+  const lastCharacter = sourcePhrase.match(/[\s\S]$/u)?.[0];
+  let index = originalText.indexOf(sourcePhrase);
+
+  while (index !== -1) {
+    const previousCharacter = originalText.slice(0, index).match(/[\s\S]$/u)?.[0];
+    const nextCharacter = originalText.slice(index + sourcePhrase.length).match(/^[\s\S]/u)?.[0];
+    const startsMidWord = isWordCharacter(previousCharacter) && isWordCharacter(firstCharacter);
+    const endsMidWord = isWordCharacter(lastCharacter) && isWordCharacter(nextCharacter);
+
+    if (!startsMidWord && !endsMidWord) {
+      return originalText.slice(index, index + sourcePhrase.length);
+    }
+
+    index = originalText.indexOf(sourcePhrase, index + 1);
+  }
+
+  return null;
+}
+
 /**
  * Find the character offset of a source phrase in the original text.
  */
