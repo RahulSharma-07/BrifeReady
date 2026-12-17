@@ -41,9 +41,3 @@ export interface ScopeCheckResult {
   summary: ScopeCheckSummary;
   overallAssessment: string;
 }
-
-export interface ScopeCheckResponse {
-  success: boolean;
-  data?: ScopeCheckResult;
-  error?: string;
-}

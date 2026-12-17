@@ -1,5 +1,4 @@
 ﻿import { z } from 'zod';
-import { z } from 'zod';
 
 export const ConfirmedRequirementSchema = z.object({
   id: z.string(),
@@ -31,7 +30,6 @@ export const VagueTermSchema = z.object({
   term: z.string().min(1),
   source_phrase: z.string().min(1),
   reason: z.string().min(1),
-  // accept either field name the AI might return
   suggested_clarification: z.string().optional(),
   clarification: z.string().optional(),
   suggestion: z.string().optional(),
@@ -100,7 +98,7 @@ export const GenerateQuestionsRequestSchema = z.object({
   original_request: z.string().min(1),
 });
 
-// ── Scope Boundary Checker schemas ──────────────────────────
+// ── Scope Boundary Checker ──────────────────────────────────────────────────
 export const ScopeRiskSchema = z.object({
   id: z.string(),
   phrase: z.string().min(1),

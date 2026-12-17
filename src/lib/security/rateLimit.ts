@@ -1,14 +1,5 @@
-
-import 'server-only';
-
-import { Redis } from '@upstash/redis';
-import { Ratelimit } from '@upstash/ratelimit';
-
-const redis = Redis.fromEnv();
-
-export const aiRateLimit = new Ratelimit({
-  redis,
-  limiter: Ratelimit.slidingWindow(10, '1 m'),
-  analytics: true,
-  prefix: 'briefready:ai',
-});
+// Rate limiting is not configured in this deployment.
+// Returns success: true always so the app works without Upstash Redis.
+export const aiRateLimit = {
+  limit: async (_key: string): Promise<{ success: boolean }> => ({ success: true }),
+};

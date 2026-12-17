@@ -153,10 +153,10 @@ export default function ProjectDetailPage() {
             />
             <div className="analysis-tabs rounded-xl border border-[#E8EBE6] bg-white p-3">
               {activeTab === 'confirmed' && (
-                <ConfirmedList items={project.analysis_result.confirmed} originalRequest={project.original_request} />
+                <ConfirmedList items={project.analysis_result.confirmed} />
               )}
               {activeTab === 'unclear' && (
-                <UnclearList items={project.analysis_result.unclear} originalRequest={project.original_request} />
+                <UnclearList items={project.analysis_result.unclear} />
               )}
               {activeTab === 'missing' && (
                 <MissingList items={project.analysis_result.missing} />

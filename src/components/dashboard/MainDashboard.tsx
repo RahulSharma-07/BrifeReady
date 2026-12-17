@@ -12,6 +12,7 @@ import ContradictionsList from '@/components/analysis/ContradictionsList';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
 import ClientQuestions from '@/components/client-questions/ClientQuestions';
+import ScopeBoundaryChecker from '@/components/scope/ScopeBoundaryChecker';
 import { useAnalysis } from '@/hooks/useAnalysis';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -185,8 +186,8 @@ export default function MainDashboard({ initialText }: { initialText?: string })
               ))}
             </div>
             <div style={{ padding: 14 }}>
-              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} originalRequest={originalRequest} />}
-              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} originalRequest={originalRequest} />}
+              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} />}
+              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} />}
               {activeTab === 'missing'        && <MissingList items={analysis.missing} />}
               {activeTab === 'vague'          && <VagueTermsList items={analysis.vague_terms} />}
               {activeTab === 'contradictions' && <ContradictionsList items={analysis.contradictions} />}
@@ -226,6 +227,9 @@ export default function MainDashboard({ initialText }: { initialText?: string })
               onRegenerate={async () => { setRegenLoading(true); await regenerateQuestions(); setRegenLoading(false); }}
               isRegenerating={regenLoading} />
           )}
+
+          {/* Scope Boundary Checker */}
+          <ScopeBoundaryChecker originalRequest={originalRequest} analysis={analysis} />
 
           {/* Guest save nudge */}
           {!user && (
