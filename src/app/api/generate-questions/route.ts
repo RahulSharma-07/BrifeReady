@@ -92,7 +92,17 @@ const body = result.data;
       );
     }
 
-    return NextResponse.json({ success: true, data: validated.data });
+    const priorityOrder: Record<'high' | 'medium' | 'low', number> = {
+  high: 0,
+  medium: 1,
+  low: 2,
+};
+
+const sortedQuestions = [...validated.data].sort(
+  (a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]
+);
+
+return NextResponse.json({ success: true, data: sortedQuestions });
   } catch (err) {
     console.error('[generate-questions] Error:', err);
     return NextResponse.json(
