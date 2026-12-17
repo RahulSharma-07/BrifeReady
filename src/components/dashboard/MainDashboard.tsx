@@ -185,8 +185,8 @@ export default function MainDashboard() {
               ))}
             </div>
             <div style={{ padding: 14 }}>
-              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} />}
-              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} />}
+              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} originalRequest={originalRequest} />}
+              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} originalRequest={originalRequest} />}
               {activeTab === 'missing'        && <MissingList items={analysis.missing} />}
               {activeTab === 'vague'          && <VagueTermsList items={analysis.vague_terms} />}
               {activeTab === 'contradictions' && <ContradictionsList items={analysis.contradictions} />}

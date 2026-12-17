@@ -9,6 +9,9 @@ import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
 import ClientQuestions from '@/components/client-questions/ClientQuestions';
 import SummaryCards from '@/components/analysis/SummaryCards';
+import ConfirmedList from '@/components/analysis/ConfirmedList';
+import UnclearList from '@/components/analysis/UnclearList';
+import MissingList from '@/components/analysis/MissingList';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import type { Project } from '@/types/project';
@@ -148,6 +151,17 @@ export default function ProjectDetailPage() {
               activeTab={activeTab}
               onTabChange={(tab) => setActiveTab(tab as typeof activeTab)}
             />
+            <div className="analysis-tabs rounded-xl border border-[#E8EBE6] bg-white p-3">
+              {activeTab === 'confirmed' && (
+                <ConfirmedList items={project.analysis_result.confirmed} originalRequest={project.original_request} />
+              )}
+              {activeTab === 'unclear' && (
+                <UnclearList items={project.analysis_result.unclear} originalRequest={project.original_request} />
+              )}
+              {activeTab === 'missing' && (
+                <MissingList items={project.analysis_result.missing} />
+              )}
+            </div>
           </>
         )}
 

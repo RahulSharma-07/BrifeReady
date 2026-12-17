@@ -2,8 +2,9 @@
 
 import { CheckCircle2 } from 'lucide-react';
 import type { ConfirmedRequirement } from '@/types/analysis';
+import { getExactSourcePhrase } from '@/lib/utils';
 
-export default function ConfirmedList({ items }: { items: ConfirmedRequirement[] }) {
+export default function ConfirmedList({ items, originalRequest }: { items: ConfirmedRequirement[]; originalRequest: string }) {
   if (!items.length) return <Empty msg="No confirmed requirements found." />;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -20,16 +21,22 @@ export default function ConfirmedList({ items }: { items: ConfirmedRequirement[]
             </div>
           </div>
           <p style={{ fontSize: 12, color: '#374151', marginLeft: 22, lineHeight: 1.5, marginBottom: 8 }}>{item.description}</p>
-          {item.source_phrase && (
-            <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: item.source_verified !== false ? '#ECFDF5' : '#FFFBEB', border: `1px solid ${item.source_verified !== false ? '#6EE7B7' : '#FCD34D'}` }}>
-              <span style={{ fontSize: 10, fontWeight: 600, color: item.source_verified !== false ? '#27187E' : '#D97706', display: 'block', marginBottom: 2 }}>
-                {item.source_verified !== false ? 'Source evidence' : 'Approximate match'}
-              </span>
-              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
-            </div>
-          )}
+          <EvidencePhrase phrase={getExactSourcePhrase(originalRequest, item.source_phrase)} />
         </div>
       ))}
+    </div>
+  );
+}
+
+function EvidencePhrase({ phrase }: { phrase: string | null }) {
+  return (
+    <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: phrase ? '#ECFDF5' : '#FFFBEB', border: `1px solid ${phrase ? '#6EE7B7' : '#FCD34D'}` }}>
+      <span style={{ fontSize: 10, fontWeight: 600, color: phrase ? '#27187E' : '#D97706', display: 'block', marginBottom: 2 }}>
+        {phrase ? 'Source evidence' : 'Source evidence unavailable'}
+      </span>
+      <span style={{ fontSize: 12, color: '#374151', fontStyle: phrase ? 'italic' : 'normal' }}>
+        {phrase ? `"${phrase}"` : 'No verified source evidence available'}
+      </span>
     </div>
   );
 }
