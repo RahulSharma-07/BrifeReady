@@ -24,19 +24,37 @@ export function getExactSourcePhrase(
     character !== undefined && /[\p{L}\p{N}\p{M}_]/u.test(character);
   const firstCharacter = sourcePhrase.match(/^[\s\S]/u)?.[0];
   const lastCharacter = sourcePhrase.match(/[\s\S]$/u)?.[0];
-  let index = originalText.indexOf(sourcePhrase);
+  const loweredOriginal = originalText.toLowerCase();
+  const loweredPhrase = sourcePhrase.toLowerCase();
+  // Lowercasing can expand a code point, so map folded offsets to original spans.
+  const originalOffsets: Array<{ start: number; end: number }> = [];
+  let originalOffset = 0;
+
+  for (const character of originalText) {
+    const originalEnd = originalOffset + character.length;
+    for (let index = 0; index < character.toLowerCase().length; index += 1) {
+      originalOffsets.push({ start: originalOffset, end: originalEnd });
+    }
+    originalOffset = originalEnd;
+  }
+
+  let index = loweredOriginal.indexOf(loweredPhrase);
 
   while (index !== -1) {
-    const previousCharacter = originalText.slice(0, index).match(/[\s\S]$/u)?.[0];
-    const nextCharacter = originalText.slice(index + sourcePhrase.length).match(/^[\s\S]/u)?.[0];
+    const originalStart = originalOffsets[index]?.start;
+    const originalEnd = originalOffsets[index + loweredPhrase.length - 1]?.end;
+    if (originalStart === undefined || originalEnd === undefined) return null;
+
+    const previousCharacter = originalText.slice(0, originalStart).match(/[\s\S]$/u)?.[0];
+    const nextCharacter = originalText.slice(originalEnd).match(/^[\s\S]/u)?.[0];
     const startsMidWord = isWordCharacter(previousCharacter) && isWordCharacter(firstCharacter);
     const endsMidWord = isWordCharacter(lastCharacter) && isWordCharacter(nextCharacter);
 
     if (!startsMidWord && !endsMidWord) {
-      return originalText.slice(index, index + sourcePhrase.length);
+      return originalText.slice(originalStart, originalEnd);
     }
 
-    index = originalText.indexOf(sourcePhrase, index + 1);
+    index = loweredOriginal.indexOf(loweredPhrase, index + 1);
   }
 
   return null;

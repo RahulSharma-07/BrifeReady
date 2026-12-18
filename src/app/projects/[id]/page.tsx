@@ -117,13 +117,11 @@ export default function ProjectDetailPage() {
       <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
         {/* Header */}
         <div className="flex items-center gap-3">
-          <Link href="/projects">
-            <button className="text-gray-400 hover:text-white transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-            </button>
+          <Link href="/projects" aria-label="Back to My Briefs" className="text-gray-600 hover:text-violet-700 transition-colors">
+            <ArrowLeft className="w-5 h-5" />
           </Link>
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold text-white truncate">{project.project_title}</h1>
+            <h1 className="text-xl font-bold text-gray-900 truncate">{project.project_title}</h1>
             <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{project.original_request}</p>
           </div>
           {saving && (
