@@ -13,7 +13,7 @@ export default function VagueTermsList({ items }: { items: VagueTerm[] }) {
             <div style={{ width: 26, height: 26, borderRadius: 7, background: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Eye size={13} color="#9333EA" />
             </div>
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>"{item.term}"</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#1A2332' }}>&quot;{item.term}&quot;</span>
             <span style={{ fontSize: 10, background: '#E9D5FF', color: '#7C3AED', padding: '2px 8px', borderRadius: 20, fontWeight: 600 }}>vague</span>
           </div>
           <div style={{ marginLeft: 34, display: 'flex', flexDirection: 'column', gap: 6 }}>

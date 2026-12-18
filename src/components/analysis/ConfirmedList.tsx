@@ -25,7 +25,7 @@ export default function ConfirmedList({ items }: { items: ConfirmedRequirement[]
               <span style={{ fontSize: 10, fontWeight: 600, color: item.source_verified !== false ? '#27187E' : '#D97706', display: 'block', marginBottom: 2 }}>
                 {item.source_verified !== false ? 'Source evidence' : 'Approximate match'}
               </span>
-              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
+              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>&quot;{item.source_phrase}&quot;</span>
             </div>
           )}
         </div>

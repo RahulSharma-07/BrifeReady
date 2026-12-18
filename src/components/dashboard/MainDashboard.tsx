@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft, Check, ClipboardPenLine, ScanSearch, ListChecks, Download } from 'lucide-react';
 import RequestInput from '@/components/request-input/RequestInput';
 import SummaryCards from '@/components/analysis/SummaryCards';
@@ -32,9 +33,6 @@ const FEATURES = [
   { icon: AlignLeft,     title: 'Structures a brief',      desc: 'Turns scattered messages into a clean project spec.' },
 ];
 
-<<<<<<< HEAD
-export default function MainDashboard({ initialText }: { initialText?: string }) {
-=======
 const WORKFLOW = [
   { title: 'Enter Client Request', icon: ClipboardPenLine },
   { title: 'Analyze Requirements', icon: ScanSearch },
@@ -43,8 +41,8 @@ const WORKFLOW = [
   { title: 'Review, Save and Export', icon: Download },
 ];
 
-export default function MainDashboard() {
->>>>>>> 5bfdd22977a9d8b06d44cf7d034cf698cddb9216
+export default function MainDashboard({ initialText }: { initialText?: string }) {
+  const router = useRouter();
   const { user } = useAuth();
   const {
     status, originalRequest, analysis, projectBrief, checklist, questions,
@@ -73,7 +71,7 @@ export default function MainDashboard() {
 
   const handleSave = async () => {
     if (!analysis) return;
-    if (!user) { window.location.href = '/signup'; return; }
+    if (!user) { router.push('/signup'); return; }
     setSaving(true); setSaveError(null);
     try {
       const res = await fetch('/api/projects', {

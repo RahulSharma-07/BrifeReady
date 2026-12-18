@@ -26,7 +26,7 @@ export default function MissingList({ items }: { items: MissingInformation[] }) 
               <span style={{ fontSize: 11, color: '#7C3AED', flexShrink: 0 }}>💬</span>
               <div>
                 <span style={{ fontSize: 10, fontWeight: 600, color: '#7C3AED', display: 'block', marginBottom: 2 }}>Suggested question</span>
-                <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.suggested_question}"</span>
+                <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>&quot;{item.suggested_question}&quot;</span>
               </div>
             </div>
           )}

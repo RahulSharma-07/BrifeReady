@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message ?? 'Invalid request' },
+        { error: parsed.error.issues[0]?.message ?? 'Invalid request' },
         { status: 400 }
       );
     }
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     const validated = ScopeCheckResultSchema.safeParse(parsedJson);
     if (!validated.success) {
-      console.error('[scope-check] Validation failed:', validated.error.errors);
+      console.error('[scope-check] Validation failed:', validated.error.issues);
       // Soft repair
       const repaired = {
         risks: Array.isArray(raw?.risks) ? raw.risks : [],
