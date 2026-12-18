@@ -28,6 +28,7 @@ function Badge({ className, variant = 'default', style, ...props }: BadgeProps) 
         ...variantStyles[variant],
         ...style,
       }}
+      className={className}
       {...props}
     />
   );

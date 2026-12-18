@@ -1,8 +1,7 @@
 ﻿'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { FileText, Plus, Trash2, Calendar, Loader2, LogIn } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,26 +11,45 @@ interface ProjectSummary { id: string; project_title: string; original_request: 
 
 export default function ProjectsPage() {
   const { user, loading: authLoading } = useAuth();
-  const router = useRouter();
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchProjects = useCallback(async () => {
+    const res = await fetch('/api/projects');
+    if (!res.ok) throw new Error('Could not load your saved briefs.');
+    const j = await res.json();
+    return (j.data ?? []) as ProjectSummary[];
+  }, []);
+  const isLoading = authLoading || (Boolean(user) && loading);
 
   useEffect(() => {
-    if (!authLoading && user) fetchProjects();
-    else if (!authLoading) setLoading(false);
-  }, [user, authLoading]);
-
-  const fetchProjects = async () => {
-    try { const res = await fetch('/api/projects'); if (res.ok) { const j = await res.json(); setProjects(j.data ?? []); } }
-    catch { /* silent */ } finally { setLoading(false); }
-  };
+    if (user && !authLoading) {
+      void fetchProjects()
+        .then((data) => {
+          setProjects(data);
+          setError(null);
+        })
+        .catch((err: unknown) => {
+          setError(err instanceof Error ? err.message : 'Could not load your saved briefs.');
+        })
+        .finally(() => setLoading(false));
+    }
+  }, [user, authLoading, fetchProjects]);
 
   const del = async (id: string) => {
     if (!confirm('Delete this project?')) return;
     setDeleting(id);
-    try { await fetch(`/api/projects/${id}`, { method: 'DELETE' }); setProjects((p) => p.filter((x) => x.id !== id)); }
-    catch { /* silent */ } finally { setDeleting(null); }
+    try {
+      const res = await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Could not delete this brief.');
+      setProjects((p) => p.filter((x) => x.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not delete this brief.');
+    } finally {
+      setDeleting(null);
+    }
   };
 
   return (
@@ -47,7 +65,7 @@ export default function ProjectsPage() {
           </Link>
         </div>
 
-        {authLoading || loading ? (
+        {isLoading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '64px 0' }}><Loader2 size={22} color="#27187E" style={{ animation: "spinner 0.75s linear infinite", flexShrink: 0 }} /></div>
         ) : !user ? (
           <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
@@ -59,6 +77,8 @@ export default function ProjectsPage() {
               <Link href="/signup" style={{ padding: '8px 18px', borderRadius: 8, background: '#27187E', fontSize: 13, fontWeight: 600, color: 'white', textDecoration: 'none' }}>Sign Up Free</Link>
             </div>
           </div>
+        ) : error ? (
+          <p role="alert" style={{ color: '#B91C1C', fontSize: 13 }}>{error}</p>
         ) : projects.length === 0 ? (
           <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E2E8E0', padding: '48px 32px', textAlign: 'center' }}>
             <FileText size={36} color="#E2E8E0" style={{ margin: '0 auto 12px' }} />

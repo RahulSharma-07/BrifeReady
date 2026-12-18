@@ -1,7 +1,8 @@
 # BriefReady — Deployment Guide
 
-## ✅ Build Status
-Production build: **PASSING** (zero errors, zero warnings)
+## Production Build
+
+The production build is verified with Next.js 16.5.1. Run `npm run build` before deploying.
 
 ---
 
