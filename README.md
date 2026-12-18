@@ -170,11 +170,11 @@ The following technologies and libraries are included in the project configurati
 
 | Category | Technology | Purpose |
 |---|---|---|
-| Framework | Next.js 15 | Application framework |
+| Framework | Next.js 16 | Application framework |
 | Frontend | React 19 | User interface |
 | Language | TypeScript 5 | Type-safe development |
 | Styling | Tailwind CSS 4 | Interface styling |
-| UI Components | Radix UI | Interface primitives |
+| UI Components | Custom React components | Interface components |
 | Icons | Lucide React | Icons |
 | Backend | Node.js and Next.js API Routes | Server-side operations |
 | Primary AI Provider | Groq API | AI processing |
@@ -259,7 +259,7 @@ The `src` directory contains application source code and API routes. The `supaba
 
 ### Prerequisites
 
-- Node.js compatible with Next.js 15.
+- Node.js 20.9 or later.
 - npm.
 - A Supabase project.
 - A Groq API key.

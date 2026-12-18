@@ -1,6 +1,7 @@
 ﻿'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { User, Mail, Shield, Bell, Trash2, LogOut, ExternalLink } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
 import { useAuth } from '@/hooks/useAuth';
@@ -9,14 +10,12 @@ import Link from 'next/link';
 
 export default function SettingsPage() {
   const { user, loading, signOut } = useAuth();
-  const [name, setName]       = useState('');
+  const router = useRouter();
+  const [nameOverride, setNameOverride] = useState<string | null>(null);
+  const name = nameOverride ?? user?.user_metadata?.full_name ?? '';
   const [saving, setSaving]   = useState(false);
   const [saved, setSaved]     = useState(false);
   const [saveErr, setSaveErr] = useState('');
-
-  useEffect(() => {
-    if (user?.user_metadata?.full_name) setName(user.user_metadata.full_name);
-  }, [user]);
 
   const handleSave = async () => {
     if (!user) return;
@@ -34,7 +33,7 @@ export default function SettingsPage() {
 
   const handleSignOut = async () => {
     await signOut();
-    window.location.href = '/';
+    router.push('/');
   };
 
   return (
@@ -112,7 +111,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}
                 <Field label="Full Name">
                   <input
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => setNameOverride(e.target.value)}
                     placeholder="Your full name"
                     disabled={saving}
                     style={inputStyle}

@@ -30,7 +30,7 @@ export default function ContradictionsList({ items }: { items: Contradiction[] }
               {[{ label: 'Statement A', val: item.source_phrase_a }, { label: 'Statement B', val: item.source_phrase_b }].map(({ label, val }) => (
                 <div key={label} style={{ padding: '8px 10px', borderRadius: 7, background: 'white', border: '1px solid #FED7AA' }}>
                   <span style={{ fontSize: 10, fontWeight: 600, color: '#9CA3AF', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>
-                  <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{val}"</span>
+                  <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>&quot;{val}&quot;</span>
                 </div>
               ))}
             </div>

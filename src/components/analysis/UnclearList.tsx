@@ -20,7 +20,7 @@ export default function UnclearList({ items }: { items: UnclearRequirement[] }) 
           {item.source_phrase && (
             <div style={{ marginLeft: 22, padding: '7px 11px', borderRadius: 7, background: '#FEE2E2', border: '1px solid #FCA5A5', marginBottom: 8 }}>
               <span style={{ fontSize: 10, fontWeight: 600, color: '#DC2626', display: 'block', marginBottom: 2 }}>Source phrase</span>
-              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>"{item.source_phrase}"</span>
+              <span style={{ fontSize: 12, color: '#374151', fontStyle: 'italic' }}>&quot;{item.source_phrase}&quot;</span>
             </div>
           )}
           <div className="detail-grid" style={{ marginLeft: 22 }}>

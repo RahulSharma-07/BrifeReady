@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
@@ -12,7 +12,6 @@ import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
 import UnclearList from '@/components/analysis/UnclearList';
 import MissingList from '@/components/analysis/MissingList';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import type { Project } from '@/types/project';
 import type { ProjectBrief, ChecklistItem, ClientQuestionItem } from '@/types/project';
@@ -29,26 +28,25 @@ export default function ProjectDetailPage() {
 
   const id = params?.id as string;
 
+  const fetchProject = useCallback(async () => {
+    const res = await fetch(`/api/projects/${id}`);
+    if (!res.ok) throw new Error('Project not found');
+    const json = await res.json();
+    return json.data as Project;
+  }, [id]);
+
   useEffect(() => {
     if (!authLoading && !user) {
       router.push('/login');
       return;
     }
-    if (user && id) fetchProject();
-  }, [user, authLoading, id]);
-
-  const fetchProject = async () => {
-    try {
-      const res = await fetch(`/api/projects/${id}`);
-      if (!res.ok) throw new Error('Project not found');
-      const json = await res.json();
-      setProject(json.data);
-    } catch {
-      setError('Could not load this project.');
-    } finally {
-      setLoading(false);
+    if (user && id) {
+      void fetchProject()
+        .then(setProject)
+        .catch(() => setError('Could not load this project.'))
+        .finally(() => setLoading(false));
     }
-  };
+  }, [user, authLoading, id, router, fetchProject]);
 
   const saveChanges = async (updates: Partial<Project>) => {
     if (!project) return;
