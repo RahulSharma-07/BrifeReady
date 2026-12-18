@@ -1,10 +1,11 @@
-﻿import * as React from 'react';
+'use client';
+
+import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'default' | 'outline' | 'ghost' | 'destructive' | 'secondary' | 'link';
   size?: 'default' | 'sm' | 'lg' | 'icon' | 'xs';
-  asChild?: boolean;
 }
 
 const styles: Record<string, React.CSSProperties> = {
@@ -25,10 +26,11 @@ const sizes: Record<string, React.CSSProperties> = {
 };
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'default', size = 'default', asChild: _asChild, style, ...props }, ref) => {
+  ({ className, variant = 'default', size = 'default', style, ...props }, ref) => {
     return (
       <button
         ref={ref}
+        className={cn(className)}
         style={{
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           gap: 6, fontWeight: 500, cursor: 'pointer',

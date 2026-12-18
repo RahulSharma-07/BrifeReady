@@ -1,4 +1,6 @@
-﻿import * as React from 'react';
+'use client';
+
+import * as React from 'react';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'confirmed' | 'unclear' | 'missing' | 'high' | 'medium' | 'low' | 'outline' | 'vague';
@@ -26,6 +28,7 @@ function Badge({ className, variant = 'default', style, ...props }: BadgeProps) 
         ...variantStyles[variant],
         ...style,
       }}
+      className={className}
       {...props}
     />
   );

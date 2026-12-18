@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Sparkles, AlertCircle, FileText, Flag, MessageSquare, AlignLeft, Check, ClipboardPenLine, ScanSearch, ListChecks, Download } from 'lucide-react';
 import RequestInput from '@/components/request-input/RequestInput';
 import SummaryCards from '@/components/analysis/SummaryCards';
@@ -12,6 +13,7 @@ import ContradictionsList from '@/components/analysis/ContradictionsList';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
 import ClientQuestions from '@/components/client-questions/ClientQuestions';
+import ScopeBoundaryChecker from '@/components/scope/ScopeBoundaryChecker';
 import { useAnalysis } from '@/hooks/useAnalysis';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -39,7 +41,8 @@ const WORKFLOW = [
   { title: 'Review, Save and Export', icon: Download },
 ];
 
-export default function MainDashboard() {
+export default function MainDashboard({ initialText }: { initialText?: string }) {
+  const router = useRouter();
   const { user } = useAuth();
   const {
     status, originalRequest, analysis, projectBrief, checklist, questions,
@@ -68,7 +71,7 @@ export default function MainDashboard() {
 
   const handleSave = async () => {
     if (!analysis) return;
-    if (!user) { window.location.href = '/signup'; return; }
+    if (!user) { router.push('/signup'); return; }
     setSaving(true); setSaveError(null);
     try {
       const res = await fetch('/api/projects', {
@@ -158,7 +161,7 @@ export default function MainDashboard() {
       </header>
 
       {/* ── Input ───────────────────────────────────────── */}
-      <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} />
+      <RequestInput onAnalyze={analyze} isAnalyzing={status === 'analyzing'} error={error} setupRequired={setupRequired} initialText={initialText} />
 
       <section className="workflow-section" aria-labelledby="workflow-title">
         <div className="workflow-heading">
@@ -243,8 +246,8 @@ export default function MainDashboard() {
               ))}
             </div>
             <div style={{ padding: 14 }}>
-              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} originalRequest={originalRequest} />}
-              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} originalRequest={originalRequest} />}
+              {activeTab === 'confirmed'      && <ConfirmedList items={analysis.confirmed} />}
+              {activeTab === 'unclear'        && <UnclearList items={analysis.unclear} />}
               {activeTab === 'missing'        && <MissingList items={analysis.missing} />}
               {activeTab === 'vague'          && <VagueTermsList items={analysis.vague_terms} />}
               {activeTab === 'contradictions' && <ContradictionsList items={analysis.contradictions} />}
@@ -284,6 +287,9 @@ export default function MainDashboard() {
               onRegenerate={async () => { setRegenLoading(true); await regenerateQuestions(); setRegenLoading(false); }}
               isRegenerating={regenLoading} />
           )}
+
+          {/* Scope Boundary Checker */}
+          <ScopeBoundaryChecker originalRequest={originalRequest} analysis={analysis} />
 
           {/* Guest save nudge */}
           {!user && (

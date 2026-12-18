@@ -14,10 +14,11 @@ interface Props {
   isAnalyzing: boolean;
   error: string | null;
   setupRequired?: boolean;
+  initialText?: string;
 }
 
-export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired }: Props) {
-  const [text, setText] = useState('');
+export default function RequestInput({ onAnalyze, isAnalyzing, error, setupRequired, initialText }: Props) {
+  const [text, setText] = useState(initialText ?? '');
   const over = text.length > 5000;
   const canSubmit = text.trim().length >= 10 && !over && !isAnalyzing;
 

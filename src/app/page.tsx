@@ -52,6 +52,8 @@ function BrandLogo({ footer = false }: { footer?: boolean }) {
 }
 
 export default function HomePage() {
+  const [initialText] = useState('');
+
   return (
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="hero-title">

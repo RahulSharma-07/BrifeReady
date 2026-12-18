@@ -10,16 +10,10 @@ export function useAuth() {
 
   useEffect(() => {
     // If Supabase is not configured, just mark loading done â€” no user
-    if (!isSupabaseConfigured()) {
-      setLoading(false);
-      return;
-    }
+    if (!isSupabaseConfigured()) return;
 
     const supabase = createClient();
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
+    if (!supabase) return;
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -42,5 +36,5 @@ export function useAuth() {
     if (supabase) await supabase.auth.signOut();
   };
 
-  return { user, loading, signOut };
+  return { user, loading: loading && isSupabaseConfigured(), signOut };
 }
