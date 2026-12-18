@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import type { Ref } from 'react';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import { Home, FolderOpen, Settings, LogIn, UserPlus, LogOut, X, Zap } from 'luc
 import { useAuth } from '@/hooks/useAuth';
 
 const NAV = [
-  { label: 'Home', href: '/', icon: Home },
+  { label: 'Home', href: '/dashboard', icon: Home },
   { label: 'My Briefs', href: '/projects', icon: FolderOpen },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
