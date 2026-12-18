@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -38,7 +38,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
               Get your keys from supabase.com
             </a>
             <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '9px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none' }}>
-              â† Back to App (Guest Mode)
+              ← Back to App (Guest Mode)
             </Link>
           </div>
         </div>
@@ -104,7 +104,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key`}</pre>
                 <div>
                   <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 5 }}>Password</label>
                   <div style={{ position: 'relative' }}>
-                    <input type={showPw ? 'text' : 'password'} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={loading} minLength={6}
+                    <input type={showPw ? 'text' : 'password'} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required disabled={loading} minLength={6}
                       style={{ width: '100%', border: '1px solid #E2E8E0', borderRadius: 8, padding: '9px 36px 9px 12px', fontSize: 13, outline: 'none', fontFamily: 'inherit', color: '#1A2332', background: '#FAFAFA' }} />
                     <button type="button" onClick={() => setShowPw(!showPw)} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9CA3AF' }}>
                       {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
