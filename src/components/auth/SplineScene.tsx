@@ -1,27 +1,29 @@
 'use client';
 
-/**
- * SplineScene — renders the Spline 3D scene via iframe.
- * Zero npm dependencies, zero build errors, no "Built with Spline" badge
- * (the badge only appears in the React SDK embed, not the raw viewer URL).
- */
-export default function SplineScene() {
-  return (
-    <iframe
-      src="https://my.spline.design/7Un8Xo2xKfd1rilr/"
-      frameBorder="0"
-      width="100%"
-      height="100%"
-      allow="autoplay"
-      style={{
-        display: 'block',
+import dynamic from 'next/dynamic';
+
+// Load Spline client-side only — uses browser APIs
+const Spline = dynamic(
+  () => import('@splinetool/react-spline').then((mod) => mod.default ?? mod),
+  {
+    ssr: false,
+    loading: () => (
+      <div style={{
         width: '100%',
         height: '100%',
-        border: 'none',
-        pointerEvents: 'auto',
-      }}
-      title="3D scene"
-      aria-hidden="true"
-    />
+        background: 'linear-gradient(145deg, #f2eff8 0%, #ddd5f1 60%, #c3b6e8 100%)',
+      }} />
+    ),
+  }
+);
+
+export default function SplineScene() {
+  return (
+    <div style={{ width: '100%', height: '100%', overflow: 'hidden' }}>
+      <Spline
+        scene="https://prod.spline.design/7Un8Xo2xKfd1rilr/scene.splinecode"
+        style={{ width: '100%', height: '100%' }}
+      />
+    </div>
   );
 }
