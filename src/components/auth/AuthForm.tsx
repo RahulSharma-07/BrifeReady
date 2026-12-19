@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import SplineScene from './SplineScene';
 
 type Mode = 'login' | 'signup' | 'forgot';
 
@@ -258,15 +257,9 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
       {/* Body */}
       <div className="auth-split" style={{ flex: 1, display: 'flex', maxWidth: 1140, margin: '0 auto', width: '100%', padding: '32px 28px 48px', gap: 48, alignItems: 'center' }}>
 
-        {/* Left — 3D scene + copy */}
-        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRadius: 16, overflow: 'hidden' }}>
+        {/* Left — product copy */}
+        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRadius: 16, overflow: 'hidden', background: 'linear-gradient(145deg, #f2eff8 0%, #ddd5f1 60%, #c3b6e8 100%)' }}>
 
-          {/* Three.js Spline 3D scene — fills full left panel */}
-          <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-            <SplineScene />
-          </div>
-
-          {/* Copy overlaid on top of 3D scene */}
           <div style={{ position: 'relative', zIndex: 1, maxWidth: 400, padding: '28px 24px' }}>
             <p style={{ fontSize: 9, fontWeight: 650, letterSpacing: '0.13em', color: '#74649d', marginBottom: 14, textTransform: 'uppercase' }}>
               Clarity before creation
