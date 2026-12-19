@@ -15,9 +15,10 @@ interface Props {
   onUpdate: (q: ClientQuestionItem[]) => void;
   onRegenerate?: () => void;
   isRegenerating?: boolean;
+  regenerateError?: string | null;
 }
 
-export default function ClientQuestions({ questions, onUpdate, onRegenerate, isRegenerating }: Props) {
+export default function ClientQuestions({ questions, onUpdate, onRegenerate, isRegenerating, regenerateError }: Props) {
   const [copiedAll, setCopiedAll] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -57,12 +58,14 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
           </div>
           <div>
             <p style={{ fontSize: 13, fontWeight: 700, color: '#1A2332' }}>Questions to Ask</p>
-            <p style={{ fontSize: 11, color: '#9CA3AF' }}>{questions.length} prioritised questions for your client</p>
+            <p style={{ fontSize: 11, color: '#9CA3AF' }}>{questions.length} project-specific questions for your client</p>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 7 }}>
           {onRegenerate && (
-            <Btn onClick={onRegenerate} icon={<RefreshCw size={12} style={isRegenerating ? { animation: 'spinner 0.75s linear infinite' } : {}} />}>Regenerate</Btn>
+            <Btn onClick={onRegenerate} disabled={isRegenerating} icon={<RefreshCw size={12} style={isRegenerating ? { animation: 'spinner 0.75s linear infinite' } : {}} />}>
+              {questions.length ? 'Regenerate 6-7' : 'Generate 6-7'}
+            </Btn>
           )}
           <Btn onClick={copyAsMessage} icon={<MessageSquare size={12} />}>As message</Btn>
           <BtnTeal onClick={copyAll} icon={copiedAll ? <Check size={12} /> : <Copy size={12} />}>Copy All</BtnTeal>
@@ -71,6 +74,12 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
 
       {/* List */}
       <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {regenerateError && <p role="alert" style={{ fontSize: 12, color: '#DC2626', padding: '4px 2px' }}>{regenerateError}</p>}
+        {!questions.length && (
+          <p style={{ fontSize: 13, color: '#69677D', padding: '10px 4px' }}>
+            Generate 6-7 tailored questions to clarify this project with your client.
+          </p>
+        )}
         {sorted.map((q, i) => {
           const ps = P_STYLE[q.priority];
           return (
@@ -111,9 +120,9 @@ export default function ClientQuestions({ questions, onUpdate, onRegenerate, isR
   );
 }
 
-function Btn({ onClick, icon, children }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode }) {
+function Btn({ onClick, icon, children, disabled }: { onClick: () => void; icon?: React.ReactNode; children?: React.ReactNode; disabled?: boolean }) {
   return (
-    <button onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: 'pointer' }}>
+    <button onClick={onClick} disabled={disabled} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 12, fontWeight: 500, color: '#374151', background: 'white', border: '1px solid #E2E8E0', cursor: disabled ? 'wait' : 'pointer', opacity: disabled ? 0.65 : 1 }}>
       {icon}{children}
     </button>
   );

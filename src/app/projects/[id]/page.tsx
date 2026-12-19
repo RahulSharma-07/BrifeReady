@@ -8,6 +8,7 @@ import AppShell from '@/components/layout/AppShell';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
 import ClientQuestions from '@/components/client-questions/ClientQuestions';
+import ScopeBoundaryChecker from '@/components/scope/ScopeBoundaryChecker';
 import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
 import UnclearList from '@/components/analysis/UnclearList';
@@ -36,6 +37,8 @@ export default function ProjectDetailPage() {
   const [loading,    setLoading]    = useState(true);
   const [error,      setError]      = useState<string | null>(null);
   const [saving,     setSaving]     = useState(false);
+  const [regeneratingQuestions, setRegeneratingQuestions] = useState(false);
+  const [questionError, setQuestionError] = useState<string | null>(null);
   const [activeTab,  setActiveTab]  = useState<Tab>('confirmed');
   const id = params?.id as string;
 
@@ -73,6 +76,34 @@ export default function ProjectDetailPage() {
   const updateBrief      = (brief: ProjectBrief)             => { setProject((p) => p ? { ...p, project_brief: brief } : p); saveChanges({ project_brief: brief }); };
   const updateChecklist  = (deliverables: ChecklistItem[])    => { setProject((p) => p ? { ...p, deliverables } : p); saveChanges({ deliverables }); };
   const updateQuestions  = (client_questions: ClientQuestionItem[]) => { setProject((p) => p ? { ...p, client_questions } : p); saveChanges({ client_questions }); };
+  const regenerateQuestions = async () => {
+    if (!project?.analysis_result) return;
+    setRegeneratingQuestions(true);
+    setQuestionError(null);
+    try {
+      const res = await fetch('/api/generate-questions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          confirmed: project.analysis_result.confirmed,
+          unclear: project.analysis_result.unclear,
+          missing: project.analysis_result.missing,
+          vague_terms: project.analysis_result.vague_terms,
+          deliverables: project.analysis_result.deliverables,
+          original_request: project.original_request,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error ?? 'Question generation failed.');
+      }
+      updateQuestions(json.data);
+    } catch (err) {
+      setQuestionError(err instanceof Error ? err.message : 'Question generation failed.');
+    } finally {
+      setRegeneratingQuestions(false);
+    }
+  };
 
   const tabCounts = project?.analysis_result ? {
     confirmed:      project.analysis_result.confirmed.length,
@@ -216,10 +247,20 @@ export default function ProjectDetailPage() {
         )}
 
         {/* Client Questions */}
-        {project.client_questions && project.client_questions.length > 0 && (
+        {project.analysis_result && (
           <ClientQuestions
-            questions={project.client_questions}
+            questions={project.client_questions ?? []}
             onUpdate={updateQuestions}
+            onRegenerate={regenerateQuestions}
+            isRegenerating={regeneratingQuestions}
+            regenerateError={questionError}
+          />
+        )}
+
+        {project.analysis_result && (
+          <ScopeBoundaryChecker
+            originalRequest={project.original_request}
+            analysis={project.analysis_result}
           />
         )}
 

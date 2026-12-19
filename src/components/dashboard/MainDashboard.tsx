@@ -57,6 +57,7 @@ export default function MainDashboard({ initialText }: { initialText?: string })
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [regenLoading, setRegenLoading] = useState(false);
+  const [questionsError, setQuestionsError] = useState<string | null>(null);
   const activeStage = status === 'idle' ? 0
     : status === 'analyzing' || status === 'error' ? 1
       : generatingBrief || briefError ? 3
@@ -67,6 +68,14 @@ export default function MainDashboard({ initialText }: { initialText?: string })
     try { await generateBrief(); }
     catch (e) { setBriefError(e instanceof Error ? e.message : 'Failed'); }
     finally { setGeneratingBrief(false); }
+  };
+
+  const handleRegenerateQuestions = async () => {
+    setRegenLoading(true);
+    setQuestionsError(null);
+    try { await regenerateQuestions(); }
+    catch (e) { setQuestionsError(e instanceof Error ? e.message : 'Question generation failed.'); }
+    finally { setRegenLoading(false); }
   };
 
   const handleSave = async () => {
@@ -296,10 +305,11 @@ export default function MainDashboard({ initialText }: { initialText?: string })
           )}
 
           {/* Questions */}
-          {questions.length > 0 && (
+          {analysis && (
             <ClientQuestions questions={questions} onUpdate={updateQuestions}
-              onRegenerate={async () => { setRegenLoading(true); await regenerateQuestions(); setRegenLoading(false); }}
-              isRegenerating={regenLoading} />
+              onRegenerate={handleRegenerateQuestions}
+              isRegenerating={regenLoading}
+              regenerateError={questionsError} />
           )}
 
           {/* Scope Boundary Checker */}
