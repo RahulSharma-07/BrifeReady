@@ -73,14 +73,24 @@ function AuthInput({
   );
 }
 
-export default function AuthForm({ mode }: { mode: Mode }) {
+export default function AuthForm({
+  mode,
+  verificationFailed = false,
+}: {
+  mode: Mode;
+  verificationFailed?: boolean;
+}) {
   const router = useRouter();
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [name,     setName]     = useState('');
   const [showPw,   setShowPw]   = useState(false);
   const [loading,  setLoading]  = useState(false);
-  const [error,    setError]    = useState<string | null>(null);
+  const [error,    setError]    = useState<string | null>(
+    verificationFailed
+      ? 'Email verification could not be completed. Please request a new confirmation email and try again.'
+      : null
+  );
   const [success,  setSuccess]  = useState<string | null>(null);
 
   /* ── Supabase not configured ───────────────────────────── */
@@ -115,9 +125,16 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
         if (error) throw error;
         router.push('/dashboard'); router.refresh();
       } else if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name },
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
+          },
+        });
         if (error) throw error;
-        setSuccess('Check your email to confirm your account, then sign in.');
+        setSuccess('Check your email to confirm your account. You will be taken to your dashboard once verified.');
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
