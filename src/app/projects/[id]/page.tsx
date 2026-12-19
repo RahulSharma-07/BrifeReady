@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, FileText, Loader2 } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
@@ -37,6 +37,8 @@ export default function ProjectDetailPage() {
   const [loading,    setLoading]    = useState(true);
   const [error,      setError]      = useState<string | null>(null);
   const [saving,     setSaving]     = useState(false);
+  const [generatingBrief, setGeneratingBrief] = useState(false);
+  const [briefError, setBriefError] = useState<string | null>(null);
   const [regeneratingQuestions, setRegeneratingQuestions] = useState(false);
   const [questionError, setQuestionError] = useState<string | null>(null);
   const [activeTab,  setActiveTab]  = useState<Tab>('confirmed');
@@ -71,6 +73,41 @@ export default function ProjectDetailPage() {
       if (res.ok) { const json = await res.json(); setProject(json.data); }
     } catch { /* silent */ }
     finally { setSaving(false); }
+  };
+
+  const generateProjectBrief = async () => {
+    if (!project?.analysis_result) return;
+    setGeneratingBrief(true);
+    setBriefError(null);
+    try {
+      const generationResponse = await fetch('/api/generate-brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          analysis: project.analysis_result,
+          original_request: project.original_request,
+        }),
+      });
+      const generationJson = await generationResponse.json();
+      if (!generationResponse.ok || !generationJson.success) {
+        throw new Error(generationJson.error ?? 'Failed to generate project brief.');
+      }
+
+      const saveResponse = await fetch(`/api/projects/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_brief: generationJson.data }),
+      });
+      const saveJson = await saveResponse.json();
+      if (!saveResponse.ok || !saveJson.success) {
+        throw new Error(saveJson.error ?? 'Could not save the generated project brief.');
+      }
+      setProject(saveJson.data as Project);
+    } catch (err) {
+      setBriefError(err instanceof Error ? err.message : 'Failed to generate project brief.');
+    } finally {
+      setGeneratingBrief(false);
+    }
   };
 
   const updateBrief      = (brief: ProjectBrief)             => { setProject((p) => p ? { ...p, project_brief: brief } : p); saveChanges({ project_brief: brief }); };
@@ -268,10 +305,20 @@ export default function ProjectDetailPage() {
         {project.analysis_result && !project.project_brief && (
           <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E6E5F0', padding: '20px 24px', textAlign: 'center' }}>
             <p style={{ fontSize: 13, color: '#69677D' }}>
-              No project brief was generated for this save. Go to the{' '}
-              <Link href="/dashboard" style={{ color: '#27187E', fontWeight: 600, textDecoration: 'none' }}>dashboard</Link>
-              {' '}to generate one.
+              No project brief was saved with this conversation. Generate one now from its saved analysis.
             </p>
+            <button
+              type="button"
+              onClick={generateProjectBrief}
+              disabled={generatingBrief}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 7, marginTop: 14, padding: '9px 16px', borderRadius: 8, border: 'none', background: '#27187E', color: 'white', fontSize: 13, fontWeight: 600, cursor: generatingBrief ? 'wait' : 'pointer', opacity: generatingBrief ? 0.7 : 1 }}
+            >
+              {generatingBrief
+                ? <Loader2 size={14} style={{ animation: 'spinner 0.75s linear infinite' }} />
+                : <FileText size={14} />}
+              {generatingBrief ? 'Generating brief...' : 'Generate Project Brief'}
+            </button>
+            {briefError && <p role="alert" style={{ marginTop: 10, color: '#B91C1C', fontSize: 12 }}>{briefError}</p>}
           </div>
         )}
       </div>
