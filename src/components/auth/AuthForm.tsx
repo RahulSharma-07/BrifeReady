@@ -3,25 +3,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import {
   Eye, EyeOff, AlertCircle, CheckCircle2,
   ArrowRight, Check, CircleCheck, CircleHelp, CircleAlert,
 } from 'lucide-react';
 import Image from 'next/image';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-
-// Three.js Spline viewer — SSR disabled (uses window/document)
-const SplineScene = dynamic(() => import('./SplineScene'), {
-  ssr: false,
-  loading: () => (
-    <div style={{
-      width: '100%', height: '100%',
-      background: 'radial-gradient(circle at 50% 45%, #faf8ff 0, #ddd5f1 37%, #9d8bc8 69%, #61538b 100%)',
-      borderRadius: 16,
-    }} />
-  ),
-});
+import SplineScene from './SplineScene';
 
 type Mode = 'login' | 'signup' | 'forgot';
 
