@@ -92,9 +92,11 @@ export const GenerateBriefRequestSchema = z.object({
 });
 
 export const GenerateQuestionsRequestSchema = z.object({
+  confirmed: z.array(ConfirmedRequirementSchema).optional(),
   unclear: z.array(UnclearRequirementSchema),
   missing: z.array(MissingInformationSchema),
   vague_terms: z.array(VagueTermSchema),
+  deliverables: z.array(DeliverableSchema).optional(),
   original_request: z.string().min(1),
 });
 

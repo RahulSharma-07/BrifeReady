@@ -103,17 +103,21 @@ export function useAnalysis() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          confirmed: state.analysis.confirmed,
           unclear: state.analysis.unclear,
           missing: state.analysis.missing,
           vague_terms: state.analysis.vague_terms,
+          deliverables: state.analysis.deliverables,
           original_request: state.originalRequest,
         }),
       });
       const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.error);
+      if (!res.ok || !json.success) {
+        throw new Error(json.error ?? 'Question generation failed.');
+      }
       setState((s) => ({ ...s, questions: json.data }));
     } catch (err) {
-      console.error('Regenerate questions failed:', err);
+      throw new Error(err instanceof Error ? err.message : 'Question generation failed.');
     }
   }, [state.analysis, state.originalRequest]);
 

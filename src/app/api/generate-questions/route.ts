@@ -12,7 +12,7 @@ const QuestionsArraySchema = z.array(
     related_item_id: z.string(),
     related_item_type: z.enum(['unclear', 'missing', 'vague']),
   })
-);
+).min(6).max(7);
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,8 +26,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { unclear, missing, vague_terms, original_request } = parsed.data;
-    const dataStr = JSON.stringify({ unclear, missing, vague_terms, original_request }, null, 2);
+    const { confirmed, unclear, missing, vague_terms, deliverables, original_request } = parsed.data;
+    const dataStr = JSON.stringify({
+      confirmed: confirmed ?? [],
+      unclear,
+      missing,
+      vague_terms,
+      deliverables: deliverables ?? [],
+      original_request,
+    }, null, 2);
     const rawResponse = await callAI(QUESTIONS_SYSTEM_PROMPT, QUESTIONS_USER_PROMPT(dataStr));
 
     let parsedJson: unknown;

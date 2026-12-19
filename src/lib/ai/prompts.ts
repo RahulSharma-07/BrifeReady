@@ -76,7 +76,9 @@ Return this exact JSON structure (no markdown, only JSON):
       "related_item_type": "missing"
     }
   ]
-}`;
+}
+
+Generate 6-7 distinct, practical questions the client should answer before work begins. Make each question specific to this project and its analysis; cover the most important unresolved decisions without repeating questions or asking about details already confirmed.`;
 
 // ── Brief prompts ────────────────────────────────────────────────────────────
 
@@ -153,9 +155,10 @@ Return a JSON array in this exact format:
   }
 ]
 
+Generate 6-7 distinct, practical questions for this specific project. Use the original request, confirmed requirements, deliverables, and unresolved analysis to make the questions relevant and non-duplicative. Do not ask about details already confirmed or invent project requirements. When a project detail is genuinely unspecified, ask the client to clarify it in the context of this project. Relate each question to the closest unclear, missing, or vague item.
+
 Use only: priority = high | medium | low
 Use only: related_item_type = unclear | missing | vague
-Return empty array if no questions needed.
 Return questions in HIGH → MEDIUM → LOW order.`;
 
 // ── Scope Boundary Checker prompts ──────────────────────────────────────────
