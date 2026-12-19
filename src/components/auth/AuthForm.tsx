@@ -271,10 +271,10 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
       <div className="auth-split" style={{ flex: 1, display: 'flex', maxWidth: 1140, margin: '0 auto', width: '100%', padding: '32px 28px 48px', gap: 48, alignItems: 'center' }}>
 
         {/* Left — 3D scene + copy */}
-        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRadius: 16, overflow: 'hidden' }}>
 
-          {/* Three.js Spline 3D scene fills the entire left panel */}
-          <div style={{ position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden', borderRadius: 16 }}>
+          {/* Three.js Spline 3D scene — fills full left panel */}
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
             <SplineScene />
           </div>
 
