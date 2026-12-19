@@ -261,6 +261,47 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
         {/* Left — product copy */}
         <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRadius: 16, overflow: 'hidden', background: 'linear-gradient(145deg, #f2eff8 0%, #ddd5f1 60%, #c3b6e8 100%)' }}>
 
+          {/* Animated glass orb — pure CSS, zero dependencies */}
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden' }} aria-hidden="true">
+            <style>{`
+              @keyframes ao-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+              @keyframes ao-sm    { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-10px) scale(1.04)} }
+              @keyframes ao-prism { 0%,100%{transform:rotate(4deg) skewY(-2deg)} 50%{transform:rotate(5.5deg) skewY(-3deg)} }
+              @keyframes ao-ring  { 0%,100%{opacity:.18;transform:scale(1)} 50%{opacity:.35;transform:scale(1.05)} }
+              @keyframes ao-glow  { 0%,100%{opacity:.4} 50%{opacity:.65} }
+              @keyframes ao-rise  { 0%{transform:translateY(0);opacity:0} 15%{opacity:.8} 85%{opacity:.4} 100%{transform:translateY(-90px) translateX(12px);opacity:0} }
+            `}</style>
+            {/* BG glow */}
+            <div style={{ position:'absolute',inset:0, background:'radial-gradient(ellipse at 65% 40%,rgba(216,207,238,.55),rgba(235,231,245,.18) 45%,transparent 72%)', animation:'ao-glow 8s ease-in-out infinite' }} />
+            {/* Large orb */}
+            <div style={{ position:'absolute',top:'8%',right:'0%',width:'70%',aspectRatio:'1/1',borderRadius:'50%',
+              border:'1px solid rgba(255,255,255,.78)',
+              background:'radial-gradient(ellipse at 29% 21%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.48) 9%,transparent 23%),radial-gradient(ellipse at 72% 73%,rgba(140,124,191,.75),transparent 40%),radial-gradient(circle at 50% 45%,#faf8ff 0,#ddd5f1 37%,#9d8bc8 69%,#61538b 100%)',
+              boxShadow:'inset -21px -24px 39px rgba(48,39,82,.25),inset 12px 12px 25px rgba(255,255,255,.84),0 25px 54px rgba(76,62,120,.2)',
+              animation:'ao-float 9s ease-in-out infinite' }}>
+              <div style={{ position:'absolute',inset:'11px 29px 18px 17px',border:'1px solid rgba(255,255,255,.58)',borderRadius:'50%',animation:'ao-ring 6s ease-in-out infinite' }} />
+              <div style={{ position:'absolute',inset:'30px 17px 28px 36px',border:'1px solid rgba(75,58,124,.21)',borderRadius:'50%',animation:'ao-ring 8s ease-in-out infinite 1s' }} />
+            </div>
+            {/* Small orb */}
+            <div style={{ position:'absolute',top:'17%',right:'31%',width:'19%',aspectRatio:'1/1',borderRadius:'50%',
+              border:'1px solid rgba(255,255,255,.74)',
+              background:'radial-gradient(circle at 32% 28%,#fff 0 6%,rgba(255,255,255,.6) 19%,rgba(205,194,232,.28) 54%,transparent 73%)',
+              boxShadow:'0 0 26px rgba(255,255,255,.66)',
+              animation:'ao-sm 7s ease-in-out infinite 1.5s' }} />
+            {/* Reeded prism */}
+            <div style={{ position:'absolute',top:'1%',right:'20%',width:'56%',height:'84%',overflow:'hidden',
+              border:'1px solid rgba(255,255,255,.88)',borderRadius:'48% 48% 24px 24px / 17% 17% 24px 24px',
+              background:'linear-gradient(104deg,rgba(255,255,255,.55),transparent 19%,rgba(255,255,255,.29) 40%,transparent 57%,rgba(255,255,255,.42) 81%,rgba(255,255,255,.2)),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 7px,rgba(255,255,255,.71) 8px 10px,rgba(150,131,192,.18) 11px 13px,rgba(255,255,255,.2) 14px 17px)',
+              boxShadow:'inset 12px 0 19px rgba(255,255,255,.69),0 21px 42px rgba(65,50,108,.14)',
+              backdropFilter:'blur(2px)',animation:'ao-prism 11s ease-in-out infinite' }}>
+              <div style={{ position:'absolute',inset:0,background:'linear-gradient(110deg,transparent 17%,rgba(255,255,255,.66) 20%,transparent 34%)' }} />
+            </div>
+            {/* Particles */}
+            {[{r:'18%',b:'28%',s:5,d:'0s',t:'4.2s'},{r:'34%',b:'18%',s:3,d:'1.2s',t:'5.1s'},{r:'12%',b:'45%',s:4,d:'2.4s',t:'4.7s'},{r:'28%',b:'35%',s:3,d:'0.8s',t:'6s'}].map((p,i)=>(
+              <div key={i} style={{ position:'absolute',right:p.r,bottom:p.b,width:p.s,height:p.s,borderRadius:'50%',background:'rgba(140,120,190,.75)',boxShadow:'0 0 6px rgba(140,120,190,.5)',animation:`ao-rise ${p.t} ease-in-out infinite ${p.d}` }} />
+            ))}
+          </div>
+
           <div style={{ position: 'relative', zIndex: 1, maxWidth: 400, padding: '28px 24px' }}>
             <p style={{ fontSize: 9, fontWeight: 650, letterSpacing: '0.13em', color: '#74649d', marginBottom: 14, textTransform: 'uppercase' }}>
               Clarity before creation

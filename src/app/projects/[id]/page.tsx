@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import AppShell from '@/components/layout/AppShell';
 import BriefEditor from '@/components/brief-editor/BriefEditor';
 import DeliverableChecklist from '@/components/deliverables/DeliverableChecklist';
@@ -12,20 +12,31 @@ import SummaryCards from '@/components/analysis/SummaryCards';
 import ConfirmedList from '@/components/analysis/ConfirmedList';
 import UnclearList from '@/components/analysis/UnclearList';
 import MissingList from '@/components/analysis/MissingList';
+import VagueTermsList from '@/components/analysis/VagueTermsList';
+import ContradictionsList from '@/components/analysis/ContradictionsList';
 import { useAuth } from '@/hooks/useAuth';
 import type { Project } from '@/types/project';
 import type { ProjectBrief, ChecklistItem, ClientQuestionItem } from '@/types/project';
+
+type Tab = 'confirmed' | 'unclear' | 'missing' | 'vague' | 'contradictions';
+
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'confirmed',      label: 'Clear' },
+  { key: 'unclear',        label: 'Unclear' },
+  { key: 'missing',        label: 'Missing' },
+  { key: 'vague',          label: 'Vague Terms' },
+  { key: 'contradictions', label: 'Contradictions' },
+];
 
 export default function ProjectDetailPage() {
   const params = useParams();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<'confirmed' | 'unclear' | 'missing' | 'vague' | 'contradictions'>('confirmed');
-
+  const [project,    setProject]    = useState<Project | null>(null);
+  const [loading,    setLoading]    = useState(true);
+  const [error,      setError]      = useState<string | null>(null);
+  const [saving,     setSaving]     = useState(false);
+  const [activeTab,  setActiveTab]  = useState<Tab>('confirmed');
   const id = params?.id as string;
 
   const fetchProject = useCallback(async () => {
@@ -36,10 +47,7 @@ export default function ProjectDetailPage() {
   }, [id]);
 
   useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/login');
-      return;
-    }
+    if (!authLoading && !user) { router.push('/login'); return; }
     if (user && id) {
       void fetchProject()
         .then(setProject)
@@ -57,111 +65,141 @@ export default function ProjectDetailPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updates),
       });
-      if (res.ok) {
-        const json = await res.json();
-        setProject(json.data);
-      }
-    } catch {
-      // silent
-    } finally {
-      setSaving(false);
-    }
+      if (res.ok) { const json = await res.json(); setProject(json.data); }
+    } catch { /* silent */ }
+    finally { setSaving(false); }
   };
 
-  const updateBrief = (brief: ProjectBrief) => {
-    setProject((p) => p ? { ...p, project_brief: brief } : p);
-    saveChanges({ project_brief: brief });
-  };
+  const updateBrief      = (brief: ProjectBrief)             => { setProject((p) => p ? { ...p, project_brief: brief } : p); saveChanges({ project_brief: brief }); };
+  const updateChecklist  = (deliverables: ChecklistItem[])    => { setProject((p) => p ? { ...p, deliverables } : p); saveChanges({ deliverables }); };
+  const updateQuestions  = (client_questions: ClientQuestionItem[]) => { setProject((p) => p ? { ...p, client_questions } : p); saveChanges({ client_questions }); };
 
-  const updateChecklist = (deliverables: ChecklistItem[]) => {
-    setProject((p) => p ? { ...p, deliverables } : p);
-    saveChanges({ deliverables });
-  };
+  const tabCounts = project?.analysis_result ? {
+    confirmed:      project.analysis_result.confirmed.length,
+    unclear:        project.analysis_result.unclear.length,
+    missing:        project.analysis_result.missing.length,
+    vague:          project.analysis_result.vague_terms?.length ?? 0,
+    contradictions: project.analysis_result.contradictions?.length ?? 0,
+  } : { confirmed: 0, unclear: 0, missing: 0, vague: 0, contradictions: 0 };
 
-  const updateQuestions = (client_questions: ClientQuestionItem[]) => {
-    setProject((p) => p ? { ...p, client_questions } : p);
-    saveChanges({ client_questions });
-  };
-
+  /* ── Loading ───────────────────────────────────────────────── */
   if (loading || authLoading) {
     return (
       <AppShell>
-        <div className="flex justify-center py-24">
-          <Loader2 className="w-6 h-6 text-violet-400 animate-spin" />
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '96px 0' }}>
+          <SpinSvg size={22} color="#27187E" />
         </div>
       </AppShell>
     );
   }
 
+  /* ── Error ─────────────────────────────────────────────────── */
   if (error || !project) {
     return (
       <AppShell>
-        <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-          <div style={{ width: 48, height: 48, margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <AlertCircle size={40} color="#DC6B6B" />
-          </div>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: '#1A2332', marginBottom: 8 }}>Project not found</h2>
-          <p style={{ fontSize: 13, color: '#6B7280', marginBottom: 20 }}>{error ?? 'This project does not exist or you do not have access.'}</p>
-          <Link href="/projects" style={{ display: 'inline-flex', alignItems: 'center', padding: '8px 18px', borderRadius: 8, border: '1px solid #E2E8E0', fontSize: 13, fontWeight: 500, color: '#374151', textDecoration: 'none', background: 'white' }}>
-            Back to Projects
+        <div style={{ maxWidth: 500, margin: '0 auto', padding: '64px 24px', textAlign: 'center' }}>
+          <div style={{ fontSize: 36, marginBottom: 12 }}>📄</div>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: '#17152F', marginBottom: 8 }}>Project not found</h2>
+          <p style={{ fontSize: 13, color: '#69677D', marginBottom: 20 }}>{error ?? 'This project does not exist or you do not have access.'}</p>
+          <Link href="/projects" style={{ display: 'inline-flex', alignItems: 'center', padding: '8px 18px', borderRadius: 8, border: '1px solid #E6E5F0', fontSize: 13, fontWeight: 500, color: '#17152F', textDecoration: 'none', background: 'white' }}>
+            ← Back to My Briefs
           </Link>
         </div>
       </AppShell>
     );
   }
 
+  /* ── Full detail view ──────────────────────────────────────── */
   return (
     <AppShell>
-      <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
-        {/* Header */}
-        <div className="flex items-center gap-3">
-          <Link href="/projects" aria-label="Back to My Briefs" className="text-gray-600 hover:text-violet-700 transition-colors">
-            <ArrowLeft className="w-5 h-5" />
+      <div style={{ maxWidth: 760, margin: '0 auto', padding: '24px 24px 72px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+        {/* Back + title */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+          <Link href="/projects" style={{ color: '#69677D', display: 'flex', alignItems: 'center', marginTop: 3, flexShrink: 0 }}>
+            <ArrowLeft size={18} />
           </Link>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold text-gray-900 truncate">{project.project_title}</h1>
-            <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{project.original_request}</p>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 800, color: '#17152F', letterSpacing: '-0.3px', marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {project.project_title}
+            </h1>
+            <p style={{ fontSize: 12, color: '#9898A8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {project.original_request}
+            </p>
           </div>
           {saving && (
-            <div className="flex items-center gap-1.5 text-xs text-gray-400">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Saving...
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#69677D', flexShrink: 0 }}>
+              <SpinSvg size={12} color="#69677D" /> Saving...
             </div>
           )}
         </div>
 
-        {/* Original request */}
-        <div className="rounded-2xl bg-[#111527] border border-[#1e2340] p-4">
-          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Original Request</h3>
-          <p className="text-sm text-gray-300 leading-relaxed">{project.original_request}</p>
+        {/* Original request card */}
+        <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E6E5F0', padding: '14px 18px' }}>
+          <p style={{ fontSize: 11, fontWeight: 700, color: '#9898A8', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: 8 }}>Original Client Request</p>
+          <p style={{ fontSize: 13, color: '#17152F', lineHeight: 1.6 }}>{project.original_request}</p>
         </div>
 
-        {/* Summary + Analysis */}
+        {/* AI Analysis */}
         {project.analysis_result && (
           <>
-            <div className="rounded-2xl bg-[#111527] border border-[#1e2340] p-4">
-              <p className="text-sm text-gray-300 leading-relaxed">{project.analysis_result.summary}</p>
+            {/* Summary text */}
+            <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E6E5F0', padding: '14px 18px', display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+              <span style={{ fontSize: 16, flexShrink: 0, marginTop: 1 }}>✨</span>
+              <p style={{ fontSize: 13, color: '#17152F', lineHeight: 1.65 }}>{project.analysis_result.summary}</p>
             </div>
+
+            {/* Summary cards */}
             <SummaryCards
               analysis={project.analysis_result}
               activeTab={activeTab}
-              onTabChange={(tab) => setActiveTab(tab as typeof activeTab)}
+              onTabChange={(tab) => setActiveTab(tab as Tab)}
             />
-            <div className="analysis-tabs rounded-xl border border-[#E8EBE6] bg-white p-3">
-              {activeTab === 'confirmed' && (
-                <ConfirmedList items={project.analysis_result.confirmed} />
-              )}
-              {activeTab === 'unclear' && (
-                <UnclearList items={project.analysis_result.unclear} />
-              )}
-              {activeTab === 'missing' && (
-                <MissingList items={project.analysis_result.missing} />
-              )}
+
+            {/* Tabs + detail */}
+            <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E6E5F0', overflow: 'hidden' }}>
+              {/* Tab strip */}
+              <div style={{ display: 'flex', borderBottom: '1px solid #F1F1EC', overflowX: 'auto' }} className="scrollbar-hide">
+                {TABS.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveTab(tab.key)}
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: 5,
+                      padding: '10px 14px', fontSize: 12, fontWeight: 500,
+                      cursor: 'pointer', background: 'transparent', border: 'none',
+                      borderBottom: activeTab === tab.key ? '2px solid #27187E' : '2px solid transparent',
+                      color: activeTab === tab.key ? '#27187E' : '#69677D',
+                      whiteSpace: 'nowrap', marginBottom: -1, flexShrink: 0,
+                      transition: 'color 0.15s',
+                    }}
+                  >
+                    {tab.label}
+                    <span style={{
+                      fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 10,
+                      background: activeTab === tab.key ? 'rgba(39,24,126,0.1)' : '#F3F4F6',
+                      color: activeTab === tab.key ? '#27187E' : '#9CA3AF',
+                    }}>
+                      {tabCounts[tab.key]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Tab content */}
+              <div style={{ padding: 14 }}>
+                {activeTab === 'confirmed'      && <ConfirmedList      items={project.analysis_result.confirmed} />}
+                {activeTab === 'unclear'        && <UnclearList        items={project.analysis_result.unclear} />}
+                {activeTab === 'missing'        && <MissingList        items={project.analysis_result.missing} />}
+                {activeTab === 'vague'          && <VagueTermsList     items={project.analysis_result.vague_terms ?? []} />}
+                {activeTab === 'contradictions' && <ContradictionsList items={project.analysis_result.contradictions ?? []} />}
+              </div>
             </div>
           </>
         )}
 
-        {/* Brief */}
+        {/* Project Brief */}
         {project.project_brief && (
           <BriefEditor
             brief={project.project_brief}
@@ -169,22 +207,42 @@ export default function ProjectDetailPage() {
           />
         )}
 
-        {/* Checklist */}
-        {project.deliverables?.length > 0 && (
+        {/* Deliverables Checklist */}
+        {project.deliverables && project.deliverables.length > 0 && (
           <DeliverableChecklist
             items={project.deliverables}
             onUpdate={updateChecklist}
           />
         )}
 
-        {/* Questions */}
-        {project.client_questions?.length > 0 && (
+        {/* Client Questions */}
+        {project.client_questions && project.client_questions.length > 0 && (
           <ClientQuestions
             questions={project.client_questions}
             onUpdate={updateQuestions}
           />
         )}
+
+        {/* Empty state when analysis exists but no brief yet */}
+        {project.analysis_result && !project.project_brief && (
+          <div style={{ background: 'white', borderRadius: 12, border: '1px solid #E6E5F0', padding: '20px 24px', textAlign: 'center' }}>
+            <p style={{ fontSize: 13, color: '#69677D' }}>
+              No project brief was generated for this save. Go to the{' '}
+              <Link href="/dashboard" style={{ color: '#27187E', fontWeight: 600, textDecoration: 'none' }}>dashboard</Link>
+              {' '}to generate one.
+            </p>
+          </div>
+        )}
       </div>
     </AppShell>
+  );
+}
+
+function SpinSvg({ size = 14, color = '#27187E' }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round"
+      style={{ animation: 'spin 0.75s linear infinite', flexShrink: 0 }}>
+      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+    </svg>
   );
 }

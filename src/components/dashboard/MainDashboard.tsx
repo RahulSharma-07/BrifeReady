@@ -73,10 +73,24 @@ export default function MainDashboard({ initialText }: { initialText?: string })
     if (!analysis) return;
     if (!user) { router.push('/signup'); return; }
     setSaving(true); setSaveError(null);
+
+    // Derive a meaningful title: use brief title > first confirmed > first word of request
+    const smartTitle = projectBrief?.project_title
+      || (analysis.confirmed[0]?.title
+          ? `${analysis.confirmed[0].title} Project`
+          : originalRequest.trim().split(/\s+/).slice(0, 6).join(' ') + '…');
+
     try {
       const res = await fetch('/api/projects', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
-        body: JSON.stringify({ project_title: projectBrief?.project_title || 'Untitled Project', original_request: originalRequest, analysis_result: analysis, project_brief: projectBrief, deliverables: checklist, client_questions: questions }),
+        body: JSON.stringify({
+          project_title: smartTitle,
+          original_request: originalRequest,
+          analysis_result: analysis,
+          project_brief: projectBrief,
+          deliverables: checklist,
+          client_questions: questions,
+        }),
       });
       const json = await res.json();
       if (res.ok && json.success) { setSaved(true); setTimeout(() => setSaved(false), 3000); }
