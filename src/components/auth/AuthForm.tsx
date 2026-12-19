@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Eye, EyeOff, AlertCircle, CheckCircle2,
   ArrowRight, Check, CircleCheck, CircleHelp, CircleAlert,
@@ -10,33 +11,44 @@ import {
 import Image from 'next/image';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
+// Three.js Spline viewer — SSR disabled (uses window/document)
+const SplineScene = dynamic(() => import('./SplineScene'), {
+  ssr: false,
+  loading: () => (
+    <div style={{
+      width: '100%', height: '100%',
+      background: 'radial-gradient(circle at 50% 45%, #faf8ff 0, #ddd5f1 37%, #9d8bc8 69%, #61538b 100%)',
+      borderRadius: 16,
+    }} />
+  ),
+});
+
 type Mode = 'login' | 'signup' | 'forgot';
 
-/* ── Shared design tokens (matches landing-page.module.css) ── */
+/* ── Design tokens matching landing-page.module.css ─────────── */
 const C = {
   bg:        '#faf9fc',
-  surface:   'rgba(255,255,255,0.78)',
   ink:       '#292637',
   muted:     '#716d7b',
   violet:    '#59488e',
   violetDk:  '#3c3068',
-  lavender:  '#d8cfee',
-  line:      'rgba(67,55,96,0.13)',
   surfaceLav:'#f2eff8',
+  line:      'rgba(67,55,96,0.13)',
 };
 
 function SpinSvg() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-      strokeLinecap="round" style={{ animation: 'auth-spin 0.75s linear infinite', flexShrink: 0 }}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2.5" strokeLinecap="round"
+      style={{ animation: 'auth-spin 0.75s linear infinite', flexShrink: 0 }}>
       <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
     </svg>
   );
 }
 
 function AuthInput({
-  label, type = 'text', placeholder, value, onChange, disabled, required, minLength,
-  rightSlot,
+  label, type = 'text', placeholder, value, onChange,
+  disabled, required, minLength, rightSlot,
 }: {
   label: string; type?: string; placeholder?: string; value: string;
   onChange: (v: string) => void; disabled?: boolean; required?: boolean;
@@ -54,13 +66,11 @@ function AuthInput({
           required={required} disabled={disabled} minLength={minLength}
           style={{
             width: '100%', boxSizing: 'border-box',
-            border: `1px solid ${C.line}`,
-            borderRadius: 10,
+            border: `1px solid ${C.line}`, borderRadius: 10,
             padding: rightSlot ? '11px 40px 11px 14px' : '11px 14px',
-            fontSize: 13, outline: 'none',
-            fontFamily: 'inherit', color: C.ink,
-            background: 'rgba(242,239,248,0.38)',
-            transition: 'border-color 150ms ease, background 150ms ease',
+            fontSize: 13, outline: 'none', fontFamily: 'inherit',
+            color: C.ink, background: 'rgba(242,239,248,0.38)',
+            transition: 'border-color 150ms, background 150ms',
           }}
           onFocus={(e) => { e.currentTarget.style.borderColor = C.violet; e.currentTarget.style.background = 'rgba(242,239,248,0.6)'; }}
           onBlur={(e)  => { e.currentTarget.style.borderColor = C.line;   e.currentTarget.style.background = 'rgba(242,239,248,0.38)'; }}
@@ -85,7 +95,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   const [error,    setError]    = useState<string | null>(null);
   const [success,  setSuccess]  = useState<string | null>(null);
 
-  /* ── Setup required screen ─────────────────────────────── */
+  /* ── Supabase not configured ───────────────────────────── */
   if (!isSupabaseConfigured()) {
     return (
       <AuthShell mode={mode}>
@@ -152,11 +162,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
               ? 'Access your saved briefs and pick up where you left off.'
               : mode === 'signup'
               ? 'Turn unclear client requests into structured project briefs — no credit card needed.'
-              : 'Enter your email and we\'ll send a reset link.'}
+              : "Enter your email and we'll send a reset link."}
           </p>
         </div>
 
-        {/* Success state */}
+        {/* Success */}
         {success ? (
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '14px 16px', borderRadius: 10, background: 'rgba(94,146,121,0.09)', border: '1px solid rgba(94,146,121,0.28)' }}>
             <CheckCircle2 size={15} color="#5e9279" style={{ flexShrink: 0, marginTop: 1 }} />
@@ -181,7 +191,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
               />
             )}
 
-            {/* Error */}
             {error && (
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 12px', borderRadius: 9, background: 'rgba(179,131,77,0.08)', border: '1px solid rgba(179,131,77,0.3)' }}>
                 <AlertCircle size={13} color="#b3834d" style={{ flexShrink: 0, marginTop: 1 }} />
@@ -189,19 +198,15 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
               </div>
             )}
 
-            {/* Forgot link */}
             {mode === 'login' && (
               <div style={{ textAlign: 'right', marginTop: -4 }}>
-                <Link href="/forgot-password" style={{ fontSize: 11, color: C.violet, textDecoration: 'none' }}>
-                  Forgot password?
-                </Link>
+                <Link href="/forgot-password" style={{ fontSize: 11, color: C.violet, textDecoration: 'none' }}>Forgot password?</Link>
               </div>
             )}
 
-            {/* Submit */}
             <button
               type="submit" disabled={loading}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '12px', borderRadius: 10, background: loading ? '#8977b8' : C.violet, border: `1px solid ${loading ? '#8977b8' : C.violetDk}`, fontSize: 12, fontWeight: 650, color: 'white', cursor: loading ? 'default' : 'pointer', boxShadow: loading ? 'none' : '0 5px 14px rgba(73,56,129,0.18)', transition: 'background 150ms ease', marginTop: 4 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '12px', borderRadius: 10, background: loading ? '#8977b8' : C.violet, border: `1px solid ${loading ? '#8977b8' : C.violetDk}`, fontSize: 12, fontWeight: 650, color: 'white', cursor: loading ? 'default' : 'pointer', boxShadow: loading ? 'none' : '0 5px 14px rgba(73,56,129,0.18)', transition: 'background 150ms', marginTop: 4 }}
               onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = C.violetDk; }}
               onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = C.violet; }}
             >
@@ -215,13 +220,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
         {/* Switch mode */}
         <div style={{ marginTop: 20, textAlign: 'center', fontSize: 11, color: C.muted }}>
           {mode === 'login' ? (
-            <>No account yet?{' '}
-              <Link href="/signup" style={{ color: C.violet, fontWeight: 650, textDecoration: 'none' }}>Create one free</Link>
-            </>
+            <>No account yet?{' '}<Link href="/signup" style={{ color: C.violet, fontWeight: 650, textDecoration: 'none' }}>Create one free</Link></>
           ) : mode === 'signup' ? (
-            <>Already have an account?{' '}
-              <Link href="/login" style={{ color: C.violet, fontWeight: 650, textDecoration: 'none' }}>Sign in</Link>
-            </>
+            <>Already have an account?{' '}<Link href="/login" style={{ color: C.violet, fontWeight: 650, textDecoration: 'none' }}>Sign in</Link></>
           ) : (
             <Link href="/login" style={{ color: C.violet, fontWeight: 650, textDecoration: 'none' }}>← Back to sign in</Link>
           )}
@@ -231,7 +232,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...`}
   );
 }
 
-/* ── Shell: full-page layout matching landing aesthetics ──── */
+/* ── Shell: two-column layout ────────────────────────────────── */
 function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }) {
   const FEATURES = [
     { icon: CircleCheck, label: 'Instant requirement analysis' },
@@ -244,7 +245,6 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
     <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', flexDirection: 'column' }}>
       <style>{`
         @keyframes auth-spin { to { transform: rotate(360deg); } }
-        @keyframes auth-orb  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @media (max-width: 860px) { .auth-split { flex-direction: column !important; } .auth-left { display: none !important; } }
       `}</style>
 
@@ -270,22 +270,16 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
       {/* Body */}
       <div className="auth-split" style={{ flex: 1, display: 'flex', maxWidth: 1140, margin: '0 auto', width: '100%', padding: '32px 28px 48px', gap: 48, alignItems: 'center' }}>
 
-        {/* Left — art + copy (desktop only) */}
-        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 500, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          {/* Decorative orb — matches landing page hero */}
-          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none' }} aria-hidden="true">
-            <div style={{
-              position: 'absolute', top: '8%', right: '0%',
-              width: '78%', aspectRatio: '1', borderRadius: '50%',
-              border: '1px solid rgba(255,255,255,0.78)',
-              background: 'radial-gradient(circle at 50% 45%, #faf8ff 0, #ddd5f1 37%, #9d8bc8 69%, #61538b 100%)',
-              boxShadow: 'inset -18px -20px 34px rgba(48,39,82,0.22), 0 20px 48px rgba(76,62,120,0.16)',
-              animation: 'auth-orb 9s ease-in-out infinite',
-            }} />
+        {/* Left — 3D scene + copy */}
+        <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 520, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+
+          {/* Three.js Spline 3D scene fills the entire left panel */}
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0, overflow: 'hidden', borderRadius: 16 }}>
+            <SplineScene />
           </div>
 
-          {/* Copy */}
-          <div style={{ position: 'relative', zIndex: 1, maxWidth: 400 }}>
+          {/* Copy overlaid on top of 3D scene */}
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: 400, padding: '28px 24px' }}>
             <p style={{ fontSize: 9, fontWeight: 650, letterSpacing: '0.13em', color: '#74649d', marginBottom: 14, textTransform: 'uppercase' }}>
               Clarity before creation
             </p>
@@ -294,16 +288,16 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
                 ? <>Build with<br /><span style={{ color: C.violet }}>confidence.</span></>
                 : <>Welcome<br /><span style={{ color: C.violet }}>back.</span></>}
             </h2>
-            <p style={{ fontSize: 12, color: C.muted, lineHeight: 1.75, marginBottom: 28, maxWidth: 320 }}>
+            <p style={{ fontSize: 12, color: C.muted, lineHeight: 1.75, marginBottom: 24, maxWidth: 320 }}>
               {mode === 'signup'
                 ? 'Turn unclear client messages into structured project briefs — in under 30 seconds.'
                 : 'Your saved briefs, analysis history, and projects are waiting for you.'}
             </p>
 
             {/* Feature pills */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {FEATURES.map(({ icon: Icon, label }) => (
-                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 9, border: `1px solid rgba(89,72,142,0.14)`, background: 'rgba(255,255,255,0.56)', backdropFilter: 'blur(8px)' }}>
+                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 9, border: `1px solid rgba(89,72,142,0.14)`, background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(8px)' }}>
                   <Icon size={13} color={C.violet} />
                   <span style={{ fontSize: 11, color: C.ink, fontWeight: 500 }}>{label}</span>
                 </div>
@@ -317,8 +311,6 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
           <div style={{ border: `1px solid rgba(255,255,255,0.88)`, borderRadius: 16, background: 'rgba(255,255,255,0.84)', boxShadow: '0 20px 52px rgba(50,41,79,0.13), inset 0 1px rgba(255,255,255,0.98)', backdropFilter: 'blur(22px) saturate(1.2)' }}>
             {children}
           </div>
-
-          {/* Guest link */}
           <p style={{ textAlign: 'center', marginTop: 16, fontSize: 11, color: C.muted }}>
             Just exploring?{' '}
             <Link href="/dashboard" style={{ color: C.violet, textDecoration: 'none', fontWeight: 550 }}>
