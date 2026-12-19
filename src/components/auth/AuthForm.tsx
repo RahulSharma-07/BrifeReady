@@ -3,16 +3,12 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import {
   Eye, EyeOff, AlertCircle, CheckCircle2,
   ArrowRight, Check, CircleCheck, CircleHelp, CircleAlert,
 } from 'lucide-react';
 import Image from 'next/image';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-
-// Load Spline client-side only — it uses browser APIs incompatible with SSR
-const Spline = dynamic(() => import('@splinetool/react-spline'), { ssr: false });
 
 type Mode = 'login' | 'signup' | 'forgot';
 
@@ -248,6 +244,7 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
     <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', flexDirection: 'column' }}>
       <style>{`
         @keyframes auth-spin { to { transform: rotate(360deg); } }
+        @keyframes auth-orb  { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @media (max-width: 860px) { .auth-split { flex-direction: column !important; } .auth-left { display: none !important; } }
       `}</style>
 
@@ -275,12 +272,16 @@ function AuthShell({ children, mode }: { children: React.ReactNode; mode: Mode }
 
         {/* Left — art + copy (desktop only) */}
         <div className="auth-left" style={{ flex: '0 0 44%', position: 'relative', minHeight: 500, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          {/* Spline 3D scene — replaces orb */}
-          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, borderRadius: 16 }} aria-hidden="true">
-            <Spline
-              scene="https://prod.spline.design/7Un8Xo2xKfd1rilr/scene.splinecode"
-              style={{ width: '100%', height: '100%' }}
-            />
+          {/* Decorative orb — matches landing page hero */}
+          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none' }} aria-hidden="true">
+            <div style={{
+              position: 'absolute', top: '8%', right: '0%',
+              width: '78%', aspectRatio: '1', borderRadius: '50%',
+              border: '1px solid rgba(255,255,255,0.78)',
+              background: 'radial-gradient(circle at 50% 45%, #faf8ff 0, #ddd5f1 37%, #9d8bc8 69%, #61538b 100%)',
+              boxShadow: 'inset -18px -20px 34px rgba(48,39,82,0.22), 0 20px 48px rgba(76,62,120,0.16)',
+              animation: 'auth-orb 9s ease-in-out infinite',
+            }} />
           </div>
 
           {/* Copy */}
