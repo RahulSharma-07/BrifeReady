@@ -1,60 +1,128 @@
 # BriefReady
+
 ### Stop Guessing. Start Building with Clarity.
 
-<p align="center">
-  <strong>Clarity before creation.</strong>
-  <br/>
-  Turn unclear client requests into structured, actionable project briefs.
-</p>
+**BriefReady** is an AI-powered requirement clarification platform that transforms vague client messages into structured, actionable project briefs. It helps freelancers, developers, and teams understand project requirements before starting work.
 
 <p align="center">
-  <a href="https://brife-ready.vercel.app/"><strong>Live Demo</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/ujjwalsharmaa2007/BrifeReady"><strong>GitHub Repository</strong></a>
+  <a href="https://brife-ready.vercel.app/">Live Demo</a> •
+  <a href="https://github.com/ujjwalsharmaa2007/BrifeReady">GitHub Repository</a>
 </p>
 
 ---
 
-## Overview
+## Table of Contents
 
-**BriefReady** is an AI-powered requirement clarification platform designed for freelancers, developers and small creative teams.
-
-It transforms unstructured client messages into organised project information, helping users understand what has been confirmed, what remains unclear and what information is missing before starting a project.
-
-Instead of making assumptions about client expectations, BriefReady helps users establish clarity through requirement analysis, evidence verification, prioritised clarification questions and scope boundary identification.
-
-**The goal is simple: better understanding before better building.**
+- [About the Project](#about-the-project)
+- [Problem Statement](#problem-statement)
+- [Our Solution](#our-solution)
+- [Key Features](#key-features)
+- [Round 2 Improvements](#round-2-improvements)
+- [How It Works](#how-it-works)
+- [System Architecture](#system-architecture)
+- [Technology Stack](#technology-stack)
+- [API Documentation](#api-documentation)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Variables](#environment-variables)
+- [Project Structure](#project-structure)
+- [PDF Export](#pdf-export)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Future Scope](#future-scope)
+- [Team](#team)
 
 ---
 
-## The Problem
+## About the Project
 
-A client says:
+Client requirements often arrive through informal chats, emails, or short messages. These messages may contain vague expectations, missing details, and undefined project boundaries.
 
-> "I need a modern website for my clothing brand with payment integration. Make it simple and deliver it ASAP."
+BriefReady uses AI to analyse these messages and convert them into organised project briefs. It separates confirmed requirements from unclear and missing information, helping users clarify expectations before development begins.
 
-This sounds like a clear request, but several questions remain:
+**Our goal:** Reduce misunderstandings, prevent scope creep, and make project planning clearer.
 
-- What does modern actually mean?
-- Which pages and functionalities are required?
-- Which payment methods should be supported?
-- What is the actual delivery deadline?
-- Who will provide the content and images?
-- What happens if additional features are requested?
+## Problem Statement
 
-Unclear requirements can lead to miscommunication, unnecessary revisions, project delays and scope creep.
+A client might say:
+
+> "I need a modern website for my business. It should be attractive and completed ASAP."
+
+But several important details remain unanswered:
+
+- What pages and features are required?
+- What does "modern" actually mean?
+- What is the expected timeline?
+- Who will provide the content and assets?
+- What is included in the project scope?
+- What are the expected deliverables?
+
+Without clarification, these assumptions can lead to rework, delays, and disagreements.
 
 ## Our Solution
 
-BriefReady converts these vague requests into structured information that freelancers can review and use for better project planning.
+BriefReady analyses the client's original message and organises requirements into three categories:
 
-| Requirement category | Purpose |
+| Category | Meaning |
 |---|---|
-| Confirmed | Identifies explicitly stated requirements. |
-| Unclear | Highlights vague or ambiguous expectations. |
-| Missing | Identifies important information not provided. |
+| **Confirmed** | Clearly stated requirements |
+| **Unclear** | Vague, ambiguous, or contradictory requirements |
+| **Missing** | Important information not provided by the client |
 
-The platform then helps users verify source evidence, prioritise questions, identify scope concerns and generate an actionable project brief.
+The platform then helps users generate a structured project brief and identify the questions that need clarification.
+
+## Key Features
+
+### 1. AI-Powered Requirement Analysis
+Analyses client messages and identifies confirmed, unclear, and missing requirements.
+
+### 2. Evidence Traceability
+Connects extracted requirements to supporting phrases in the original client message, helping users verify where information came from.
+
+### 3. Smart Clarification Prioritisation
+Organises client clarification questions by importance so critical uncertainties can be addressed first.
+
+### 4. Scope Boundary Checker
+Identifies potential scope concerns, undefined expectations, open-ended requests, and hidden deliverables. It helps users establish clearer project boundaries.
+
+### 5. Vague Term Detection
+Highlights ambiguous expressions that may lead to different interpretations.
+
+### 6. Editable Project Brief
+Generates an organised brief that users can review and edit before sharing.
+
+### 7. Deliverables Checklist
+Converts project requirements into a structured checklist.
+
+### 8. Client Questions
+Generates relevant follow-up questions to help clarify incomplete requirements.
+
+### 9. PDF Export
+Allows users to export the generated project brief as a PDF for sharing and documentation.
+
+---
+
+## Round 2 Improvements
+
+Three major improvements were implemented to make requirement clarification more reliable and useful.
+
+### 1. Evidence Traceability
+- Links extracted requirements to their original supporting phrases.
+- Helps users verify AI-generated information.
+- Avoids presenting unsupported text as original client evidence.
+- Keeps missing requirements separate from source-backed information.
+
+### 2. Smart Clarification Prioritisation
+- Organises clarification questions according to importance.
+- Helps users address critical uncertainties first.
+- Makes client communication more focused and efficient.
+
+### 3. Scope Boundary Checker
+- Detects potentially undefined project expectations.
+- Highlights open-ended requests and hidden deliverables.
+- Identifies possible scope-related concerns.
+- Helps users establish clearer project boundaries before development.
+
+These improvements strengthen BriefReady's core purpose: making project requirements clearer, more traceable, and easier to act on.
 
 ---
 
@@ -62,199 +130,66 @@ The platform then helps users verify source evidence, prioritise questions, iden
 
 ```mermaid
 flowchart TD
-    A(["Original Client Message"])
-    B["Submit Request"]
-    C["AI Requirement Analysis"]
-
-    D["Confirmed"]
-    E["Unclear"]
-    F["Missing"]
-
-    G["Evidence Traceability"]
-    H["Smart Clarification Prioritisation"]
-    I["Scope Boundary Checker"]
-
-    J["Structured Project Brief"]
-    K["Deliverables Checklist"]
-    L["Client Clarification Questions"]
-    M(["User Review and Project Planning"])
-
-    A --> B --> C
-    C --> D
-    C --> E
-    C --> F
-
-    D --> G
-    E --> G
-
+    A[Client Message] --> B[AI Requirement Analysis]
+    B --> C[Confirmed Requirements]
+    B --> D[Unclear Requirements]
+    B --> E[Missing Requirements]
+    B --> F[Scope Boundary Checker]
+    C --> G[Evidence Traceability]
+    D --> H[Prioritised Client Questions]
     E --> H
-    F --> H
-
-    D --> I
-    E --> I
-
-    G --> J
-    H --> L
-    I --> M
-    J --> K
-    L --> M
-    K --> M
-
-    style A fill:#27187E,color:#fff
-    style C fill:#E9E7FF,color:#17132D
-    style M fill:#27187E,color:#fff
+    F --> I[Scope Recommendations]
+    G --> J[Structured Project Brief]
+    H --> J
+    I --> J
+    J --> K[Edit and Review]
+    K --> L[Export as PDF]
 ```
 
----
-
-## Core Features
-
-### 01 — Requirement Clarity
-
-AI-powered analysis separates client requirements into Confirmed, Unclear and Missing categories.
-
-### 02 — Evidence Traceability
-
-Connects extracted requirements to their supporting phrases in the original client message.
-
-- Verifies source phrases against the original request.
-- Preserves original wording.
-- Handles case and word-boundary differences.
-- Avoids presenting fabricated quotations as evidence.
-- Indicates when source evidence cannot be verified.
-
-### 03 — Smart Clarification Prioritisation
-
-Organises clarification questions according to their importance, helping users address critical project uncertainties first.
-
-### 04 — Scope Boundary Checker
-
-Identifies potentially risky or undefined expectations, including open-ended requests, unclear timelines and hidden deliverables.
-
-It also helps users understand where project boundaries may need to be clarified.
-
-### 05 — Vague-Term Detection
-
-Highlights expressions such as "modern", "simple", "premium" and "ASAP" that may have different interpretations.
-
-### 06 — Contradiction Identification
-
-Helps identify conflicting instructions within client requirements.
-
-### 07 — Editable Project Brief
-
-Generates a structured project brief based on confirmed requirements, allowing users to review and edit the information.
-
-### 08 — Deliverables Checklist
-
-Organises expected project deliverables into a clear checklist.
-
-### 09 — Client Questions
-
-Generates prioritised questions that freelancers can use to clarify client expectations.
-
-### 10 — PDF Export
-
-Allows users to export project briefs into shareable PDF documents.
-
-### 11 — Project Management
-
-Supports saving and managing project information through the application's project management functionality.
-
----
-
-# Three Major Round 2 Improvements
-
-Three major improvements strengthened the product's requirement analysis and planning capabilities.
-
-## 1. Evidence Traceability
-
-**From AI-generated results to verifiable source evidence.**
-
-Evidence Traceability connects extracted requirements to the original phrases that support them.
-
-It helps users distinguish between information explicitly provided by a client and information that still needs clarification.
-
-**Key contribution:** Greater transparency and confidence in requirement classification.
-
-## 2. Smart Clarification Prioritisation
-
-**Not every unanswered question has equal importance.**
-
-This improvement helps organise clarification questions according to their relevance and importance to project planning.
-
-It allows freelancers to focus on critical uncertainties instead of treating every question equally.
-
-**Key contribution:** More organised and effective client communication.
-
-## 3. Scope Boundary Checker
-
-**Identifying potential scope problems before work begins.**
-
-This improvement helps detect undefined expectations and potentially additional work within client requests.
-
-It highlights possible scope risks and supports clearer discussions about project boundaries.
-
-**Key contribution:** Better-defined deliverables and reduced scope-related misunderstandings.
+1. The user submits a client's message.
+2. AI analyses the requirements.
+3. The application identifies confirmed, unclear, and missing information.
+4. Evidence Traceability helps verify extracted requirements.
+5. The Scope Boundary Checker highlights potential scope concerns.
+6. Clarification questions are prioritised.
+7. A structured project brief is generated.
+8. The user can edit, review, and export the brief as a PDF.
 
 ---
 
 ## System Architecture
 
-BriefReady follows a web application architecture consisting of a Next.js frontend, server-side API routes, AI integrations and Supabase services.
-
 ```mermaid
 flowchart TB
-    USER["User"] --> FRONT["Next.js Frontend"]
-
-    FRONT --> API["Next.js API Routes"]
-
-    API --> VALID["Input Validation"]
-    VALID --> AI["AI Provider Integration"]
-
-    AI --> ANALYSIS["Requirement Analysis"]
-
-    ANALYSIS --> CLASS["Requirement Classification"]
-
-    CLASS --> EVIDENCE["Evidence Traceability"]
-    CLASS --> PRIORITY["Clarification Prioritisation"]
-    CLASS --> SCOPE["Scope Boundary Checker"]
-
-    EVIDENCE --> RESULT["Structured Results"]
-    PRIORITY --> RESULT
-    SCOPE --> RESULT
-
-    API <--> DB[("Supabase")]
-
-    RESULT --> BRIEF["Project Brief"]
-    RESULT --> QUESTIONS["Client Questions"]
-    RESULT --> CHECKLIST["Deliverables Checklist"]
-
-    BRIEF --> FRONT
-    QUESTIONS --> FRONT
-    CHECKLIST --> FRONT
-
-    style USER fill:#27187E,color:#fff
-    style RESULT fill:#27187E,color:#fff
-    style DB fill:#E9E7FF,color:#17132D
+    U[User] --> UI[Next.js Frontend]
+    UI --> API[Next.js API Routes]
+    API --> AI[AI Processing]
+    AI --> R[Requirement Classification]
+    R --> E[Evidence Traceability]
+    R --> S[Scope Boundary Checker]
+    R --> Q[Clarification Prioritisation]
+    E --> B[Project Brief]
+    S --> B
+    Q --> B
+    B --> PDF[PDF Export]
+    API --> DB[(Supabase)]
 ```
 
-*This is a high-level logical architecture. The actual API execution and provider fallback sequence are defined by the source code.*
+The application combines a Next.js frontend, server-side API routes, AI processing, and Supabase services.
 
 ---
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Category | Technology |
 |---|---|
-| Frontend Framework | Next.js |
-| UI Library | React |
-| Programming Language | TypeScript |
+| Framework | Next.js |
+| Frontend | React |
+| Language | TypeScript |
 | Styling | Tailwind CSS |
-| Backend | Next.js API Routes |
 | AI Integration | Groq, Google Gemini, OpenAI |
-| AI Models | Provider-configured language models |
-| Database | Supabase |
+| Backend Services | Next.js API Routes |
+| Database / Services | Supabase |
 | Validation | Zod |
 | PDF Generation | jsPDF |
 | Icons | Lucide React |
@@ -262,59 +197,31 @@ flowchart TB
 
 ---
 
-## Project Structure
+## API Documentation
 
-```text
-BrifeReady/
-│
-├── public/
-│
-├── src/
-│   └── app/
-│       └── api/
-│           ├── analyze/
-│           ├── generate-brief/
-│           ├── generate-questions/
-│           └── projects/
-│
-├── supabase/
-│   └── schema.sql
-│
-├── .env.example
-├── .gitignore
-├── DEPLOY.md
-├── README.md
-├── package.json
-├── next.config.ts
-├── tsconfig.json
-└── vercel.json
-```
+The following table describes the main application API routes and their responsibilities.
 
----
-
-## API Endpoints
-
-| Endpoint | Method | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| `/api/analyze` | POST | Analyse client requirements |
-| `/api/generate-brief` | POST | Generate project briefs |
-| `/api/generate-questions` | POST | Generate clarification questions |
-| `/api/projects` | GET | Retrieve projects |
-| `/api/projects` | POST | Create projects |
-| `/api/projects/[id]` | GET | Retrieve a project |
-| `/api/projects/[id]` | PATCH | Update a project |
-| `/api/projects/[id]` | DELETE | Delete a project |
+| POST | `/api/analyze` | Analyses client messages, classifies requirements, and supports scope-related analysis. |
+| POST | `/api/generate-brief` | Generates a structured project brief. |
+| POST | `/api/generate-questions` | Generates clarification questions for unresolved requirements. |
+| GET / POST | `/api/projects` | Retrieves or creates project records. |
+| GET / PUT / DELETE | `/api/projects/[id]` | Retrieves, updates, or deletes a specific project. |
+
+**Scope Boundary Checker:** Included as part of the requirement-analysis workflow. It is not presented as a separate API route.
 
 ---
 
-## Getting Started
+## Installation and Setup
 
 ### Prerequisites
 
-- Node.js 20.9 or later.
-- npm.
-- Supabase project.
-- Required AI provider API credentials.
+- Node.js
+- npm
+- Git
+- Supabase project
+- At least one configured AI provider API key
 
 ### 1. Clone the repository
 
@@ -331,13 +238,9 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a local environment file:
+Create a `.env.local` file using `.env.example` as the reference.
 
-```bash
-cp .env.example .env.local
-```
-
-Add the required credentials from your Supabase and AI provider configurations.
+Add the required Supabase and AI provider credentials.
 
 ### 4. Start the development server
 
@@ -345,73 +248,107 @@ Add the required credentials from your Supabase and AI provider configurations.
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
-
-### Available Commands
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build the application |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-
----
-
-## Screenshots
-
-Add screenshots of the actual final product in a `screenshots/` directory.
-
-Suggested layout:
+Open:
 
 ```text
-screenshots/
-├── landing.png
-├── analysis.png
-├── evidence-traceability.png
-├── prioritisation.png
-├── scope-checker.png
-├── project-brief.png
-└── deliverables.png
+http://localhost:3000
 ```
-
-Example:
-
-```md
-![BriefReady Dashboard](screenshots/landing.png)
-```
-
-Use actual application screenshots rather than illustrative images.
 
 ---
 
-## Testing and Validation
+## Environment Variables
 
-Development validation has included:
+Use the variable names provided in `.env.example`.
 
-- Evidence-matching helper assertions.
-- Word-boundary verification.
-- Handling of unavailable source evidence.
-- Missing requirement validation.
-- Production build verification.
-- Git diff whitespace validation.
+Common configuration includes:
 
-The Evidence Traceability changes passed their recorded focused helper assertions and production build checks.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side Supabase service key |
+| `GROQ_API_KEY` | Groq API access |
+| `GEMINI_API_KEY` | Google Gemini API access |
+| `OPENAI_API_KEY` | OpenAI API access |
 
-Further end-to-end testing can strengthen coverage across all product workflows.
+Keep secret keys in server-side environment variables. Never commit `.env.local` or expose private API keys publicly.
 
 ---
 
-## Security and Privacy
+## Project Structure
 
-- API credentials are managed using environment variables.
-- Secret keys should remain server-side.
-- Local environment files should not be committed.
-- Supabase manages project-related data.
-- Database access policies should be maintained and verified.
-- Client messages may be processed through external AI providers.
+```text
+BrifeReady/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── analyze/
+│   │   │   ├── generate-brief/
+│   │   │   ├── generate-questions/
+│   │   │   └── projects/
+│   │   ├── login/
+│   │   ├── signup/
+│   │   ├── projects/
+│   │   └── settings/
+│   ├── components/
+│   └── ...
+├── supabase/
+├── .env.example
+├── DEPLOY.md
+├── package.json
+├── next.config.ts
+└── README.md
+```
 
-Users should avoid submitting confidential information they are not authorised to share.
+---
+
+## PDF Export
+
+BriefReady includes PDF export functionality for generated project briefs.
+
+Users can export their reviewed briefs as PDF documents, making it easier to share project requirements and maintain project documentation.
+
+---
+
+## Testing
+
+Recommended manual testing scenarios:
+
+- Submit a clear client request.
+- Submit a vague or incomplete request.
+- Check confirmed, unclear, and missing classifications.
+- Verify extracted evidence against the original message.
+- Review clarification question prioritisation.
+- Test the Scope Boundary Checker.
+- Edit and review the generated project brief.
+- Verify PDF export.
+- Test project-related operations and authentication flows.
+
+Available project scripts:
+
+```bash
+npm run lint
+npm run build
+```
+
+---
+
+## Deployment
+
+BriefReady is deployed using Vercel.
+
+**Live Website:** https://brife-ready.vercel.app/
+
+To deploy your own instance:
+
+1. Import the repository into Vercel.
+2. Configure the required environment variables.
+3. Connect the required Supabase project.
+4. Deploy the application.
+5. Verify the deployed application and its core workflows.
+
+Refer to `DEPLOY.md` for project-specific deployment instructions.
 
 ---
 
@@ -419,45 +356,31 @@ Users should avoid submitting confidential information they are not authorised t
 
 Potential future enhancements include:
 
-- Advanced project templates.
-- Client approval and feedback workflows.
-- Freelancer-client collaboration.
-- Email and messaging integrations.
+- More project templates.
 - Additional export formats.
+- Client approval and feedback workflows.
+- Improved collaboration features.
 - Multi-language support.
-- Expanded project analytics.
-
-The three Round 2 improvements are part of the completed development work, not future proposals.
-
----
-
-## Live Project
-
-<details>
-<summary><strong>Project Links</strong></summary>
-
-- **Live Application:** https://brife-ready.vercel.app/
-- **GitHub Repository:** https://github.com/ujjwalsharmaa2007/BrifeReady
-- **Original Repository:** https://github.com/RahulSharma-07/BrifeReady
-
-</details>
+- Integrations with project management platforms.
 
 ---
 
 ## Team
 
-**Team Code Matrix**
+**Team Name: Code Matrix**
 
-BriefReady was developed as a collaborative hackathon project.
+**Project:** BriefReady
 
-We would like to thank the hackathon organisers, mentors and everyone who supported the project throughout development.
+**Hackathon:** CodeEncoders India 2026
+
+---
+
+## Acknowledgements
+
+We would like to thank the organisers, mentors, and contributors of CodeEncoders India 2026 for providing the opportunity to build and improve BriefReady.
 
 ---
 
 <p align="center">
-  <strong>BriefReady</strong>
-  <br/>
-  Clarity before creation.
-  <br/><br/>
-  <a href="https://brife-ready.vercel.app/">Explore the Live Product</a>
+  <strong>BriefReady — Stop Guessing. Start Building with Clarity.</strong>
 </p>
